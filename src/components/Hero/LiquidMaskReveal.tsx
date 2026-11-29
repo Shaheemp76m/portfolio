@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 export interface LiquidMaskRevealProps {
   /** Whether the user prefers reduced motion */
   reducedMotion?: boolean;
+  /** Optional external ref to control hitbox interactivity during scroll transitions */
+  hitboxRef?: RefObject<HTMLDivElement | null>;
 }
 
 // Natural portrait dimensions (cutout.png & with mask.png are both 1448x1086)
@@ -103,9 +105,13 @@ function addOrganicSubpath(
  * Keeps `shaheem-cutout.png` untouched on top when idle, and clips the precisely aligned
  * `shaheem-with-mask.png` directly through a sharp, antialiased organic liquid boundary.
  */
-export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProps) {
+export function LiquidMaskReveal({
+  reducedMotion = false,
+  hitboxRef: externalHitboxRef,
+}: LiquidMaskRevealProps) {
   const stageCanvasRef = useRef<HTMLCanvasElement>(null);
-  const hitboxRef = useRef<HTMLDivElement>(null);
+  const internalHitboxRef = useRef<HTMLDivElement>(null);
+  const hitboxRef = externalHitboxRef ?? internalHitboxRef;
   const alignedMaskCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const stateRef = useRef<LiquidState>({

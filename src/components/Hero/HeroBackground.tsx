@@ -178,14 +178,12 @@ export interface HeroBackgroundProps {
   bandRefs: RefObject<(SVGGElement | null)[]>;
   particlesGroupRef: RefObject<SVGGElement | null>;
   scallopPathRef: RefObject<SVGPathElement | null>;
-  yellowCanvasRef: RefObject<HTMLDivElement | null>;
 }
 
 /**
  * Coordinates Stage 1 single liquid droplet preloader, Stage 2 seamless liquid-to-balls
  * splitting inside the shared #metaball-chromatic SVG filter, and Stage 3 original
- * multi-ball intro into the #FDD500 hero canvas.
- * After the curtain completes, only the plain yellow canvas remains — no decorative dots.
+ * multi-ball intro curtain into the #FDD500 hero canvas.
  */
 export function HeroBackground({
   introCurtainRef,
@@ -197,7 +195,6 @@ export function HeroBackground({
   bandRefs,
   particlesGroupRef,
   scallopPathRef,
-  yellowCanvasRef,
 }: HeroBackgroundProps) {
   const bands: (0 | 1 | 2 | 3)[] = [0, 1, 2, 3];
 
@@ -357,9 +354,6 @@ export function HeroBackground({
           </g>
         </svg>
       </div>
-
-      {/* Phase 03 settled yellow canvas — the final hero background */}
-      <div ref={yellowCanvasRef} className="hero-canvas-reveal" aria-hidden="true" />
     </>
   );
 }
