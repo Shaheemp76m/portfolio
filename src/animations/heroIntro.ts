@@ -15,21 +15,16 @@ export interface HeroIntroRefs {
   particlesGroup: SVGGElement | null;
   scallopPath: SVGPathElement | null;
   yellowCanvas: HTMLDivElement | null;
-  gridLines: HTMLDivElement | null;
   primaryCluster: SVGGElement | null;
   secondaryCluster: SVGGElement | null;
-  accentMarks: SVGGElement | null;
-  typoMeta: HTMLDivElement | null;
   lineTop: HTMLSpanElement | null;
   lineBottom: HTMLSpanElement | null;
   flourishPath: SVGPathElement | null;
   flourishDot: SVGCircleElement | null;
   objectShell: HTMLDivElement | null;
   objectShadow: HTMLDivElement | null;
-  objectLabel: HTMLDivElement | null;
   header: HTMLElement | null;
   footer: HTMLElement | null;
-  scrollIndicator: HTMLDivElement | null;
 }
 
 export interface HeroIntroOptions {
@@ -93,10 +88,6 @@ export function createHeroIntroTimeline(
     gsap.set(refs.yellowCanvas, { opacity: 0 });
   }
 
-  if (refs.gridLines) {
-    gsap.set(refs.gridLines, { opacity: 0 });
-  }
-
   if (refs.metaballGroup) {
     gsap.set(refs.metaballGroup, {
       scale: 0.9,
@@ -154,18 +145,6 @@ export function createHeroIntroTimeline(
     });
   }
 
-  if (refs.accentMarks) {
-    gsap.set(refs.accentMarks, {
-      scale: 0.88,
-      opacity: 0,
-      transformOrigin: '50% 50%',
-    });
-  }
-
-  if (refs.typoMeta) {
-    gsap.set(refs.typoMeta, { clipPath: 'inset(0 100% 0 0)', opacity: 0 });
-  }
-
   if (refs.lineTop) {
     gsap.set(refs.lineTop, { yPercent: 126, scale: 0.92, transformOrigin: '0% 100%' });
   }
@@ -207,16 +186,8 @@ export function createHeroIntroTimeline(
     gsap.set(refs.objectShadow, { scale: 0.6, opacity: 0 });
   }
 
-  if (refs.objectLabel) {
-    gsap.set(refs.objectLabel, { y: 12, opacity: 0 });
-  }
-
   if (refs.footer) {
     gsap.set(refs.footer, { y: 20, opacity: 0 });
-  }
-
-  if (refs.scrollIndicator) {
-    gsap.set(refs.scrollIndicator, { y: 12, opacity: 0 });
   }
 
   // =========================================================================
@@ -393,18 +364,6 @@ export function createHeroIntroTimeline(
     );
   }
 
-  if (refs.gridLines) {
-    timeline.to(
-      refs.gridLines,
-      {
-        opacity: 1,
-        duration: 0.28,
-        ease: 'power2.out',
-      },
-      0.42,
-    );
-  }
-
   // Irregular black halftone dots & rounded-squares emerge on the yellow surface
   if (refs.primaryCluster) {
     timeline.to(
@@ -432,36 +391,9 @@ export function createHeroIntroTimeline(
     );
   }
 
-  if (refs.accentMarks) {
-    timeline.to(
-      refs.accentMarks,
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out',
-      },
-      0.48,
-    );
-  }
-
   // =========================================================================
   // PHASE 04 (0.30–1.20s): Typography masked reveal + drawn flourish stroke
   // =========================================================================
-  if (refs.typoMeta) {
-    timeline.to(
-      refs.typoMeta,
-      {
-        clipPath: 'inset(0 0% 0 0)',
-        opacity: 1,
-        duration: 0.36,
-        ease: 'power2.out',
-        clearProps: 'clipPath',
-      },
-      0.36,
-    );
-  }
-
   if (refs.lineTop) {
     timeline.to(
       refs.lineTop,
@@ -545,19 +477,6 @@ export function createHeroIntroTimeline(
     );
   }
 
-  if (refs.objectLabel) {
-    timeline.to(
-      refs.objectLabel,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.32,
-        ease: 'power2.out',
-      },
-      1.12,
-    );
-  }
-
   // =========================================================================
   // PHASE 06 (1.10–1.55s): Supporting elements & composition settle
   // =========================================================================
@@ -571,19 +490,6 @@ export function createHeroIntroTimeline(
         ease: 'power3.out',
       },
       1.04,
-    );
-  }
-
-  if (refs.scrollIndicator) {
-    timeline.to(
-      refs.scrollIndicator,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.36,
-        ease: 'power2.out',
-      },
-      1.18,
     );
   }
 

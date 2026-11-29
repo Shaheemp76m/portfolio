@@ -180,11 +180,9 @@ export interface HeroBackgroundProps {
   particlesGroupRef: RefObject<SVGGElement | null>;
   scallopPathRef: RefObject<SVGPathElement | null>;
   yellowCanvasRef: RefObject<HTMLDivElement | null>;
-  gridLinesRef: RefObject<HTMLDivElement | null>;
   primaryScrollRef: RefObject<SVGGElement | null>;
   primaryClusterRef: RefObject<SVGGElement | null>;
   secondaryClusterRef: RefObject<SVGGElement | null>;
-  accentMarksRef: RefObject<SVGGElement | null>;
   isCompactViewport: boolean;
 }
 
@@ -204,11 +202,9 @@ export function HeroBackground({
   particlesGroupRef,
   scallopPathRef,
   yellowCanvasRef,
-  gridLinesRef,
   primaryScrollRef,
   primaryClusterRef,
   secondaryClusterRef,
-  accentMarksRef,
   isCompactViewport,
 }: HeroBackgroundProps) {
   const bands: (0 | 1 | 2 | 3)[] = [0, 1, 2, 3];
@@ -373,19 +369,11 @@ export function HeroBackground({
       {/* Phase 03 settled yellow canvas */}
       <div ref={yellowCanvasRef} className="hero-canvas-reveal" aria-hidden="true" />
 
-      {/* Editorial Swiss hairline registration grid */}
-      <div ref={gridLinesRef} className="hero-grid-lines" aria-hidden="true">
-        <div className="absolute inset-y-0 left-[7.5%] w-px bg-[#0F0F0C]/10 hidden md:block" />
-        <div className="absolute inset-y-0 right-[8%] w-px bg-[#0F0F0C]/10 hidden md:block" />
-        <div className="absolute inset-x-0 top-[56%] h-px bg-[#0F0F0C]/8" />
-      </div>
-
       {/* Irregular black halftone dots & rounded-square marks */}
       <DotPattern
         primaryScrollRef={primaryScrollRef}
         primaryClusterRef={primaryClusterRef}
         secondaryClusterRef={secondaryClusterRef}
-        accentMarksRef={accentMarksRef}
         compact={isCompactViewport}
       />
     </>

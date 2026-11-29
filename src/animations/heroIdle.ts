@@ -4,7 +4,6 @@ export interface HeroIdleRefs {
   objectIdle: HTMLDivElement | null;
   objectShadow: HTMLDivElement | null;
   secondaryCluster: SVGGElement | null;
-  accentMarks: SVGGElement | null;
 }
 
 export interface HeroIdleController {
@@ -58,19 +57,6 @@ export function createHeroIdleAnimations(
         yoyo: true,
         repeat: -1,
         ease: 'sine.inOut',
-      }),
-    );
-  }
-
-  if (!isCompactViewport && refs.accentMarks) {
-    tweens.push(
-      gsap.to(refs.accentMarks, {
-        rotation: 2.5,
-        duration: 7.2,
-        yoyo: true,
-        repeat: -1,
-        ease: 'sine.inOut',
-        transformOrigin: '50% 50%',
       }),
     );
   }

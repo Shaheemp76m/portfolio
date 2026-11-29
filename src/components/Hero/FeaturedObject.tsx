@@ -5,11 +5,10 @@ export interface FeaturedObjectProps {
   shadowRef: RefObject<HTMLDivElement | null>;
   idleRef: RefObject<HTMLDivElement | null>;
   pointerRef: RefObject<HTMLDivElement | null>;
-  labelRef: RefObject<HTMLDivElement | null>;
 }
 
 /**
- * Editorial floating object: Orange Flipper Zero.
+ * Editorial floating object: Custom CyberDeck.
  * Positioned as a personal-interest hardware artifact overlapping the headline,
  * with layered refs for entrance, independent shadow, idle float, and pointer shift.
  */
@@ -18,7 +17,6 @@ export function FeaturedObject({
   shadowRef,
   idleRef,
   pointerRef,
-  labelRef,
 }: FeaturedObjectProps) {
   return (
     <div className="hero-object-anchor">
@@ -38,11 +36,6 @@ export function FeaturedObject({
               className="hero-object-img"
             />
           </div>
-        </div>
-
-        <div ref={labelRef} className="hero-object-label" aria-hidden="true">
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#FF7A00]" />
-          <span>OBJ.01 // HARDWARE</span>
         </div>
       </div>
     </div>

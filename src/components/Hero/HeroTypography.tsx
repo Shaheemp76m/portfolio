@@ -1,39 +1,28 @@
 import type { RefObject } from 'react';
 
 export interface HeroTypographyProps {
-  metaRef: RefObject<HTMLDivElement | null>;
   lineTopRef: RefObject<HTMLSpanElement | null>;
   lineBottomRef: RefObject<HTMLSpanElement | null>;
   lineTopParallaxRef: RefObject<HTMLDivElement | null>;
   lineBottomParallaxRef: RefObject<HTMLDivElement | null>;
   flourishPathRef: RefObject<SVGPathElement | null>;
   flourishDotRef: RefObject<SVGCircleElement | null>;
-  activeTopicLabel: string;
 }
 
 /**
  * Dominant asymmetrical display typography with overflow-clipped mask wrappers,
- * separate parallax layers, and a progressive SVG stroke-dashoffset flourish
- * inspired by the reference wordmark treatment.
+ * separate parallax layers, and progressive SVG stroke-dashoffset flourish.
  */
 export function HeroTypography({
-  metaRef,
   lineTopRef,
   lineBottomRef,
   lineTopParallaxRef,
   lineBottomParallaxRef,
   flourishPathRef,
   flourishDotRef,
-  activeTopicLabel,
 }: HeroTypographyProps) {
   return (
     <div className="hero-headline-wrap">
-      <div ref={metaRef} className="hero-typo-meta">
-        <span>[ {activeTopicLabel} ]</span>
-        <span className="hero-typo-rule" aria-hidden="true" />
-        <span>EDITION 01</span>
-      </div>
-
       <h1 className="m-0">
         <span className="hero-line-mask hero-line-mask--top block">
           <span ref={lineTopParallaxRef} className="block">

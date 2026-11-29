@@ -2,40 +2,29 @@ import type { RefObject } from 'react';
 
 export interface HeroHeaderProps {
   headerRef: RefObject<HTMLElement | null>;
-  isMotionPaused: boolean;
-  onToggleMotion: () => void;
   activeTopic: string;
   onSelectTopic: (topic: string) => void;
 }
 
 const NAV_ITEMS = [
-  { id: 'overview', label: '01 / OVERVIEW' },
-  { id: 'lab', label: '02 / LAB' },
-  { id: 'notes', label: '03 / NOTES' },
+  { id: 'overview', label: 'OVERVIEW' },
+  { id: 'lab', label: 'LAB' },
+  { id: 'notes', label: 'NOTES' },
 ] as const;
 
 /**
- * Fixed editorial header visible from 0.00s: transitions from yellow-on-black
- * during the Phase 01 organic graphic intro to black-on-yellow as the canvas fills.
+ * Minimal header preserving the centered emblem and right-aligned navigation pills.
  */
 export function HeroHeader({
   headerRef,
-  isMotionPaused,
-  onToggleMotion,
   activeTopic,
   onSelectTopic,
 }: HeroHeaderProps) {
   return (
     <header ref={headerRef} className="hero-header">
-      <div className="hero-brand-group">
-        <span className="hero-wordmark">SHAHEEM</span>
-        <span className="hero-tag">PERSONAL PORTFOLIO</span>
-        <span className="hero-tag hero-tag--dark hero-nav-hide-tablet">
-          EXP // 2026
-        </span>
-      </div>
+      <div className="hero-header-spacer hidden lg:block" aria-hidden="true" />
 
-      {/* Editorial center emblem echoing the reference header rhythm */}
+      {/* Editorial center emblem */}
       <div className="hero-header-emblem hidden lg:flex" aria-hidden="true">
         <svg width="38" height="18" viewBox="0 0 38 18" fill="none">
           <ellipse cx="19" cy="9" rx="17" ry="7.5" stroke="currentColor" strokeWidth="1.25" />
@@ -63,15 +52,6 @@ export function HeroHeader({
             </button>
           );
         })}
-
-        <button
-          type="button"
-          onClick={onToggleMotion}
-          aria-label={isMotionPaused ? 'Play ambient motion' : 'Pause ambient motion'}
-          className="hero-motion-toggle"
-        >
-          {isMotionPaused ? 'PLAY' : 'PAUSE'}
-        </button>
       </nav>
     </header>
   );
