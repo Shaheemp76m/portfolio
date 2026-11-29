@@ -4,7 +4,7 @@
   position: relative;
   width: 100%;
   min-height: 120vh;
-  background-color: #feed00;
+  background-color: var(--hero-yellow);
   color: #000000;
 }
 
@@ -15,7 +15,7 @@
   height: 100svh;
   min-height: 540px;
   overflow: clip;
-  background-color: #feed00;
+  background-color: var(--hero-yellow);
   isolation: isolate;
 }
 
@@ -48,7 +48,7 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: #feed00;
+  background-color: var(--hero-yellow);
 }
 
 /* Layer 2: Oversized black SHAHEEM typography (z-index 10) */
