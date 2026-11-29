@@ -33,8 +33,12 @@ export function Hero() {
   const runwayRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const introCurtainRef = useRef<HTMLDivElement>(null);
-  const introCoreRef = useRef<SVGSVGElement>(null);
+  const metaballGroupRef = useRef<SVGGElement>(null);
+  const bandRefs = useRef<(SVGGElement | null)[]>([]);
+  const particlesGroupRef = useRef<SVGGElement>(null);
+  const scallopPathRef = useRef<SVGPathElement>(null);
   const yellowCanvasRef = useRef<HTMLDivElement>(null);
+  const gridLinesRef = useRef<HTMLDivElement>(null);
   const primaryScrollRef = useRef<SVGGElement>(null);
   const primaryClusterRef = useRef<SVGGElement>(null);
   const secondaryClusterRef = useRef<SVGGElement>(null);
@@ -46,6 +50,8 @@ export function Hero() {
   const lineBottomRef = useRef<HTMLSpanElement>(null);
   const lineTopParallaxRef = useRef<HTMLDivElement>(null);
   const lineBottomParallaxRef = useRef<HTMLDivElement>(null);
+  const flourishPathRef = useRef<SVGPathElement>(null);
+  const flourishDotRef = useRef<SVGCircleElement>(null);
 
   const objectShellRef = useRef<HTMLDivElement>(null);
   const objectShadowRef = useRef<HTMLDivElement>(null);
@@ -59,6 +65,8 @@ export function Hero() {
   const idleControllerRef = useRef<HeroIdleController | null>(null);
   const isMotionPausedRef = useRef(isMotionPaused);
   isMotionPausedRef.current = isMotionPaused;
+  const isCompactRef = useRef(isCompactViewport);
+  isCompactRef.current = isCompactViewport;
   const effectiveReducedMotion = prefersReducedMotion || isMotionPaused;
 
   useEffect(() => {
@@ -70,23 +78,30 @@ export function Hero() {
     return () => mediaQuery.removeEventListener('change', syncViewport);
   }, []);
 
-  // Opening 5-stage GSAP choreography + post-entrance idle float
+  // Page-load choreography runs once per mount (and respects prefers-reduced-motion)
   useLayoutEffect(() => {
     idleControllerRef.current?.kill();
     idleControllerRef.current = null;
+    const compact = isCompactRef.current;
 
     const ctx = gsap.context(() => {
       createHeroIntroTimeline(
         {
           introCurtain: introCurtainRef.current,
-          introCore: introCoreRef.current,
+          metaballGroup: metaballGroupRef.current,
+          bandRefs: bandRefs.current,
+          particlesGroup: particlesGroupRef.current,
+          scallopPath: scallopPathRef.current,
           yellowCanvas: yellowCanvasRef.current,
+          gridLines: gridLinesRef.current,
           primaryCluster: primaryClusterRef.current,
           secondaryCluster: secondaryClusterRef.current,
           accentMarks: accentMarksRef.current,
           typoMeta: typoMetaRef.current,
           lineTop: lineTopRef.current,
           lineBottom: lineBottomRef.current,
+          flourishPath: flourishPathRef.current,
+          flourishDot: flourishDotRef.current,
           objectShell: objectShellRef.current,
           objectShadow: objectShadowRef.current,
           objectLabel: objectLabelRef.current,
@@ -96,7 +111,7 @@ export function Hero() {
         },
         {
           reducedMotion: prefersReducedMotion,
-          isCompactViewport,
+          isCompactViewport: compact,
           onComplete: () => {
             if (prefersReducedMotion) return;
             const controller = createHeroIdleAnimations(
@@ -106,7 +121,7 @@ export function Hero() {
                 secondaryCluster: secondaryClusterRef.current,
                 accentMarks: accentMarksRef.current,
               },
-              isCompactViewport,
+              compact,
             );
             if (isMotionPausedRef.current) {
               controller.pause();
@@ -122,7 +137,7 @@ export function Hero() {
       idleControllerRef.current = null;
       ctx.revert();
     };
-  }, [prefersReducedMotion, isCompactViewport]);
+  }, [prefersReducedMotion]);
 
   // Sync manual pause/play toggle cleanly without restarting intro timeline
   useEffect(() => {
@@ -187,8 +202,12 @@ export function Hero() {
       >
         <HeroBackground
           introCurtainRef={introCurtainRef}
-          introCoreRef={introCoreRef}
+          metaballGroupRef={metaballGroupRef}
+          bandRefs={bandRefs}
+          particlesGroupRef={particlesGroupRef}
+          scallopPathRef={scallopPathRef}
           yellowCanvasRef={yellowCanvasRef}
+          gridLinesRef={gridLinesRef}
           primaryScrollRef={primaryScrollRef}
           primaryClusterRef={primaryClusterRef}
           secondaryClusterRef={secondaryClusterRef}
@@ -211,6 +230,8 @@ export function Hero() {
             lineBottomRef={lineBottomRef}
             lineTopParallaxRef={lineTopParallaxRef}
             lineBottomParallaxRef={lineBottomParallaxRef}
+            flourishPathRef={flourishPathRef}
+            flourishDotRef={flourishDotRef}
             activeTopicLabel={TOPIC_LABELS[activeTopic] ?? TOPIC_LABELS.overview}
           />
 

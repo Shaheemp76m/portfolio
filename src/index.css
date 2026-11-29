@@ -2,9 +2,11 @@
 @import "./styles/hero.css";
 
 :root {
-  --hero-yellow: #f9e900;
-  --hero-black: #080808;
+  --hero-yellow: #fdd500;
+  --hero-black: #0f0f0c;
   --hero-white: #ffffff;
+  --hero-cyan: #00e5ff;
+  --hero-magenta: #ff1ed2;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
 }

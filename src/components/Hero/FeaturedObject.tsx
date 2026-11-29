@@ -33,7 +33,7 @@ export function FeaturedObject({
               width={1200}
               height={974}
               fetchPriority="high"
-              decoding="async"
+              decoding="sync"
               draggable={false}
               className="hero-object-img"
             />

@@ -21,11 +21,11 @@
   isolation: isolate;
 }
 
-/* Intro Graphic Stage Layers (non-blocking, defaults hidden if animations don't run) */
+/* Phase 01-03 Graphic Intro Layers (defaults hidden if animations don't run) */
 .hero-intro-curtain {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   background-color: var(--hero-black);
   pointer-events: none;
   opacity: 0;
@@ -35,9 +35,8 @@
 .hero-canvas-reveal {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
   background-color: var(--hero-yellow);
-  will-change: clip-path, transform;
 }
 
 /* Editorial Swiss Hairlines */
@@ -63,8 +62,20 @@
   display: block;
 }
 
-/* Top Editorial Header */
+/* Top Editorial Header — uses CSS vars so GSAP transitions yellow-on-black -> black-on-yellow cleanly */
 .hero-header {
+  --header-ink: var(--hero-black);
+  --header-border: var(--hero-black);
+  --header-divider: rgba(15, 15, 12, 0.2);
+  --header-tag-bg: var(--hero-white);
+  --header-tag-ink: var(--hero-black);
+  --header-dark-bg: var(--hero-black);
+  --header-dark-ink: var(--hero-yellow);
+  --header-active-bg: var(--hero-black);
+  --header-active-ink: var(--hero-yellow);
+  --header-toggle-bg: var(--hero-yellow);
+  --header-toggle-ink: var(--hero-black);
+
   position: relative;
   z-index: 30;
   display: flex;
@@ -72,7 +83,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: clamp(1rem, 2.2vw, 1.75rem) clamp(1rem, 3vw, 2.5rem);
-  border-bottom: 1px solid rgba(8, 8, 8, 0.2);
+  border-bottom: 1px solid var(--header-divider);
+  color: var(--header-ink);
 }
 
 .hero-brand-group {
@@ -88,8 +100,14 @@
   font-size: clamp(1rem, 1.4vw, 1.25rem);
   letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--hero-black);
+  color: var(--header-ink);
   text-transform: uppercase;
+}
+
+.hero-header-emblem {
+  color: var(--header-ink);
+  align-items: center;
+  justify-content: center;
 }
 
 .hero-tag {
@@ -98,16 +116,16 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.25rem 0.55rem;
-  border: 1px solid var(--hero-black);
-  background-color: var(--hero-white);
-  color: var(--hero-black);
+  border: 1px solid var(--header-border);
+  background-color: var(--header-tag-bg);
+  color: var(--header-tag-ink);
   line-height: 1.1;
   white-space: nowrap;
 }
 
 .hero-tag--dark {
-  background-color: var(--hero-black);
-  color: var(--hero-yellow);
+  background-color: var(--header-dark-bg);
+  color: var(--header-dark-ink);
 }
 
 .hero-nav {
@@ -123,21 +141,25 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 0.375rem 0.75rem;
-  border: 1px solid var(--hero-black);
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
   background-color: transparent;
-  color: var(--hero-black);
+  color: var(--header-ink);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-nav-item[data-active='true'] {
+  background-color: var(--header-active-bg);
+  color: var(--header-active-ink);
 }
 
 .hero-nav-item:hover,
 .hero-nav-item:focus-visible {
   background-color: var(--hero-black);
   color: var(--hero-yellow);
+  border-color: var(--hero-black);
 }
 
 .hero-nav-item:focus-visible,
@@ -153,18 +175,18 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 0.375rem 0.65rem;
-  border: 1px solid var(--hero-black);
-  background-color: var(--hero-yellow);
-  color: var(--hero-black);
+  border: 1px solid var(--header-border);
+  border-radius: 999px;
+  background-color: var(--header-toggle-bg);
+  color: var(--header-toggle-ink);
+  white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
 }
 
 .hero-motion-toggle:hover {
   background-color: var(--hero-black);
   color: var(--hero-white);
+  border-color: var(--hero-black);
 }
 
 /* Center Composition Stage */
@@ -197,11 +219,12 @@
 
 .hero-line-mask--bottom {
   margin-top: -0.06em;
-  margin-left: clamp(0.02em, 5.5vw, 7rem);
+  margin-left: clamp(0.02em, 4.5vw, 5.5rem);
 }
 
 .hero-headline-line {
-  display: block;
+  position: relative;
+  display: inline-block;
   font-family: var(--font-display);
   font-weight: 700;
   text-transform: uppercase;
@@ -210,16 +233,31 @@
 }
 
 .hero-headline-line--top {
-  font-size: clamp(3.35rem, 11.4vw, 11.75rem);
+  font-size: clamp(3.35rem, 11vw, 11.2rem);
   line-height: 0.87;
   letter-spacing: -0.055em;
 }
 
 .hero-headline-line--bottom {
-  font-size: clamp(3.55rem, 13.6vw, 14.5rem);
+  font-size: clamp(3.55rem, 13vw, 13.8rem);
   line-height: 0.85;
   letter-spacing: -0.062em;
   white-space: nowrap;
+}
+
+.hero-flourish-wrap {
+  position: relative;
+  margin-left: clamp(14vw, 31vw, 36rem);
+  margin-top: clamp(0.1rem, 0.45vw, 0.45rem);
+  width: clamp(12rem, 26vw, 25rem);
+  pointer-events: none;
+}
+
+.hero-curiosity-flourish {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 .hero-typo-meta {
@@ -245,10 +283,10 @@
 .hero-object-anchor {
   position: absolute;
   z-index: 20;
-  right: clamp(2vw, 6vw, 8vw);
-  top: 46%;
+  right: clamp(5vw, 12vw, 16vw);
+  top: 52%;
   transform: translateY(-48%);
-  width: clamp(220px, 31vw, 490px);
+  width: clamp(235px, 28vw, 430px);
   pointer-events: none;
 }
 
@@ -256,7 +294,7 @@
   position: relative;
   width: 100%;
   will-change: transform, opacity;
-  transform: rotate(-7deg);
+  transform: rotate(-6deg);
 }
 
 .hero-object-shadow {
@@ -268,9 +306,9 @@
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(8, 8, 8, 0.34) 0%,
-    rgba(8, 8, 8, 0.14) 48%,
-    rgba(8, 8, 8, 0) 76%
+    rgba(15, 15, 12, 0.34) 0%,
+    rgba(15, 15, 12, 0.14) 48%,
+    rgba(15, 15, 12, 0) 76%
   );
   filter: blur(14px);
   transform: rotate(3deg);
@@ -294,7 +332,7 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 18px 24px rgba(8, 8, 8, 0.22));
+  filter: drop-shadow(0 18px 24px rgba(15, 15, 12, 0.22));
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -328,7 +366,7 @@
   padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 3vw, 2.5rem)
     clamp(1.25rem, 2.5vw, 2rem);
   border-top: 1px solid var(--hero-black);
-  background-color: rgba(249, 233, 0, 0.88);
+  background-color: var(--hero-yellow);
 }
 
 .hero-bio-block {
@@ -446,7 +484,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(8, 8, 8, 0.72);
+  color: rgba(15, 15, 12, 0.72);
   pointer-events: none;
 }
 
@@ -461,16 +499,16 @@
   }
 
   .hero-headline-line--top {
-    font-size: clamp(3.2rem, 11.8vw, 6.8rem);
+    font-size: clamp(3.2rem, 11.4vw, 6.8rem);
   }
 
   .hero-headline-line--bottom {
-    font-size: clamp(3.4rem, 13.2vw, 7.8rem);
+    font-size: clamp(3.4rem, 12.8vw, 7.6rem);
   }
 
   .hero-object-anchor {
     right: 2.5vw;
-    top: 52%;
+    top: 55%;
     width: clamp(220px, 37vw, 340px);
   }
 
@@ -488,7 +526,6 @@
   .hero-stage {
     min-height: 100svh;
     height: auto;
-    min-height: 100svh;
   }
 
   .hero-header {
@@ -503,10 +540,14 @@
     display: none;
   }
 
+  .hero-header .hero-tag--dark {
+    display: none;
+  }
+
   .hero-center {
-    padding: 1.25rem 1rem 0.5rem;
-    justify-content: space-between;
-    gap: 0.75rem;
+    padding: 1.35rem 1rem 1rem;
+    justify-content: center;
+    gap: 1.5rem;
   }
 
   .hero-line-mask--top,
@@ -516,6 +557,13 @@
 
   .hero-line-mask--bottom {
     margin-top: -0.02em;
+  }
+
+  .hero-flourish-wrap {
+    margin-left: auto;
+    margin-right: 0.5rem;
+    margin-top: 0.25rem;
+    width: clamp(9rem, 42vw, 13rem);
   }
 
   .hero-headline-line--top {
@@ -529,15 +577,15 @@
     white-space: nowrap;
   }
 
-  /* Recompose Flipper Zero cleanly below/overlapping bottom edge of headline */
+  /* Recompose Flipper Zero cleanly below headline flourish */
   .hero-object-anchor {
     position: relative;
     right: auto;
     top: auto;
     transform: none;
     align-self: flex-end;
-    width: min(74vw, 290px);
-    margin-top: -1.15rem;
+    width: min(78vw, 300px);
+    margin-top: 0.35rem;
     margin-right: 0.25rem;
     margin-bottom: 0.5rem;
   }

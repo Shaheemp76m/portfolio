@@ -15,8 +15,8 @@ const NAV_ITEMS = [
 ] as const;
 
 /**
- * Minimal editorial top bar containing portfolio identity, metadata,
- * compact interactive hero index buttons, and WCAG motion pause toggle.
+ * Fixed editorial header visible from 0.00s: transitions from yellow-on-black
+ * during the Phase 01 organic graphic intro to black-on-yellow as the canvas fills.
  */
 export function HeroHeader({
   headerRef,
@@ -35,6 +35,16 @@ export function HeroHeader({
         </span>
       </div>
 
+      {/* Editorial center emblem echoing the reference header rhythm */}
+      <div className="hero-header-emblem hidden lg:flex" aria-hidden="true">
+        <svg width="38" height="18" viewBox="0 0 38 18" fill="none">
+          <ellipse cx="19" cy="9" rx="17" ry="7.5" stroke="currentColor" strokeWidth="1.25" />
+          <ellipse cx="19" cy="9" rx="11" ry="7.5" stroke="currentColor" strokeWidth="1.25" />
+          <ellipse cx="19" cy="9" rx="5" ry="7.5" stroke="currentColor" strokeWidth="1.25" />
+          <line x1="19" y1="1.5" x2="19" y2="16.5" stroke="currentColor" strokeWidth="1.25" />
+        </svg>
+      </div>
+
       <nav className="hero-nav" aria-label="Hero editorial index">
         {NAV_ITEMS.map((item, index) => {
           const isActive = activeTopic === item.id;
@@ -44,9 +54,10 @@ export function HeroHeader({
               type="button"
               onClick={() => onSelectTopic(item.id)}
               aria-current={isActive ? 'true' : undefined}
+              data-active={isActive ? 'true' : 'false'}
               className={`hero-nav-item ${
                 index > 0 ? 'hero-nav-item--secondary' : ''
-              } ${isActive ? '!bg-[#080808] !text-[#F9E900]' : ''}`}
+              }`}
             >
               {item.label}
             </button>
