@@ -15,26 +15,14 @@ export interface HeroIntroRefs {
   particlesGroup: SVGGElement | null;
   scallopPath: SVGPathElement | null;
   yellowCanvas: HTMLDivElement | null;
-  gridLines: HTMLDivElement | null;
-  primaryCluster: SVGGElement | null;
-  secondaryCluster: SVGGElement | null;
-  accentMarks: SVGGElement | null;
-  typoMeta: HTMLDivElement | null;
-  lineTop: HTMLSpanElement | null;
-  lineBottom: HTMLSpanElement | null;
-  flourishPath: SVGPathElement | null;
-  flourishDot: SVGCircleElement | null;
-  objectShell: HTMLDivElement | null;
-  objectShadow: HTMLDivElement | null;
-  objectLabel: HTMLDivElement | null;
-  header: HTMLElement | null;
-  footer: HTMLElement | null;
-  scrollIndicator: HTMLDivElement | null;
+  shaheemText: HTMLHeadingElement | null;
+  portrait: HTMLDivElement | null;
 }
 
 export interface HeroIntroOptions {
   reducedMotion: boolean;
   isCompactViewport: boolean;
+  paused?: boolean;
   onComplete?: () => void;
 }
 
@@ -42,29 +30,23 @@ export interface HeroIntroOptions {
  * Re-engineered frame-accurate master opening timeline matching the reference choreography:
  * 0.00–0.12s: Phase 01 — Centralized organic metaball cluster with cyan/magenta edge outlines
  * 0.12–0.32s: Phase 02 — Diagonal wavy fluid expansion & parallel yellow bands
- * 0.28–0.62s: Phase 03 — Scalloped yellow canvas merge (#FDD500) + irregular halftone dots
- * 0.30–1.20s: Phase 04 — Clipped headline reveal + progressive SVG handwritten flourish
- * 0.50–1.30s: Phase 05 — Orange Flipper Zero rises from below to overlap typography
- * 1.10–1.55s: Phase 06 — Supporting elements & final composition settle
+ * 0.28–0.62s: Phase 03 — Scalloped yellow canvas merge (#FDD500)
+ * 0.32–1.28s: Phase 04 — SHAHEEM typography & foreground portrait settle
  */
 export function createHeroIntroTimeline(
   refs: HeroIntroRefs,
-  { reducedMotion, isCompactViewport, onComplete }: HeroIntroOptions,
+  { reducedMotion, isCompactViewport, paused = false, onComplete }: HeroIntroOptions,
 ): gsap.core.Timeline | null {
-  const settledTilt = isCompactViewport ? -5 : -6;
-
   if (reducedMotion) {
     if (refs.introCurtain) {
       gsap.set(refs.introCurtain, { autoAlpha: 0, display: 'none' });
-    }
-    if (refs.objectShell) {
-      gsap.set(refs.objectShell, { rotation: settledTilt, opacity: 1 });
     }
     onComplete?.();
     return null;
   }
 
   const timeline = gsap.timeline({
+    paused,
     defaults: { ease: 'power3.out' },
     onComplete: () => {
       if (refs.introCurtain) {
@@ -74,12 +56,10 @@ export function createHeroIntroTimeline(
     },
   });
 
-  // Collect metaball circle nodes for synchronized fluid radius growth
   const metaballCircles = refs.metaballGroup
     ? Array.from(refs.metaballGroup.querySelectorAll('circle'))
     : [];
 
-  // Synchronized initial pre-paint state
   if (refs.introCurtain) {
     gsap.set(refs.introCurtain, {
       autoAlpha: 1,
@@ -89,10 +69,6 @@ export function createHeroIntroTimeline(
 
   if (refs.yellowCanvas) {
     gsap.set(refs.yellowCanvas, { opacity: 0 });
-  }
-
-  if (refs.gridLines) {
-    gsap.set(refs.gridLines, { opacity: 0 });
   }
 
   if (refs.metaballGroup) {
@@ -118,103 +94,18 @@ export function createHeroIntroTimeline(
     });
   }
 
-  // Header starts visible at 0.00s in yellow-on-black mode (reference Phase 01)
-  if (refs.header) {
-    gsap.set(refs.header, {
-      '--header-ink': '#FDD500',
-      '--header-border': 'rgba(253, 213, 0, 0.72)',
-      '--header-divider': 'rgba(253, 213, 0, 0.22)',
-      '--header-tag-bg': 'transparent',
-      '--header-tag-ink': '#FDD500',
-      '--header-dark-bg': '#FDD500',
-      '--header-dark-ink': '#0F0F0C',
-      '--header-active-bg': '#FDD500',
-      '--header-active-ink': '#0F0F0C',
-      '--header-toggle-bg': 'transparent',
-      '--header-toggle-ink': '#FDD500',
-      opacity: 1,
-    } as gsap.TweenVars);
-  }
-
-  if (refs.primaryCluster) {
-    gsap.set(refs.primaryCluster, {
-      scale: 1.28,
+  if (refs.shaheemText) {
+    gsap.set(refs.shaheemText, {
+      yPercent: 8,
       opacity: 0,
-      transformOrigin: '50% 50%',
     });
   }
 
-  if (refs.secondaryCluster) {
-    gsap.set(refs.secondaryCluster, {
-      scale: 1.24,
+  if (refs.portrait) {
+    gsap.set(refs.portrait, {
+      yPercent: isCompactViewport ? 45 : 60,
       opacity: 0,
-      transformOrigin: '50% 50%',
     });
-  }
-
-  if (refs.accentMarks) {
-    gsap.set(refs.accentMarks, {
-      scale: 0.88,
-      opacity: 0,
-      transformOrigin: '50% 50%',
-    });
-  }
-
-  if (refs.typoMeta) {
-    gsap.set(refs.typoMeta, { clipPath: 'inset(0 100% 0 0)', opacity: 0 });
-  }
-
-  if (refs.lineTop) {
-    gsap.set(refs.lineTop, { yPercent: 126, scale: 0.92, transformOrigin: '0% 100%' });
-  }
-
-  if (refs.lineBottom) {
-    gsap.set(refs.lineBottom, { yPercent: 126, scale: 0.92, transformOrigin: '0% 100%' });
-  }
-
-  if (refs.flourishPath) {
-    const length = refs.flourishPath.getTotalLength();
-    gsap.set(refs.flourishPath, {
-      strokeDasharray: length,
-      strokeDashoffset: length,
-      opacity: 1,
-    });
-  }
-
-  if (refs.flourishDot) {
-    gsap.set(refs.flourishDot, {
-      scale: 0,
-      opacity: 0,
-      transformOrigin: '50% 50%',
-    });
-  }
-
-  // Flipper Zero begins below the visible composition (Phase 05)
-  if (refs.objectShell) {
-    gsap.set(refs.objectShell, {
-      xPercent: 4,
-      yPercent: isCompactViewport ? 95 : 122,
-      scale: isCompactViewport ? 0.78 : 0.72,
-      rotation: -14,
-      opacity: 0,
-      transformOrigin: '50% 50%',
-    });
-  }
-
-  if (refs.objectShadow) {
-    gsap.set(refs.objectShadow, { scale: 0.6, opacity: 0 });
-  }
-
-  if (refs.objectLabel) {
-    gsap.set(refs.objectLabel, { y: 12, opacity: 0 });
-  }
-
-  if (refs.footer) {
-    gsap.set(refs.footer, { y: 20, opacity: 0 });
-  }
-
-  if (refs.scrollIndicator) {
-    gsap.set(refs.scrollIndicator, { y: 12, opacity: 0 });
   }
 
   // =========================================================================
@@ -248,7 +139,6 @@ export function createHeroIntroTimeline(
     );
   });
 
-  // Offset bands diagonally so wavy ribbons visibly stretch outward
   if (refs.bandRefs[0]) {
     timeline.to(
       refs.bandRefs[0],
@@ -301,7 +191,7 @@ export function createHeroIntroTimeline(
   }
 
   // =========================================================================
-  // PHASE 03 (0.28–0.62s): Scalloped yellow shape merge & halftone black dots
+  // PHASE 03 (0.28–0.62s): Scalloped yellow shape merge
   // =========================================================================
   metaballCircles.forEach((circle) => {
     const endR = Number(circle.getAttribute('data-end-r') ?? 36);
@@ -366,222 +256,32 @@ export function createHeroIntroTimeline(
     );
   }
 
-  // Header seamlessly flips from yellow-on-black to black-on-yellow as yellow arrives
-  if (refs.header) {
-    timeline.to(
-      refs.header,
-      {
-        '--header-ink': '#0F0F0C',
-        '--header-border': '#0F0F0C',
-        '--header-divider': 'rgba(15, 15, 12, 0.2)',
-        '--header-tag-bg': '#FFFFFF',
-        '--header-tag-ink': '#0F0F0C',
-        '--header-dark-bg': '#0F0F0C',
-        '--header-dark-ink': '#FDD500',
-        '--header-active-bg': '#0F0F0C',
-        '--header-active-ink': '#FDD500',
-        '--header-toggle-bg': '#FDD500',
-        '--header-toggle-ink': '#0F0F0C',
-        duration: 0.24,
-        ease: 'power2.out',
-        clearProps:
-          '--header-ink,--header-border,--header-divider,--header-tag-bg,--header-tag-ink,--header-dark-bg,--header-dark-ink,--header-active-bg,--header-active-ink,--header-toggle-bg,--header-toggle-ink',
-      } as gsap.TweenVars,
-      0.34,
-    );
-  }
-
-  if (refs.gridLines) {
-    timeline.to(
-      refs.gridLines,
-      {
-        opacity: 1,
-        duration: 0.28,
-        ease: 'power2.out',
-      },
-      0.42,
-    );
-  }
-
-  // Irregular black halftone dots & rounded-squares emerge on the yellow surface
-  if (refs.primaryCluster) {
-    timeline.to(
-      refs.primaryCluster,
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.34,
-        ease: 'power3.out',
-      },
-      0.38,
-    );
-  }
-
-  if (refs.secondaryCluster) {
-    timeline.to(
-      refs.secondaryCluster,
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.34,
-        ease: 'power3.out',
-      },
-      0.42,
-    );
-  }
-
-  if (refs.accentMarks) {
-    timeline.to(
-      refs.accentMarks,
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out',
-      },
-      0.48,
-    );
-  }
-
   // =========================================================================
-  // PHASE 04 (0.30–1.20s): Typography masked reveal + drawn flourish stroke
+  // PHASE 04 (0.32–1.28s): SHAHEEM text rise + portrait slides up
   // =========================================================================
-  if (refs.typoMeta) {
+  if (refs.shaheemText) {
     timeline.to(
-      refs.typoMeta,
-      {
-        clipPath: 'inset(0 0% 0 0)',
-        opacity: 1,
-        duration: 0.36,
-        ease: 'power2.out',
-        clearProps: 'clipPath',
-      },
-      0.36,
-    );
-  }
-
-  if (refs.lineTop) {
-    timeline.to(
-      refs.lineTop,
+      refs.shaheemText,
       {
         yPercent: 0,
-        scale: 1,
-        duration: isCompactViewport ? 0.52 : 0.62,
+        opacity: 1,
+        duration: isCompactViewport ? 0.58 : 0.68,
         ease: 'power4.out',
       },
       0.32,
     );
   }
 
-  if (refs.lineBottom) {
+  if (refs.portrait) {
     timeline.to(
-      refs.lineBottom,
+      refs.portrait,
       {
         yPercent: 0,
-        scale: 1,
-        duration: isCompactViewport ? 0.56 : 0.66,
-        ease: 'power4.out',
-      },
-      0.4,
-    );
-  }
-
-  if (refs.flourishPath) {
-    timeline.to(
-      refs.flourishPath,
-      {
-        strokeDashoffset: 0,
-        duration: 0.56,
-        ease: 'power2.inOut',
-      },
-      0.62,
-    );
-  }
-
-  if (refs.flourishDot) {
-    timeline.to(
-      refs.flourishDot,
-      {
-        scale: 1,
         opacity: 1,
-        duration: 0.16,
-        ease: 'back.out(2)',
-      },
-      1.1,
-    );
-  }
-
-  // =========================================================================
-  // PHASE 05 (0.50–1.30s): Orange Flipper Zero rises from below & overlaps
-  // =========================================================================
-  if (refs.objectShell) {
-    timeline.to(
-      refs.objectShell,
-      {
-        xPercent: 0,
-        yPercent: 0,
-        scale: 1,
-        rotation: settledTilt,
-        opacity: 1,
-        duration: isCompactViewport ? 0.7 : 0.8,
+        duration: isCompactViewport ? 0.72 : 0.82,
         ease: 'power3.out',
       },
-      0.5,
-    );
-  }
-
-  if (refs.objectShadow) {
-    timeline.to(
-      refs.objectShadow,
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.58,
-        ease: 'power2.out',
-      },
-      0.72,
-    );
-  }
-
-  if (refs.objectLabel) {
-    timeline.to(
-      refs.objectLabel,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.32,
-        ease: 'power2.out',
-      },
-      1.12,
-    );
-  }
-
-  // =========================================================================
-  // PHASE 06 (1.10–1.55s): Supporting elements & composition settle
-  // =========================================================================
-  if (refs.footer) {
-    timeline.to(
-      refs.footer,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.44,
-        ease: 'power3.out',
-      },
-      1.04,
-    );
-  }
-
-  if (refs.scrollIndicator) {
-    timeline.to(
-      refs.scrollIndicator,
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.36,
-        ease: 'power2.out',
-      },
-      1.18,
+      0.46,
     );
   }
 
