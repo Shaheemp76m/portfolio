@@ -109,7 +109,6 @@ export interface DotPatternProps {
   primaryScrollRef: RefObject<SVGGElement | null>;
   primaryClusterRef: RefObject<SVGGElement | null>;
   secondaryClusterRef: RefObject<SVGGElement | null>;
-  accentMarksRef: RefObject<SVGGElement | null>;
   compact?: boolean;
 }
 
@@ -154,7 +153,6 @@ export function DotPattern({
   primaryScrollRef,
   primaryClusterRef,
   secondaryClusterRef,
-  accentMarksRef,
   compact = false,
 }: DotPatternProps) {
   const primaryMarks = compact ? MOBILE_MARKS : HALFTONE.primary;
@@ -176,25 +174,6 @@ export function DotPattern({
             {HALFTONE.secondary.map(renderMark)}
           </g>
         )}
-
-        <g ref={accentMarksRef} stroke="#0F0F0C" strokeWidth="1.2">
-          {!compact && (
-            <>
-              <circle cx="176" cy="176" r="22" strokeDasharray="3 4" />
-              <path d="M164 176 H188 M176 164 V188" />
-              <path d="M740 132 L754 132 M747 125 L747 139" />
-              <line x1="84" y1="208" x2="132" y2="208" />
-              <circle cx="1310" cy="646" r="28" />
-              <path d="M1296 646 H1324 M1310 632 V660" />
-            </>
-          )}
-          {compact && (
-            <>
-              <circle cx="568" cy="605" r="18" strokeDasharray="3 4" />
-              <path d="M558 605 H578 M568 595 V615" />
-            </>
-          )}
-        </g>
       </svg>
     </div>
   );
