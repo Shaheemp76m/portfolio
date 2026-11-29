@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { createHeroIdleAnimations, type HeroIdleController } from '../../animations/heroIdle';
 import { createHeroInteractions } from '../../animations/heroInteractions';
@@ -6,24 +6,19 @@ import { createHeroIntroTimeline } from '../../animations/heroIntro';
 import { createHeroPreloaderTimeline } from '../../animations/heroPreloader';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { HeroBackground } from './HeroBackground';
-import { HeroFooter } from './HeroFooter';
-import { HeroHeader } from './HeroHeader';
 import { HeroPortrait } from './HeroPortrait';
 import { HeroTypography } from './HeroTypography';
 
 /**
  * Primary Hero Composition for Shaheem's personal portfolio.
- * Visual stack (bottom → top):
- *   Layer 0: Yellow canvas (#FFE900)
- *   Layer 5: Halftone dot pattern
- *   Layer 8: Intro curtain (black, fades out after preloader)
- *   Layer 10: SHAHEEM headline text
- *   Layer 20: Portrait cutout (transparent PNG, in front of text)
- *   Layer 30: Header / Footer
+ * Exact visual stack matching result.jpg:
+ *   Layer 0: Full-screen yellow background (#FFE900)
+ *   Layer 2: Preloader / metaball intro curtain (fades out after handoff)
+ *   Layer 10: Oversized black SHAHEEM typography
+ *   Layer 20: Transparent portrait cutout in the foreground
  */
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const [activeTopic, setActiveTopic] = useState<string>('overview');
   const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     return window.innerWidth < 768;
@@ -42,14 +37,7 @@ export function Hero() {
   const particlesGroupRef = useRef<SVGGElement>(null);
   const scallopPathRef = useRef<SVGPathElement>(null);
   const yellowCanvasRef = useRef<HTMLDivElement>(null);
-  const primaryScrollRef = useRef<SVGGElement>(null);
-  const primaryClusterRef = useRef<SVGGElement>(null);
-  const secondaryClusterRef = useRef<SVGGElement>(null);
 
-  const headerRef = useRef<HTMLElement>(null);
-  const footerRef = useRef<HTMLElement>(null);
-
-  // New SHAHEEM hero refs
   const shaheemRef = useRef<HTMLHeadingElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
 
@@ -81,12 +69,8 @@ export function Hero() {
           particlesGroup: particlesGroupRef.current,
           scallopPath: scallopPathRef.current,
           yellowCanvas: yellowCanvasRef.current,
-          primaryCluster: primaryClusterRef.current,
-          secondaryCluster: secondaryClusterRef.current,
           shaheemText: shaheemRef.current,
           portrait: portraitRef.current,
-          header: headerRef.current,
-          footer: footerRef.current,
         },
         {
           reducedMotion: prefersReducedMotion,
@@ -97,7 +81,6 @@ export function Hero() {
             idleControllerRef.current = createHeroIdleAnimations(
               {
                 portrait: portraitRef.current,
-                secondaryCluster: secondaryClusterRef.current,
               },
               compact,
             );
@@ -115,7 +98,7 @@ export function Hero() {
             magentaFlood: magentaFloodRef.current,
             greenFlood: greenFloodRef.current,
             particlesGroup: particlesGroupRef.current,
-            header: headerRef.current,
+            header: null,
           },
           {
             onHandoff: () => {
@@ -140,8 +123,6 @@ export function Hero() {
         runway: runwayRef.current,
         stage: stageRef.current,
         portrait: portraitRef.current,
-        primaryScroll: primaryScrollRef.current,
-        primaryCluster: primaryClusterRef.current,
       },
       {
         reducedMotion: prefersReducedMotion,
@@ -152,10 +133,6 @@ export function Hero() {
 
     return cleanup;
   }, [prefersReducedMotion, isCompactViewport]);
-
-  const handleSelectTopic = useCallback((topic: string) => {
-    setActiveTopic(topic);
-  }, []);
 
   return (
     <main ref={runwayRef} className="hero-runway">
@@ -175,27 +152,13 @@ export function Hero() {
           particlesGroupRef={particlesGroupRef}
           scallopPathRef={scallopPathRef}
           yellowCanvasRef={yellowCanvasRef}
-          primaryScrollRef={primaryScrollRef}
-          primaryClusterRef={primaryClusterRef}
-          secondaryClusterRef={secondaryClusterRef}
-          isCompactViewport={isCompactViewport}
         />
 
-        <HeroHeader
-          headerRef={headerRef}
-          activeTopic={activeTopic}
-          onSelectTopic={handleSelectTopic}
-        />
-
-        {/* Central composition: SHAHEEM text behind portrait */}
         <div className="hero-center">
           <HeroTypography shaheemRef={shaheemRef} />
         </div>
 
-        {/* Portrait — absolutely positioned, in front of SHAHEEM text */}
         <HeroPortrait portraitRef={portraitRef} />
-
-        <HeroFooter footerRef={footerRef} />
       </section>
     </main>
   );
