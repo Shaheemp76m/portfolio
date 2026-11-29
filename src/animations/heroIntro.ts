@@ -35,6 +35,7 @@ export interface HeroIntroRefs {
 export interface HeroIntroOptions {
   reducedMotion: boolean;
   isCompactViewport: boolean;
+  paused?: boolean;
   onComplete?: () => void;
 }
 
@@ -49,7 +50,7 @@ export interface HeroIntroOptions {
  */
 export function createHeroIntroTimeline(
   refs: HeroIntroRefs,
-  { reducedMotion, isCompactViewport, onComplete }: HeroIntroOptions,
+  { reducedMotion, isCompactViewport, paused = false, onComplete }: HeroIntroOptions,
 ): gsap.core.Timeline | null {
   const settledTilt = isCompactViewport ? -5 : -6;
 
@@ -65,6 +66,7 @@ export function createHeroIntroTimeline(
   }
 
   const timeline = gsap.timeline({
+    paused,
     defaults: { ease: 'power3.out' },
     onComplete: () => {
       if (refs.introCurtain) {
@@ -118,7 +120,7 @@ export function createHeroIntroTimeline(
     });
   }
 
-  // Header starts visible at 0.00s in yellow-on-black mode (reference Phase 01)
+  // Header starts in yellow-on-black mode; when paused for preloader, keep opacity 0 until Stage 2 reveals it
   if (refs.header) {
     gsap.set(refs.header, {
       '--header-ink': '#FDD500',
@@ -132,7 +134,7 @@ export function createHeroIntroTimeline(
       '--header-active-ink': '#0F0F0C',
       '--header-toggle-bg': 'transparent',
       '--header-toggle-ink': '#FDD500',
-      opacity: 1,
+      ...(paused ? {} : { opacity: 1 }),
     } as gsap.TweenVars);
   }
 

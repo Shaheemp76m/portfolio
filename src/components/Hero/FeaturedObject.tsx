@@ -28,10 +28,10 @@ export function FeaturedObject({
         <div ref={idleRef} className="hero-object-idle">
           <div ref={pointerRef} className="hero-object-pointer">
             <img
-              src="/assets/flipper-zero-orange.webp"
-              alt="Orange Flipper Zero handheld hardware device floating across the portfolio headline"
-              width={1200}
-              height={974}
+              src="/assets/cybrdeck.webp"
+              alt="Custom yellow and black handheld CyberDeck hardware device floating across the portfolio headline"
+              width={903}
+              height={1382}
               fetchPriority="high"
               decoding="sync"
               draggable={false}

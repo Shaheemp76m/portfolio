@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { createHeroIdleAnimations, type HeroIdleController } from '../../animations/heroIdle';
 import { createHeroInteractions } from '../../animations/heroInteractions';
 import { createHeroIntroTimeline } from '../../animations/heroIntro';
+import { createHeroPreloaderTimeline } from '../../animations/heroPreloader';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { FeaturedObject } from './FeaturedObject';
 import { HeroBackground } from './HeroBackground';
@@ -34,6 +35,10 @@ export function Hero() {
   const stageRef = useRef<HTMLElement>(null);
   const introCurtainRef = useRef<HTMLDivElement>(null);
   const metaballGroupRef = useRef<SVGGElement>(null);
+  const liquidDropletRef = useRef<SVGPathElement>(null);
+  const cyanFloodRef = useRef<SVGFEFloodElement>(null);
+  const magentaFloodRef = useRef<SVGFEFloodElement>(null);
+  const greenFloodRef = useRef<SVGFEFloodElement>(null);
   const bandRefs = useRef<(SVGGElement | null)[]>([]);
   const particlesGroupRef = useRef<SVGGElement>(null);
   const scallopPathRef = useRef<SVGPathElement>(null);
@@ -85,7 +90,7 @@ export function Hero() {
     const compact = isCompactRef.current;
 
     const ctx = gsap.context(() => {
-      createHeroIntroTimeline(
+      const introTl = createHeroIntroTimeline(
         {
           introCurtain: introCurtainRef.current,
           metaballGroup: metaballGroupRef.current,
@@ -112,6 +117,7 @@ export function Hero() {
         {
           reducedMotion: prefersReducedMotion,
           isCompactViewport: compact,
+          paused: !prefersReducedMotion,
           onComplete: () => {
             if (prefersReducedMotion) return;
             const controller = createHeroIdleAnimations(
@@ -130,6 +136,26 @@ export function Hero() {
           },
         },
       );
+
+      if (!prefersReducedMotion && introTl) {
+        createHeroPreloaderTimeline(
+          {
+            introCurtain: introCurtainRef.current,
+            metaballGroup: metaballGroupRef.current,
+            liquidDroplet: liquidDropletRef.current,
+            cyanFlood: cyanFloodRef.current,
+            magentaFlood: magentaFloodRef.current,
+            greenFlood: greenFloodRef.current,
+            particlesGroup: particlesGroupRef.current,
+            header: headerRef.current,
+          },
+          {
+            onHandoff: () => {
+              introTl.play(0);
+            },
+          },
+        );
+      }
     }, stageRef);
 
     return () => {
@@ -203,6 +229,10 @@ export function Hero() {
         <HeroBackground
           introCurtainRef={introCurtainRef}
           metaballGroupRef={metaballGroupRef}
+          liquidDropletRef={liquidDropletRef}
+          cyanFloodRef={cyanFloodRef}
+          magentaFloodRef={magentaFloodRef}
+          greenFloodRef={greenFloodRef}
           bandRefs={bandRefs}
           particlesGroupRef={particlesGroupRef}
           scallopPathRef={scallopPathRef}

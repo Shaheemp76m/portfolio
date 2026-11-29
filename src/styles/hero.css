@@ -30,6 +30,19 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-metaball-svg {
+  width: 50%;
+  height: 50%;
+  transform: scale(2.04);
+  transform-origin: center center;
+  display: block;
+  will-change: transform;
 }
 
 .hero-canvas-reveal {
@@ -279,14 +292,14 @@
   background-color: var(--hero-black);
 }
 
-/* Featured Object — Orange Flipper Zero */
+/* Featured Object — Custom CyberDeck */
 .hero-object-anchor {
   position: absolute;
   z-index: 20;
-  right: clamp(5vw, 12vw, 16vw);
+  right: clamp(5vw, 11vw, 15vw);
   top: 52%;
   transform: translateY(-48%);
-  width: clamp(235px, 28vw, 430px);
+  width: clamp(200px, 21.5vw, 325px);
   pointer-events: none;
 }
 
@@ -507,9 +520,9 @@
   }
 
   .hero-object-anchor {
-    right: 2.5vw;
-    top: 55%;
-    width: clamp(220px, 37vw, 340px);
+    right: 3vw;
+    top: 54%;
+    width: clamp(190px, 27vw, 270px);
   }
 
   .hero-nav-hide-tablet {
@@ -577,16 +590,16 @@
     white-space: nowrap;
   }
 
-  /* Recompose Flipper Zero cleanly below headline flourish */
+  /* Recompose CyberDeck cleanly below headline flourish */
   .hero-object-anchor {
     position: relative;
     right: auto;
     top: auto;
     transform: none;
     align-self: flex-end;
-    width: min(78vw, 300px);
-    margin-top: 0.35rem;
-    margin-right: 0.25rem;
+    width: min(54vw, 230px);
+    margin-top: 0.25rem;
+    margin-right: 0.5rem;
     margin-bottom: 0.5rem;
   }
 
