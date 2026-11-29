@@ -1,8 +1,7 @@
 import gsap from 'gsap';
 
 export interface HeroIdleRefs {
-  objectIdle: HTMLDivElement | null;
-  objectShadow: HTMLDivElement | null;
+  portrait: HTMLDivElement | null;
   secondaryCluster: SVGGElement | null;
 }
 
@@ -22,25 +21,12 @@ export function createHeroIdleAnimations(
 ): HeroIdleController {
   const tweens: gsap.core.Tween[] = [];
 
-  if (refs.objectIdle) {
+  // Gentle portrait breathe — very subtle vertical float
+  if (refs.portrait) {
     tweens.push(
-      gsap.to(refs.objectIdle, {
-        y: isCompactViewport ? -6 : -11,
-        rotation: isCompactViewport ? 0.8 : 1.35,
-        duration: 2.8,
-        yoyo: true,
-        repeat: -1,
-        ease: 'sine.inOut',
-      }),
-    );
-  }
-
-  if (refs.objectShadow) {
-    tweens.push(
-      gsap.to(refs.objectShadow, {
-        scaleX: 0.93,
-        opacity: 0.72,
-        duration: 2.8,
+      gsap.to(refs.portrait, {
+        y: isCompactViewport ? -5 : -9,
+        duration: 3.2,
         yoyo: true,
         repeat: -1,
         ease: 'sine.inOut',

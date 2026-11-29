@@ -5,15 +5,21 @@ import { createHeroInteractions } from '../../animations/heroInteractions';
 import { createHeroIntroTimeline } from '../../animations/heroIntro';
 import { createHeroPreloaderTimeline } from '../../animations/heroPreloader';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { FeaturedObject } from './FeaturedObject';
 import { HeroBackground } from './HeroBackground';
 import { HeroFooter } from './HeroFooter';
 import { HeroHeader } from './HeroHeader';
+import { HeroPortrait } from './HeroPortrait';
 import { HeroTypography } from './HeroTypography';
 
 /**
  * Primary Hero Composition for Shaheem's personal portfolio.
- * Separates presentation markup from GSAP choreography, idle loops, and pointer tracking.
+ * Visual stack (bottom → top):
+ *   Layer 0: Yellow canvas (#FFE900)
+ *   Layer 5: Halftone dot pattern
+ *   Layer 8: Intro curtain (black, fades out after preloader)
+ *   Layer 10: SHAHEEM headline text
+ *   Layer 20: Portrait cutout (transparent PNG, in front of text)
+ *   Layer 30: Header / Footer
  */
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -41,19 +47,11 @@ export function Hero() {
   const secondaryClusterRef = useRef<SVGGElement>(null);
 
   const headerRef = useRef<HTMLElement>(null);
-  const lineTopRef = useRef<HTMLSpanElement>(null);
-  const lineBottomRef = useRef<HTMLSpanElement>(null);
-  const lineTopParallaxRef = useRef<HTMLDivElement>(null);
-  const lineBottomParallaxRef = useRef<HTMLDivElement>(null);
-  const flourishPathRef = useRef<SVGPathElement>(null);
-  const flourishDotRef = useRef<SVGCircleElement>(null);
-
-  const objectShellRef = useRef<HTMLDivElement>(null);
-  const objectShadowRef = useRef<HTMLDivElement>(null);
-  const objectIdleRef = useRef<HTMLDivElement>(null);
-  const objectPointerRef = useRef<HTMLDivElement>(null);
-
   const footerRef = useRef<HTMLElement>(null);
+
+  // New SHAHEEM hero refs
+  const shaheemRef = useRef<HTMLHeadingElement>(null);
+  const portraitRef = useRef<HTMLDivElement>(null);
 
   const idleControllerRef = useRef<HeroIdleController | null>(null);
   const isCompactRef = useRef(isCompactViewport);
@@ -85,12 +83,8 @@ export function Hero() {
           yellowCanvas: yellowCanvasRef.current,
           primaryCluster: primaryClusterRef.current,
           secondaryCluster: secondaryClusterRef.current,
-          lineTop: lineTopRef.current,
-          lineBottom: lineBottomRef.current,
-          flourishPath: flourishPathRef.current,
-          flourishDot: flourishDotRef.current,
-          objectShell: objectShellRef.current,
-          objectShadow: objectShadowRef.current,
+          shaheemText: shaheemRef.current,
+          portrait: portraitRef.current,
           header: headerRef.current,
           footer: footerRef.current,
         },
@@ -102,8 +96,7 @@ export function Hero() {
             if (prefersReducedMotion) return;
             idleControllerRef.current = createHeroIdleAnimations(
               {
-                objectIdle: objectIdleRef.current,
-                objectShadow: objectShadowRef.current,
+                portrait: portraitRef.current,
                 secondaryCluster: secondaryClusterRef.current,
               },
               compact,
@@ -146,10 +139,7 @@ export function Hero() {
       {
         runway: runwayRef.current,
         stage: stageRef.current,
-        lineTopParallax: lineTopParallaxRef.current,
-        lineBottomParallax: lineBottomParallaxRef.current,
-        objectPointer: objectPointerRef.current,
-        objectShadow: objectShadowRef.current,
+        portrait: portraitRef.current,
         primaryScroll: primaryScrollRef.current,
         primaryCluster: primaryClusterRef.current,
       },
@@ -197,23 +187,13 @@ export function Hero() {
           onSelectTopic={handleSelectTopic}
         />
 
+        {/* Central composition: SHAHEEM text behind portrait */}
         <div className="hero-center">
-          <HeroTypography
-            lineTopRef={lineTopRef}
-            lineBottomRef={lineBottomRef}
-            lineTopParallaxRef={lineTopParallaxRef}
-            lineBottomParallaxRef={lineBottomParallaxRef}
-            flourishPathRef={flourishPathRef}
-            flourishDotRef={flourishDotRef}
-          />
-
-          <FeaturedObject
-            shellRef={objectShellRef}
-            shadowRef={objectShadowRef}
-            idleRef={objectIdleRef}
-            pointerRef={objectPointerRef}
-          />
+          <HeroTypography shaheemRef={shaheemRef} />
         </div>
+
+        {/* Portrait — absolutely positioned, in front of SHAHEEM text */}
+        <HeroPortrait portraitRef={portraitRef} />
 
         <HeroFooter footerRef={footerRef} />
       </section>

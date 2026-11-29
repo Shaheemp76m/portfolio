@@ -6,10 +6,7 @@ gsap.registerPlugin(ScrollTrigger);
 export interface HeroInteractionRefs {
   runway: HTMLElement | null;
   stage: HTMLElement | null;
-  lineTopParallax: HTMLDivElement | null;
-  lineBottomParallax: HTMLDivElement | null;
-  objectPointer: HTMLDivElement | null;
-  objectShadow: HTMLDivElement | null;
+  portrait: HTMLDivElement | null;
   primaryScroll: SVGGElement | null;
   primaryCluster: SVGGElement | null;
 }
@@ -49,22 +46,12 @@ export function createHeroInteractions(
       triggers.push(scrollTl.scrollTrigger);
     }
 
-    if (refs.lineTopParallax) {
+    // Portrait scrolls upward slightly as user scrolls (parallax depth)
+    if (refs.portrait) {
       scrollTl.to(
-        refs.lineTopParallax,
+        refs.portrait,
         {
-          x: isCompactViewport ? -14 : -42,
-          ease: 'none',
-        },
-        0,
-      );
-    }
-
-    if (refs.lineBottomParallax) {
-      scrollTl.to(
-        refs.lineBottomParallax,
-        {
-          x: isCompactViewport ? 16 : 48,
+          y: isCompactViewport ? -24 : -52,
           ease: 'none',
         },
         0,
@@ -77,18 +64,6 @@ export function createHeroInteractions(
         {
           y: isCompactViewport ? -20 : -46,
           x: isCompactViewport ? 10 : 24,
-          ease: 'none',
-        },
-        0,
-      );
-    }
-
-    if (refs.objectPointer) {
-      scrollTl.to(
-        refs.objectPointer,
-        {
-          y: isCompactViewport ? -18 : -34,
-          rotation: isCompactViewport ? 1.5 : 3.5,
           ease: 'none',
         },
         0,
@@ -110,21 +85,13 @@ export function createHeroInteractions(
   }
 
   const stage = refs.stage;
-  const objX = refs.objectPointer
-    ? gsap.quickTo(refs.objectPointer, 'x', { duration: 0.55, ease: 'power3.out' })
-    : null;
-  const objY = refs.objectPointer
-    ? gsap.quickTo(refs.objectPointer, 'y', { duration: 0.55, ease: 'power3.out' })
-    : null;
-  const objRot = refs.objectPointer
-    ? gsap.quickTo(refs.objectPointer, 'rotation', { duration: 0.65, ease: 'power3.out' })
-    : null;
 
-  const shadowX = refs.objectShadow
-    ? gsap.quickTo(refs.objectShadow, 'x', { duration: 0.65, ease: 'power3.out' })
+  // Portrait pointer tracking — subtle lean toward cursor
+  const portraitX = refs.portrait
+    ? gsap.quickTo(refs.portrait, 'x', { duration: 0.7, ease: 'power3.out' })
     : null;
-  const shadowY = refs.objectShadow
-    ? gsap.quickTo(refs.objectShadow, 'y', { duration: 0.65, ease: 'power3.out' })
+  const portraitY = refs.portrait
+    ? gsap.quickTo(refs.portrait, 'y', { duration: 0.7, ease: 'power3.out' })
     : null;
 
   const dotsX = refs.primaryCluster
@@ -142,24 +109,17 @@ export function createHeroInteractions(
     const nx = (event.clientX - rect.left) / rect.width - 0.5;
     const ny = (event.clientY - rect.top) / rect.height - 0.5;
 
-    objX?.(nx * 24);
-    objY?.(ny * 18);
-    objRot?.(nx * 4.2);
-
-    // Opposite shadow offset reinforces physical floating elevation
-    shadowX?.(-nx * 14);
-    shadowY?.(-ny * 10);
+    // Portrait leans gently toward cursor
+    portraitX?.(nx * 14);
+    portraitY?.(ny * 10);
 
     dotsX?.(-nx * 16);
     dotsY?.(-ny * 12);
   };
 
   const handlePointerLeave = () => {
-    objX?.(0);
-    objY?.(0);
-    objRot?.(0);
-    shadowX?.(0);
-    shadowY?.(0);
+    portraitX?.(0);
+    portraitY?.(0);
     dotsX?.(0);
     dotsY?.(0);
   };
