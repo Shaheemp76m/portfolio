@@ -168,150 +168,66 @@
   border-color: var(--hero-black);
 }
 
-/* Center Composition Stage */
+/* Center Composition Stage — SHAHEEM text lives here (z-index 10) */
 .hero-center {
   position: relative;
   z-index: 10;
+  /* Takes the middle grid row; portrait is absolutely positioned over it */
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-inline: clamp(0.75rem, 2.5vw, 2.25rem);
+  align-items: flex-start;
   min-height: 0;
 }
 
-/* Oversized Editorial Typography */
+/* SHAHEEM full-bleed headline */
 .hero-headline-wrap {
   position: relative;
-  z-index: 12;
   width: 100%;
   user-select: text;
+  /* Align text to top-left; portrait overlaps from center-bottom */
+  padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+  padding-top: clamp(0.25rem, 1.5vw, 1rem);
 }
 
-.hero-line-mask {
-  overflow: hidden;
-  padding-block: 0.06em;
-}
-
-.hero-line-mask--top {
-  margin-left: clamp(-0.02em, -0.5vw, 0px);
-}
-
-.hero-line-mask--bottom {
-  margin-top: -0.06em;
-  margin-left: clamp(0.02em, 4.5vw, 5.5rem);
-}
-
-.hero-headline-line {
-  position: relative;
-  display: inline-block;
+.hero-shaheem-text {
+  margin: 0;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 900;
   text-transform: uppercase;
   color: var(--hero-black);
-  will-change: transform;
-}
-
-.hero-headline-line--top {
-  font-size: clamp(3.35rem, 11vw, 11.2rem);
-  line-height: 0.87;
-  letter-spacing: -0.055em;
-}
-
-.hero-headline-line--bottom {
-  font-size: clamp(3.55rem, 13vw, 13.8rem);
-  line-height: 0.85;
-  letter-spacing: -0.062em;
+  /* Scale to nearly fill viewport width */
+  font-size: clamp(4rem, 15.5vw, 16rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
   white-space: nowrap;
-}
-
-.hero-flourish-wrap {
+  will-change: transform, opacity;
+  /* Behind portrait (portrait is z-index 20) */
   position: relative;
-  margin-left: clamp(14vw, 31vw, 36rem);
-  margin-top: clamp(0.1rem, 0.45vw, 0.45rem);
-  width: clamp(12rem, 26vw, 25rem);
-  pointer-events: none;
+  z-index: 10;
 }
 
-.hero-curiosity-flourish {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.hero-typo-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: clamp(0.5rem, 1.4vw, 1.15rem);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--hero-black);
-}
-
-.hero-typo-rule {
-  display: inline-block;
-  width: clamp(2rem, 5vw, 4.5rem);
-  height: 1px;
-  background-color: var(--hero-black);
-}
-
-/* Featured Object — Custom CyberDeck */
-.hero-object-anchor {
+/* Portrait — absolutely fills the stage, centered horizontally, anchored to bottom */
+.hero-portrait-wrap {
   position: absolute;
+  /* Center horizontally */
+  left: 50%;
+  transform: translateX(-50%);
+  /* Anchored at bottom so feet touch the base; shift up to let head cut into text */
+  bottom: -2%;
+  /* Height spans roughly 85% of viewport height on desktop */
+  height: clamp(360px, 90svh, 980px);
+  /* Width derived from the portrait's natural ~1.33:1 h/w ratio */
+  width: auto;
   z-index: 20;
-  right: clamp(5vw, 11vw, 15vw);
-  top: 52%;
-  transform: translateY(-48%);
-  width: clamp(200px, 21.5vw, 325px);
-  pointer-events: none;
-}
-
-.hero-object-shell {
-  position: relative;
-  width: 100%;
-  will-change: transform, opacity;
-  transform: rotate(-6deg);
-}
-
-.hero-object-shadow {
-  position: absolute;
-  left: 10%;
-  right: 8%;
-  bottom: -9%;
-  height: 22%;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(15, 15, 12, 0.34) 0%,
-    rgba(15, 15, 12, 0.14) 48%,
-    rgba(15, 15, 12, 0) 76%
-  );
-  filter: blur(14px);
-  transform: rotate(3deg);
   pointer-events: none;
   will-change: transform, opacity;
 }
 
-.hero-object-idle {
-  position: relative;
-  width: 100%;
-  will-change: transform;
-}
-
-.hero-object-pointer {
-  position: relative;
-  width: 100%;
-  will-change: transform;
-}
-
-.hero-object-img {
+.hero-portrait-img {
   display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 18px 24px rgba(15, 15, 12, 0.22));
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  /* Preserve alpha channel — no background, no masking */
   user-select: none;
   -webkit-user-drag: none;
 }
@@ -452,22 +368,12 @@
     min-height: 125vh;
   }
 
-  .hero-line-mask--bottom {
-    margin-left: 1.5vw;
+  .hero-shaheem-text {
+    font-size: clamp(3.5rem, 13.5vw, 10rem);
   }
 
-  .hero-headline-line--top {
-    font-size: clamp(3.2rem, 11.4vw, 6.8rem);
-  }
-
-  .hero-headline-line--bottom {
-    font-size: clamp(3.4rem, 12.8vw, 7.6rem);
-  }
-
-  .hero-object-anchor {
-    right: 3vw;
-    top: 54%;
-    width: clamp(190px, 27vw, 270px);
+  .hero-portrait-wrap {
+    height: clamp(300px, 76svh, 760px);
   }
 
   .hero-nav-hide-tablet {
@@ -505,68 +411,25 @@
   }
 
   .hero-center {
-    padding: 1.35rem 1rem 1rem;
-    justify-content: center;
-    gap: 1.5rem;
+    padding: 0.75rem 0.75rem 0;
   }
 
-  .hero-line-mask--top,
-  .hero-line-mask--bottom {
-    margin-left: 0;
+  .hero-shaheem-text {
+    font-size: clamp(3rem, 16.5vw, 5.5rem);
+    letter-spacing: -0.04em;
   }
 
-  .hero-line-mask--bottom {
-    margin-top: -0.02em;
-  }
-
-  .hero-flourish-wrap {
-    margin-left: auto;
-    margin-right: 0.5rem;
-    margin-top: 0.25rem;
-    width: clamp(9rem, 42vw, 13rem);
-  }
-
-  .hero-headline-line--top {
-    font-size: clamp(2.85rem, 14.8vw, 4.3rem);
-    letter-spacing: -0.05em;
-  }
-
-  .hero-headline-line--bottom {
-    font-size: clamp(2.4rem, 12.6vw, 4.1rem);
-    letter-spacing: -0.055em;
-    white-space: nowrap;
-  }
-
-  /* Recompose CyberDeck cleanly below headline flourish */
-  .hero-object-anchor {
-    position: relative;
-    right: auto;
-    top: auto;
-    transform: none;
-    align-self: flex-end;
-    width: min(54vw, 230px);
-    margin-top: 0.25rem;
-    margin-right: 0.5rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .hero-object-shell {
-    transform: rotate(-5deg);
+  /* Portrait takes up most of the viewport on mobile */
+  .hero-portrait-wrap {
+    height: clamp(260px, 68svh, 580px);
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   .hero-footer {
     grid-template-columns: 1fr;
     gap: 1rem;
     padding: 1rem;
-  }
-
-  .hero-scroll-indicator {
-    justify-self: start;
-    flex-direction: row-reverse;
-  }
-
-  .hero-scroll-text {
-    align-items: flex-start;
   }
 }
 
