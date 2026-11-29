@@ -1,29 +1,34 @@
-/* Minimal Portrait Hero Architecture — Faithful to result.jpg */
+/* Minimal Portrait Hero + Cinematic Scroll & Autograph Architecture */
+
+.portfolio-page {
+  position: relative;
+  width: 100%;
+  background-color: #262c1e;
+  overflow-x: clip;
+}
 
 .hero-runway {
   position: relative;
   width: 100%;
-  min-height: 120vh;
-  background-color: var(--hero-yellow);
+  background-color: #262c1e;
   color: #000000;
 }
 
 .hero-stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
   height: 100svh;
   min-height: 540px;
   overflow: clip;
-  background-color: var(--hero-yellow);
+  background-color: #262c1e;
   isolation: isolate;
 }
 
-/* Stage 1-3 Preloader & Metaball Curtain (preserved intact) */
+/* Stage 1-3 Preloader & Metaball Curtain (preserved intact at top z-index) */
 .hero-intro-curtain {
   position: absolute;
   inset: 0;
-  z-index: 50;
+  z-index: 60;
   background-color: var(--hero-black);
   pointer-events: none;
   opacity: 0;
@@ -43,7 +48,129 @@
   will-change: transform;
 }
 
-/* Layer 1: Full-screen yellow background */
+/* Dark Olive Editorial Backdrop (revealed behind scaled grayscale photograph) */
+.hero-editorial-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background-color: #262c1e;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.hero-editorial-contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.hero-editorial-marquee-stage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.08em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-editorial-row {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.hero-editorial-row--lime {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: clamp(3.6rem, 11vw, 11.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  color: #b1ce1e;
+  text-transform: uppercase;
+}
+
+.hero-editorial-row--white {
+  font-family: 'Arial Black', 'Inter', var(--font-display), sans-serif;
+  font-weight: 900;
+  font-size: clamp(3.4rem, 10.6vw, 11rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  color: #f4f5ec;
+  text-transform: uppercase;
+}
+
+/* Opening ABOUT editorial statement peeking into lower viewport as photo rises */
+.hero-about-teaser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(2rem, 7svh, 5rem);
+  z-index: 8;
+  padding-inline: clamp(1.25rem, 6vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hero-about-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.95vw, 0.8rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 245, 236, 0.72);
+}
+
+.hero-about-statement {
+  margin: 0;
+  max-width: min(92vw, 46rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.2vw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #f4f5ec;
+}
+
+.hero-about-lime {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  color: #b1ce1e;
+}
+
+/* Unified Photograph + Attached Autograph Composite */
+.hero-photo-composite {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Complete Hero Framing Unit — scales & turns grayscale as ONE cohesive photograph */
+.hero-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform, filter, clip-path;
+}
+
+/* Layer 1 inside photo frame: Full-screen #FDD500 yellow background */
 .hero-canvas-reveal {
   position: absolute;
   inset: 0;
@@ -51,7 +178,7 @@
   background-color: var(--hero-yellow);
 }
 
-/* Layer 2: Oversized black SHAHEEM typography (z-index 10) */
+/* Layer 2 inside photo frame: Oversized black SHAHEEM typography (z-index 10) */
 .hero-center {
   position: relative;
   z-index: 10;
@@ -87,8 +214,7 @@
   will-change: transform, opacity;
 }
 
-/* Layer 3: Transparent portrait cutout in the foreground (z-index 20) */
-/* Centered with flex/inset-inline so GSAP transforms never break horizontal centering */
+/* Layer 3 inside photo frame: Transparent portrait cutout in foreground (z-index 20) */
 .hero-portrait-wrap {
   position: absolute;
   left: 0;
@@ -164,6 +290,123 @@
   cursor: default;
 }
 
+/* SVG Autograph Overlay attached directly inside `.hero-photo-composite` */
+.hero-signature-wrap {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  width: clamp(290px, 43vw, 660px);
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hero-signature-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Structural Placeholder Sections (01 ABOUT -> 02 PROJECTS -> 03 EXPERIMENTS -> 04 CONTACT) */
+.placeholders-shell {
+  position: relative;
+  z-index: 20;
+  background-color: #262c1e;
+  color: #f4f5ec;
+}
+
+.placeholder-section {
+  border-top: 1px solid rgba(244, 245, 236, 0.14);
+  padding: clamp(4.5rem, 10vw, 8.5rem) clamp(1.25rem, 6vw, 5.5rem);
+}
+
+.placeholder-section--last {
+  padding-bottom: clamp(6rem, 12vw, 10rem);
+}
+
+.placeholder-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.placeholder-index {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b1ce1e;
+  margin-bottom: 1rem;
+}
+
+.placeholder-heading {
+  margin: 0 0 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #f4f5ec;
+}
+
+.placeholder-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.placeholder-copy {
+  margin: 0;
+  font-size: clamp(1rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(244, 245, 236, 0.9);
+}
+
+.placeholder-copy--muted {
+  color: rgba(244, 245, 236, 0.62);
+}
+
+.placeholder-projects-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.placeholder-project-block,
+.placeholder-note-block {
+  padding: 1.5rem;
+  border: 1px solid rgba(244, 245, 236, 0.16);
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.placeholder-block-tag {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: #b1ce1e;
+  margin-bottom: 0.75rem;
+}
+
+.placeholder-block-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  color: #f4f5ec;
+}
+
+.placeholder-block-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(244, 245, 236, 0.68);
+}
+
 /* Tablet Layout (768px - 1023px) */
 @media (max-width: 1023px) {
   .hero-shaheem-text {
@@ -173,14 +416,18 @@
   .hero-portrait-wrap {
     height: clamp(340px, 82svh, 820px);
   }
+
+  .hero-signature-wrap {
+    width: clamp(260px, 48vw, 480px);
+  }
+
+  .placeholder-projects-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Mobile Layout (< 768px) */
 @media (max-width: 767px) {
-  .hero-runway {
-    min-height: 105vh;
-  }
-
   .hero-headline-wrap {
     padding-inline: 0.75rem;
     padding-top: clamp(2.5rem, 14vh, 7rem);
@@ -193,6 +440,27 @@
 
   .hero-portrait-wrap {
     height: clamp(340px, 72svh, 660px);
+  }
+
+  .hero-editorial-row--lime {
+    font-size: clamp(3.4rem, 15.5vw, 6.2rem);
+  }
+
+  .hero-editorial-row--white {
+    font-size: clamp(3.2rem, 14.5vw, 5.8rem);
+  }
+
+  .hero-signature-wrap {
+    top: 64%;
+    width: min(76vw, 310px);
+  }
+
+  .hero-about-statement {
+    font-size: clamp(1.2rem, 5.8vw, 1.85rem);
+  }
+
+  .placeholder-grid-two {
+    grid-template-columns: 1fr;
   }
 }
 

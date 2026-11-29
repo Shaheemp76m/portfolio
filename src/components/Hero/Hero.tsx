@@ -4,18 +4,25 @@ import { createHeroIdleAnimations, type HeroIdleController } from '../../animati
 import { createHeroInteractions } from '../../animations/heroInteractions';
 import { createHeroIntroTimeline } from '../../animations/heroIntro';
 import { createHeroPreloaderTimeline } from '../../animations/heroPreloader';
+import { createHeroScrollTimeline } from '../../animations/heroScroll';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { EditorialBackdrop } from './EditorialBackdrop';
 import { HeroBackground } from './HeroBackground';
 import { HeroPortrait } from './HeroPortrait';
 import { HeroTypography } from './HeroTypography';
+import { PlaceholderSections } from './PlaceholderSections';
+import { SignatureOverlay } from './SignatureOverlay';
 
 /**
  * Primary Hero Composition for Shaheem's personal portfolio.
- * Exact visual stack matching result.jpg:
- *   Layer 0: Full-screen yellow background (#FFE900)
- *   Layer 2: Preloader / metaball intro curtain (fades out after handoff)
+ * Scroll 0 visual stack (bottom -> top):
+ *   Layer 1: #FDD500 yellow background
  *   Layer 10: Oversized black SHAHEEM typography
- *   Layer 20: Transparent portrait cutout in the foreground
+ *   Layer 20: Transparent foreground portrait with liquid chrome-mask hover
+ *   Layer 60: Preloader / metaball intro curtain (hidden after handoff)
+ *
+ * Scroll choreography treats yellow background + SHAHEEM + portrait inside `.hero-photo-frame`
+ * as ONE unified visual photograph over the `#262C1E` dark olive editorial environment.
  */
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -25,7 +32,7 @@ export function Hero() {
   });
 
   // Structural & animation target refs
-  const runwayRef = useRef<HTMLElement>(null);
+  const runwayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const introCurtainRef = useRef<HTMLDivElement>(null);
   const metaballGroupRef = useRef<SVGGElement>(null);
@@ -40,6 +47,17 @@ export function Hero() {
 
   const shaheemRef = useRef<HTMLHeadingElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
+  const faceHitboxRef = useRef<HTMLDivElement>(null);
+
+  // Scroll choreography refs
+  const photoCompositeRef = useRef<HTMLDivElement>(null);
+  const photoFrameRef = useRef<HTMLDivElement>(null);
+  const editorialBackdropRef = useRef<HTMLDivElement>(null);
+  const editorialLineTopRef = useRef<HTMLDivElement>(null);
+  const editorialLineBottomRef = useRef<HTMLDivElement>(null);
+  const aboutTeaserRef = useRef<HTMLDivElement>(null);
+  const signatureWrapRef = useRef<HTMLDivElement>(null);
+  const signatureStrokeRefs = useRef<(SVGPathElement | null)[]>([]);
 
   const idleControllerRef = useRef<HeroIdleController | null>(null);
   const isCompactRef = useRef(isCompactViewport);
@@ -54,7 +72,7 @@ export function Hero() {
     return () => mediaQuery.removeEventListener('change', syncViewport);
   }, []);
 
-  // Page-load choreography runs once per mount (and respects prefers-reduced-motion)
+  // Page-load choreography runs once per mount (preserved untouched)
   useLayoutEffect(() => {
     idleControllerRef.current?.kill();
     idleControllerRef.current = null;
@@ -116,11 +134,39 @@ export function Hero() {
     };
   }, [prefersReducedMotion]);
 
-  // ScrollTrigger depth + fine-pointer parallax interactions
+  // Scrubbed ScrollTrigger choreography (hero -> grayscale photo -> signature -> placeholders)
+  useLayoutEffect(() => {
+    const ctx = gsap.context(() => {
+      createHeroScrollTimeline(
+        {
+          runway: runwayRef.current,
+          stage: stageRef.current,
+          photoComposite: photoCompositeRef.current,
+          photoFrame: photoFrameRef.current,
+          editorialBackdrop: editorialBackdropRef.current,
+          editorialLineTop: editorialLineTopRef.current,
+          editorialLineBottom: editorialLineBottomRef.current,
+          aboutTeaser: aboutTeaserRef.current,
+          signatureWrap: signatureWrapRef.current,
+          signatureStrokes: signatureStrokeRefs.current,
+          faceHitbox: faceHitboxRef.current,
+        },
+        {
+          reducedMotion: prefersReducedMotion,
+          isCompactViewport,
+        },
+      );
+    }, runwayRef);
+
+    return () => {
+      ctx.revert();
+    };
+  }, [prefersReducedMotion, isCompactViewport]);
+
+  // Fine-pointer parallax interactions at scroll top
   useEffect(() => {
     const cleanup = createHeroInteractions(
       {
-        runway: runwayRef.current,
         stage: stageRef.current,
         portrait: portraitRef.current,
       },
@@ -135,34 +181,62 @@ export function Hero() {
   }, [prefersReducedMotion, isCompactViewport]);
 
   return (
-    <main ref={runwayRef} className="hero-runway">
-      <section
-        ref={stageRef}
-        className="hero-stage"
-        aria-label="Shaheem Personal Portfolio Hero"
-      >
-        <HeroBackground
-          introCurtainRef={introCurtainRef}
-          metaballGroupRef={metaballGroupRef}
-          liquidDropletRef={liquidDropletRef}
-          cyanFloodRef={cyanFloodRef}
-          magentaFloodRef={magentaFloodRef}
-          greenFloodRef={greenFloodRef}
-          bandRefs={bandRefs}
-          particlesGroupRef={particlesGroupRef}
-          scallopPathRef={scallopPathRef}
-          yellowCanvasRef={yellowCanvasRef}
-        />
+    <main className="portfolio-page">
+      <div ref={runwayRef} className="hero-runway">
+        <section
+          ref={stageRef}
+          className="hero-stage"
+          aria-label="Shaheem Personal Portfolio Hero"
+        >
+          {/* Preserved preloader & metaball intro curtain (above everything during page load) */}
+          <HeroBackground
+            introCurtainRef={introCurtainRef}
+            metaballGroupRef={metaballGroupRef}
+            liquidDropletRef={liquidDropletRef}
+            cyanFloodRef={cyanFloodRef}
+            magentaFloodRef={magentaFloodRef}
+            greenFloodRef={greenFloodRef}
+            bandRefs={bandRefs}
+            particlesGroupRef={particlesGroupRef}
+            scallopPathRef={scallopPathRef}
+          />
 
-        <div className="hero-center">
-          <HeroTypography shaheemRef={shaheemRef} />
-        </div>
+          {/* Dark olive editorial environment + oversized horizontal moving text */}
+          <EditorialBackdrop
+            backdropRef={editorialBackdropRef}
+            lineTopRef={editorialLineTopRef}
+            lineBottomRef={editorialLineBottomRef}
+            aboutTeaserRef={aboutTeaserRef}
+          />
 
-        <HeroPortrait
-          portraitRef={portraitRef}
-          reducedMotion={prefersReducedMotion}
-        />
-      </section>
+          {/* Unified photograph + attached lime autograph composite */}
+          <div ref={photoCompositeRef} className="hero-photo-composite">
+            <div ref={photoFrameRef} className="hero-photo-frame">
+              <div
+                ref={yellowCanvasRef}
+                className="hero-canvas-reveal"
+                aria-hidden="true"
+              />
+              <div className="hero-center">
+                <HeroTypography shaheemRef={shaheemRef} />
+              </div>
+              <HeroPortrait
+                portraitRef={portraitRef}
+                faceHitboxRef={faceHitboxRef}
+                reducedMotion={prefersReducedMotion}
+              />
+            </div>
+
+            <SignatureOverlay
+              wrapRef={signatureWrapRef}
+              strokeRefs={signatureStrokeRefs}
+            />
+          </div>
+        </section>
+      </div>
+
+      {/* Structural placeholder sections for scroll continuity */}
+      <PlaceholderSections />
     </main>
   );
 }
