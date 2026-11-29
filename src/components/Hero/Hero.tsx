@@ -11,19 +11,12 @@ import { HeroFooter } from './HeroFooter';
 import { HeroHeader } from './HeroHeader';
 import { HeroTypography } from './HeroTypography';
 
-const TOPIC_LABELS: Record<string, string> = {
-  overview: 'PERSONAL PORTFOLIO',
-  lab: 'HARDWARE & SYSTEMS LAB',
-  notes: 'EXPERIMENTAL ARCHIVE',
-};
-
 /**
  * Primary Hero Composition for Shaheem's personal portfolio.
  * Separates presentation markup from GSAP choreography, idle loops, and pointer tracking.
  */
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
-  const [isMotionPaused, setIsMotionPaused] = useState(false);
   const [activeTopic, setActiveTopic] = useState<string>('overview');
   const [isCompactViewport, setIsCompactViewport] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -43,14 +36,11 @@ export function Hero() {
   const particlesGroupRef = useRef<SVGGElement>(null);
   const scallopPathRef = useRef<SVGPathElement>(null);
   const yellowCanvasRef = useRef<HTMLDivElement>(null);
-  const gridLinesRef = useRef<HTMLDivElement>(null);
   const primaryScrollRef = useRef<SVGGElement>(null);
   const primaryClusterRef = useRef<SVGGElement>(null);
   const secondaryClusterRef = useRef<SVGGElement>(null);
-  const accentMarksRef = useRef<SVGGElement>(null);
 
   const headerRef = useRef<HTMLElement>(null);
-  const typoMetaRef = useRef<HTMLDivElement>(null);
   const lineTopRef = useRef<HTMLSpanElement>(null);
   const lineBottomRef = useRef<HTMLSpanElement>(null);
   const lineTopParallaxRef = useRef<HTMLDivElement>(null);
@@ -62,17 +52,12 @@ export function Hero() {
   const objectShadowRef = useRef<HTMLDivElement>(null);
   const objectIdleRef = useRef<HTMLDivElement>(null);
   const objectPointerRef = useRef<HTMLDivElement>(null);
-  const objectLabelRef = useRef<HTMLDivElement>(null);
 
   const footerRef = useRef<HTMLElement>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
 
   const idleControllerRef = useRef<HeroIdleController | null>(null);
-  const isMotionPausedRef = useRef(isMotionPaused);
-  isMotionPausedRef.current = isMotionPaused;
   const isCompactRef = useRef(isCompactViewport);
   isCompactRef.current = isCompactViewport;
-  const effectiveReducedMotion = prefersReducedMotion || isMotionPaused;
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -98,21 +83,16 @@ export function Hero() {
           particlesGroup: particlesGroupRef.current,
           scallopPath: scallopPathRef.current,
           yellowCanvas: yellowCanvasRef.current,
-          gridLines: gridLinesRef.current,
           primaryCluster: primaryClusterRef.current,
           secondaryCluster: secondaryClusterRef.current,
-          accentMarks: accentMarksRef.current,
-          typoMeta: typoMetaRef.current,
           lineTop: lineTopRef.current,
           lineBottom: lineBottomRef.current,
           flourishPath: flourishPathRef.current,
           flourishDot: flourishDotRef.current,
           objectShell: objectShellRef.current,
           objectShadow: objectShadowRef.current,
-          objectLabel: objectLabelRef.current,
           header: headerRef.current,
           footer: footerRef.current,
-          scrollIndicator: scrollIndicatorRef.current,
         },
         {
           reducedMotion: prefersReducedMotion,
@@ -120,19 +100,14 @@ export function Hero() {
           paused: !prefersReducedMotion,
           onComplete: () => {
             if (prefersReducedMotion) return;
-            const controller = createHeroIdleAnimations(
+            idleControllerRef.current = createHeroIdleAnimations(
               {
                 objectIdle: objectIdleRef.current,
                 objectShadow: objectShadowRef.current,
                 secondaryCluster: secondaryClusterRef.current,
-                accentMarks: accentMarksRef.current,
               },
               compact,
             );
-            if (isMotionPausedRef.current) {
-              controller.pause();
-            }
-            idleControllerRef.current = controller;
           },
         },
       );
@@ -165,17 +140,6 @@ export function Hero() {
     };
   }, [prefersReducedMotion]);
 
-  // Sync manual pause/play toggle cleanly without restarting intro timeline
-  useEffect(() => {
-    const controller = idleControllerRef.current;
-    if (!controller) return;
-    if (isMotionPaused || prefersReducedMotion) {
-      controller.pause();
-    } else {
-      controller.resume();
-    }
-  }, [isMotionPaused, prefersReducedMotion]);
-
   // ScrollTrigger depth + fine-pointer parallax interactions
   useEffect(() => {
     const cleanup = createHeroInteractions(
@@ -188,35 +152,20 @@ export function Hero() {
         objectShadow: objectShadowRef.current,
         primaryScroll: primaryScrollRef.current,
         primaryCluster: primaryClusterRef.current,
-        scrollIndicator: scrollIndicatorRef.current,
       },
       {
-        reducedMotion: effectiveReducedMotion,
+        reducedMotion: prefersReducedMotion,
         isCompactViewport,
-        isMotionPaused,
+        isMotionPaused: false,
       },
     );
 
     return cleanup;
-  }, [effectiveReducedMotion, isCompactViewport, isMotionPaused]);
+  }, [prefersReducedMotion, isCompactViewport]);
 
-  const handleToggleMotion = useCallback(() => {
-    setIsMotionPaused((prev) => !prev);
+  const handleSelectTopic = useCallback((topic: string) => {
+    setActiveTopic(topic);
   }, []);
-
-  const handleSelectTopic = useCallback(
-    (topic: string) => {
-      setActiveTopic(topic);
-      if (!effectiveReducedMotion && typoMetaRef.current) {
-        gsap.fromTo(
-          typoMetaRef.current,
-          { x: -10, opacity: 0.45 },
-          { x: 0, opacity: 1, duration: 0.32, ease: 'power2.out', overwrite: 'auto' },
-        );
-      }
-    },
-    [effectiveReducedMotion],
-  );
 
   return (
     <main ref={runwayRef} className="hero-runway">
@@ -224,7 +173,6 @@ export function Hero() {
         ref={stageRef}
         className="hero-stage"
         aria-label="Shaheem Personal Portfolio Hero"
-        data-motion-paused={isMotionPaused ? 'true' : 'false'}
       >
         <HeroBackground
           introCurtainRef={introCurtainRef}
@@ -237,32 +185,26 @@ export function Hero() {
           particlesGroupRef={particlesGroupRef}
           scallopPathRef={scallopPathRef}
           yellowCanvasRef={yellowCanvasRef}
-          gridLinesRef={gridLinesRef}
           primaryScrollRef={primaryScrollRef}
           primaryClusterRef={primaryClusterRef}
           secondaryClusterRef={secondaryClusterRef}
-          accentMarksRef={accentMarksRef}
           isCompactViewport={isCompactViewport}
         />
 
         <HeroHeader
           headerRef={headerRef}
-          isMotionPaused={isMotionPaused}
-          onToggleMotion={handleToggleMotion}
           activeTopic={activeTopic}
           onSelectTopic={handleSelectTopic}
         />
 
         <div className="hero-center">
           <HeroTypography
-            metaRef={typoMetaRef}
             lineTopRef={lineTopRef}
             lineBottomRef={lineBottomRef}
             lineTopParallaxRef={lineTopParallaxRef}
             lineBottomParallaxRef={lineBottomParallaxRef}
             flourishPathRef={flourishPathRef}
             flourishDotRef={flourishDotRef}
-            activeTopicLabel={TOPIC_LABELS[activeTopic] ?? TOPIC_LABELS.overview}
           />
 
           <FeaturedObject
@@ -270,20 +212,11 @@ export function Hero() {
             shadowRef={objectShadowRef}
             idleRef={objectIdleRef}
             pointerRef={objectPointerRef}
-            labelRef={objectLabelRef}
           />
         </div>
 
-        <HeroFooter
-          footerRef={footerRef}
-          scrollIndicatorRef={scrollIndicatorRef}
-        />
+        <HeroFooter footerRef={footerRef} />
       </section>
-
-      <div className="hero-runway-end" aria-hidden="true">
-        <span>SHAHEEM // HERO COMPOSITION</span>
-        <span>01 — BUILT BY CURIOSITY</span>
-      </div>
     </main>
   );
 }

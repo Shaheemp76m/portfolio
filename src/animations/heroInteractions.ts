@@ -12,7 +12,6 @@ export interface HeroInteractionRefs {
   objectShadow: HTMLDivElement | null;
   primaryScroll: SVGGElement | null;
   primaryCluster: SVGGElement | null;
-  scrollIndicator: HTMLDivElement | null;
 }
 
 export interface HeroInteractionOptions {
@@ -90,18 +89,6 @@ export function createHeroInteractions(
         {
           y: isCompactViewport ? -18 : -34,
           rotation: isCompactViewport ? 1.5 : 3.5,
-          ease: 'none',
-        },
-        0,
-      );
-    }
-
-    if (refs.scrollIndicator) {
-      scrollTl.to(
-        refs.scrollIndicator,
-        {
-          opacity: 0.25,
-          y: 10,
           ease: 'none',
         },
         0,
