@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "./styles/hero.css";
+
+:root {
+  --hero-yellow: #f9e900;
+  --hero-black: #080808;
+  --hero-white: #ffffff;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--hero-yellow);
+  color: var(--hero-black);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--hero-yellow);
+  color: var(--hero-black);
+  overflow-x: clip;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+}
+
+::selection {
+  background-color: var(--hero-black);
+  color: var(--hero-yellow);
+}
