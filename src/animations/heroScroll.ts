@@ -24,12 +24,13 @@ export interface HeroScrollOptions {
 
 /**
  * Coordinated master ScrollTrigger timeline reproducing the reference scroll choreography:
- * 0.00 -> 0.36: Full hero scales down & desaturates into one unified grayscale photograph;
- *               dark olive environment & oversized background typography appear behind it.
- * 0.10 -> 1.00: Oversized 2-line background typography glides smoothly right-to-left.
- * 0.36 -> 0.72: Actual SVG autograph strokes draw sequentially over & past the photograph edges.
- * 0.72 -> 1.00: Photograph + completed autograph rise upward together while opening ABOUT
- *               editorial statement enters from below, leading naturally into placeholder sections.
+ * 0.00 -> 0.36: Full hero scales down (~40% larger presence) & desaturates into one unified
+ *               grayscale photograph; Warm Ivory environment (#F4EFDF) & oversized Deep Indigo /
+ *               Charcoal background typography appear behind it.
+ * 0.08 -> 1.00: Oversized 2-line background typography glides smoothly right-to-left.
+ * 0.36 -> 0.72: Actual SVG autograph (#D9A441) draws stroke-by-stroke centered over photograph.
+ * 0.73 -> 1.00: Photograph + completed autograph & marquee rise together while opening
+ *               ABOUT editorial statement enters below, leading into placeholder sections.
  */
 export function createHeroScrollTimeline(
   refs: HeroScrollRefs,
@@ -136,10 +137,10 @@ export function createHeroScrollTimeline(
     tl.to(
       refs.photoFrame,
       {
-        scale: isCompactViewport ? 0.62 : 0.37,
-        filter: 'grayscale(1) contrast(1.06) brightness(0.92)',
+        scale: isCompactViewport ? 0.76 : 0.51,
+        filter: 'grayscale(1) contrast(1.06) brightness(0.95)',
         clipPath: isCompactViewport
-          ? 'inset(9% 0% 16% 0%)'
+          ? 'inset(9% 0% 18% 0%)'
           : 'inset(0% 0% 0% 0%)',
         duration: 0.36,
         ease: 'power2.inOut',
@@ -211,7 +212,7 @@ export function createHeroScrollTimeline(
     tl.to(
       refs.photoComposite,
       {
-        y: isCompactViewport ? '-23svh' : '-31svh',
+        y: isCompactViewport ? '-20svh' : '-25svh',
         duration: 0.27,
         ease: 'power1.inOut',
       },
@@ -226,7 +227,7 @@ export function createHeroScrollTimeline(
     tl.to(
       marqueeStage,
       {
-        y: isCompactViewport ? '-19svh' : '-23svh',
+        y: isCompactViewport ? '-18svh' : '-21svh',
         duration: 0.27,
         ease: 'power1.inOut',
       },
