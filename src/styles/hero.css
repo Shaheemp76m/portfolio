@@ -29,7 +29,7 @@
   position: absolute;
   inset: 0;
   z-index: 60;
-  background-color: var(--hero-black);
+  background-color: #f4efdf;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
@@ -170,12 +170,12 @@
   will-change: transform, filter, clip-path;
 }
 
-/* Layer 1 inside photo frame: Full-screen #FDD500 yellow background */
+/* Layer 1 inside photo frame: Warm Ivory (#F4EFDF) background */
 .hero-canvas-reveal {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: var(--hero-yellow);
+  background-color: #f4efdf;
 }
 
 /* Layer 2 inside photo frame: Oversized black SHAHEEM typography (z-index 10) */
@@ -205,7 +205,7 @@
   font-family: 'Yink', 'Arial Black', 'Inter', var(--font-display), sans-serif;
   font-weight: 900;
   text-transform: uppercase;
-  color: #000000;
+  color: #2c2a63;
   font-size: clamp(3.2rem, 19.2vw, 22rem);
   line-height: 0.85;
   letter-spacing: -0.025em;
