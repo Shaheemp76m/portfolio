@@ -15,11 +15,9 @@ const MASK_ALIGN_SCALE = 0.92;
 const MASK_ALIGN_OX = 59;
 const MASK_ALIGN_OY = 8;
 
-// Offscreen canvas resolutions for fast 60fps compositing (zero heavy SVG/blur filters)
+// Full-resolution display canvas for sharp chrome mask rendering & crisp antialiased edges
 const DISPLAY_CANVAS_W = 1086;
 const DISPLAY_CANVAS_H = 815;
-const MASK_BUFFER_W = 290;
-const MASK_BUFFER_H = 218;
 
 // Normalized elliptical face interaction region (forehead -> eyes -> nose -> cheeks -> mouth -> chin)
 const FACE_CENTER_X = 0.5035;
@@ -27,10 +25,9 @@ const FACE_CENTER_Y = 0.361;
 const FACE_RX = 0.132;
 const FACE_RY = 0.192;
 
-// Base liquid droplet radius relative to MASK_BUFFER_W (~115px in 1448px portrait coordinates)
-const BASE_DROPLET_RADIUS = MASK_BUFFER_W * 0.084;
-const NUM_BLOB_POINTS = 28;
-const NUM_WAKE_POINTS = 18;
+// Base liquid droplet radius in DISPLAY_CANVAS_W coordinates (~106px in 1448px portrait space)
+const BASE_DROPLET_RADIUS = DISPLAY_CANVAS_W * 0.074;
+const NUM_BLOB_POINTS = 44;
 
 interface LiquidState {
   active: boolean;
@@ -66,22 +63,22 @@ function easeOutCubic(t: number): number {
 }
 
 /**
- * Draws a closed C1-continuous spline through radial vertices around (cx, cy).
+ * Appends a closed C1-continuous clockwise subpath around (cx, cy) onto the current path.
+ * Multiple clockwise subpaths combine via Canvas nonzero winding into a single crisp union clip.
  */
-function traceOrganicLoop(
+function addOrganicSubpath(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
   radii: Float32Array,
   count: number,
-  extraOffset: number,
 ): void {
   const ptsX = new Float32Array(count);
   const ptsY = new Float32Array(count);
 
   for (let i = 0; i < count; i++) {
     const theta = (i / count) * Math.PI * 2;
-    const r = Math.max(0, radii[i] + extraOffset);
+    const r = Math.max(0, radii[i]);
     ptsX[i] = cx + Math.cos(theta) * r;
     ptsY[i] = cy + Math.sin(theta) * r;
   }
@@ -89,7 +86,6 @@ function traceOrganicLoop(
   const startMidX = (ptsX[count - 1] + ptsX[0]) * 0.5;
   const startMidY = (ptsY[count - 1] + ptsY[0]) * 0.5;
 
-  ctx.beginPath();
   ctx.moveTo(startMidX, startMidY);
 
   for (let i = 0; i < count; i++) {
@@ -104,16 +100,13 @@ function traceOrganicLoop(
 
 /**
  * Interactive cursor & touch liquid-mask reveal over Shaheem's face.
- * Keeps `shaheem-cutout.png` untouched on top when idle, and smoothly composites
- * the precisely aligned `shaheem-with-mask.png` inside an organic fluid droplet
- * as the visitor disturbs the surface across forehead, eyes, nose, cheeks, and mouth.
+ * Keeps `shaheem-cutout.png` untouched on top when idle, and clips the precisely aligned
+ * `shaheem-with-mask.png` directly through a sharp, antialiased organic liquid boundary.
  */
 export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProps) {
   const stageCanvasRef = useRef<HTMLCanvasElement>(null);
   const hitboxRef = useRef<HTMLDivElement>(null);
   const alignedMaskCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const maskBufferCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const faceClipCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const stateRef = useRef<LiquidState>({
     active: false,
@@ -142,42 +135,12 @@ export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProp
   useEffect(() => {
     let disposed = false;
 
-    // Pre-build reusable offscreen buffers
+    // Pre-build full-resolution aligned chrome mask offscreen buffer once on load
     const alignedCanvas = document.createElement('canvas');
     alignedCanvas.width = DISPLAY_CANVAS_W;
     alignedCanvas.height = DISPLAY_CANVAS_H;
     alignedMaskCanvasRef.current = alignedCanvas;
 
-    const maskBuf = document.createElement('canvas');
-    maskBuf.width = MASK_BUFFER_W;
-    maskBuf.height = MASK_BUFFER_H;
-    maskBufferCanvasRef.current = maskBuf;
-
-    // Static soft elliptical face-clip mask so the reveal stays cleanly bounded on the head/face
-    const clipBuf = document.createElement('canvas');
-    clipBuf.width = MASK_BUFFER_W;
-    clipBuf.height = MASK_BUFFER_H;
-    const clipCtx = clipBuf.getContext('2d');
-    if (clipCtx) {
-      const fcx = FACE_CENTER_X * MASK_BUFFER_W;
-      const fcy = FACE_CENTER_Y * MASK_BUFFER_H;
-      const frx = (FACE_RX + 0.025) * MASK_BUFFER_W;
-      const fry = (FACE_RY + 0.025) * MASK_BUFFER_H;
-      clipCtx.save();
-      clipCtx.translate(fcx, fcy);
-      clipCtx.scale(frx, fry);
-      const grad = clipCtx.createRadialGradient(0, 0, 0.72, 0, 0, 1.0);
-      grad.addColorStop(0, 'rgba(0,0,0,1)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      clipCtx.fillStyle = grad;
-      clipCtx.beginPath();
-      clipCtx.arc(0, 0, 1, 0, Math.PI * 2);
-      clipCtx.fill();
-      clipCtx.restore();
-    }
-    faceClipCanvasRef.current = clipBuf;
-
-    // Load masked portrait and bake exact alignment transform once
     const maskImg = new Image();
     maskImg.decoding = 'async';
     maskImg.onload = () => {
@@ -199,7 +162,6 @@ export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProp
     maskImg.src = '/assets/shaheem-with-mask.png';
 
     const mainRadii = new Float32Array(NUM_BLOB_POINTS);
-    const wakeRadii = new Float32Array(NUM_WAKE_POINTS);
 
     const setCanvasVisibility = (visible: boolean) => {
       const s = stateRef.current;
@@ -273,10 +235,15 @@ export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProp
       const lagDist = Math.hypot(lagDx, lagDy);
       const instantSpeed = Math.hypot(s.velX, s.velY);
 
-      s.smoothSpeed += (clamp(instantSpeed * 0.9 + lagDist * 14, 0, 2.2) - s.smoothSpeed) * (1 - Math.exp(-10 * dt));
+      s.smoothSpeed +=
+        (clamp(instantSpeed * 0.9 + lagDist * 14, 0, 2.2) - s.smoothSpeed) *
+        (1 - Math.exp(-10 * dt));
 
       if (lagDist > 0.0012 || instantSpeed > 0.03) {
-        const targetAngle = lagDist > 0.0012 ? Math.atan2(lagDy, lagDx) : Math.atan2(s.velY, s.velX);
+        const targetAngle =
+          lagDist > 0.0012
+            ? Math.atan2(lagDy, lagDx)
+            : Math.atan2(s.velY, s.velX);
         let diff = targetAngle - s.flowAngle;
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
@@ -289,99 +256,63 @@ export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProp
 
       s.phase += dt * (reducedMotion ? 0.6 : 2.35 + s.rippleEnergy * 3.4);
 
-      const mCanvas = maskBufferCanvasRef.current;
       const dCanvas = stageCanvasRef.current;
       const aCanvas = alignedMaskCanvasRef.current;
-      const cCanvas = faceClipCanvasRef.current;
-      if (!mCanvas || !dCanvas || !aCanvas) return;
+      if (!dCanvas || !aCanvas) return;
 
-      const mCtx = mCanvas.getContext('2d');
       const dCtx = dCanvas.getContext('2d');
-      if (!mCtx || !dCtx) return;
+      if (!dCtx) return;
 
       const eased = easeOutCubic(s.revealProgress);
       const breath = reducedMotion ? 1 : 1 + 0.032 * Math.sin(s.phase * 0.9);
       const baseR = BASE_DROPLET_RADIUS * eased * breath;
 
-      const bx = s.blobX * MASK_BUFFER_W;
-      const by = s.blobY * MASK_BUFFER_H;
-      const tx = s.trailX * MASK_BUFFER_W;
-      const ty = s.trailY * MASK_BUFFER_H;
+      const bx = s.blobX * DISPLAY_CANVAS_W;
+      const by = s.blobY * DISPLAY_CANVAS_H;
+      const lagNorm = Math.hypot(lagDx, lagDy);
 
-      // Compute organic multi-harmonic liquid perimeter
-      const stretch = reducedMotion ? 0 : Math.min(0.32, s.smoothSpeed * 0.16);
-      const asym = reducedMotion ? 0.06 : 0.07 + s.rippleEnergy * 0.05;
-      const ripple = reducedMotion ? 0 : 0.045 + s.rippleEnergy * 0.085;
+      // Compute single continuous C1-smooth organic liquid perimeter (zero V-cusps, zero straight cuts)
+      const trailStretch = reducedMotion
+        ? 0
+        : clamp(s.smoothSpeed * 0.24 + lagNorm * 3.8, 0, 0.56);
+      const asym = reducedMotion ? 0.06 : 0.1 + s.rippleEnergy * 0.055;
+      const ripple = reducedMotion ? 0 : 0.055 + s.rippleEnergy * 0.095;
 
       for (let i = 0; i < NUM_BLOB_POINTS; i++) {
         const theta = (i / NUM_BLOB_POINTS) * Math.PI * 2;
         const rel = theta - s.flowAngle;
 
-        // Asymmetric teardrop/mercury flow + multi-harmonic organic waves
-        const directional =
-          stretch * (Math.cos(rel) * Math.cos(rel) - 0.35) -
-          stretch * 0.32 * Math.cos(rel);
+        // Trailing droplet lobe pulls behind cursor direction smoothly without pinching
+        const rearAlign = Math.cos(rel + Math.PI);
+        const rearLobe =
+          rearAlign > 0 ? Math.pow(rearAlign, 2.2) * trailStretch : 0;
+        const lateralPinch = -0.18 * trailStretch * (Math.sin(rel) * Math.sin(rel));
+        const frontBulge =
+          rearAlign < 0 ? 0.08 * trailStretch * Math.abs(rearAlign) : 0;
 
         const organic =
           asym * Math.sin(2 * theta + s.phase * 0.85) +
-          asym * 0.75 * Math.cos(3 * theta - s.phase * 1.15) +
+          asym * 0.8 * Math.cos(3 * theta - s.phase * 1.15) +
           ripple * 0.65 * Math.sin(4 * theta + s.phase * 1.65) +
           ripple * 0.45 * Math.cos(5 * theta - s.phase * 2.2) +
-          ripple * 0.28 * Math.sin(6 * theta + s.phase * 2.8);
+          ripple * 0.3 * Math.sin(6 * theta + s.phase * 2.8);
 
-        mainRadii[i] = baseR * (1 + directional + organic);
+        mainRadii[i] =
+          baseR * (1 + rearLobe + lateralPinch + frontBulge + organic);
       }
 
-      // Draw soft-feathered liquid silhouette using 4 concentric alpha passes (no slow blur filters)
-      mCtx.clearRect(0, 0, MASK_BUFFER_W, MASK_BUFFER_H);
-      mCtx.globalCompositeOperation = 'source-over';
-      mCtx.fillStyle = '#000000';
-
-      const featherOffsets = [3.6, 2.2, 1.0, 0];
-      const featherAlphas = [0.22, 0.36, 0.58, 1.0];
-
-      for (let p = 0; p < featherOffsets.length; p++) {
-        mCtx.globalAlpha = featherAlphas[p];
-        traceOrganicLoop(mCtx, bx, by, mainRadii, NUM_BLOB_POINTS, featherOffsets[p]);
-        mCtx.fill();
-      }
-
-      // Trailing wake droplet merging naturally into the flow tail
-      const wakeDistPx = Math.hypot(bx - tx, by - ty);
-      if (!reducedMotion && wakeDistPx > 2.5 && baseR > 3) {
-        const wakeX = bx + (tx - bx) * 0.62;
-        const wakeY = by + (ty - by) * 0.62;
-        const wakeR = baseR * clamp(0.42 + s.smoothSpeed * 0.12, 0.4, 0.68);
-        for (let i = 0; i < NUM_WAKE_POINTS; i++) {
-          const theta = (i / NUM_WAKE_POINTS) * Math.PI * 2;
-          const wobble =
-            0.09 * Math.sin(2 * theta - s.phase * 1.4) +
-            0.06 * Math.cos(3 * theta + s.phase * 1.9);
-          wakeRadii[i] = wakeR * (1 + wobble);
-        }
-        for (let p = 0; p < featherOffsets.length; p++) {
-          mCtx.globalAlpha = featherAlphas[p];
-          traceOrganicLoop(mCtx, wakeX, wakeY, wakeRadii, NUM_WAKE_POINTS, featherOffsets[p] * 0.8);
-          mCtx.fill();
-        }
-      }
-
-      // Clip liquid mask cleanly to soft face boundary
-      if (cCanvas) {
-        mCtx.globalAlpha = 1;
-        mCtx.globalCompositeOperation = 'destination-in';
-        mCtx.drawImage(cCanvas, 0, 0);
-      }
-      mCtx.globalCompositeOperation = 'source-over';
-      mCtx.globalAlpha = 1;
-
-      // Composite chrome-masked portrait strictly through the liquid silhouette
+      // Clip directly at full DISPLAY_CANVAS resolution for a crisp, antialiased edge (zero blur/halo)
       dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
-      dCtx.globalCompositeOperation = 'source-over';
-      dCtx.drawImage(mCanvas, 0, 0, dCanvas.width, dCanvas.height);
-      dCtx.globalCompositeOperation = 'source-in';
-      dCtx.drawImage(aCanvas, 0, 0, dCanvas.width, dCanvas.height);
-      dCtx.globalCompositeOperation = 'source-over';
+
+      if (baseR > 1.5) {
+        dCtx.save();
+        dCtx.beginPath();
+        addOrganicSubpath(dCtx, bx, by, mainRadii, NUM_BLOB_POINTS);
+        dCtx.clip();
+
+        dCtx.drawImage(aCanvas, 0, 0, dCanvas.width, dCanvas.height);
+        dCtx.restore();
+      }
 
       s.rafId = requestAnimationFrame(renderFrame);
     };
@@ -422,7 +353,6 @@ export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProp
       const s = stateRef.current;
       if (pos.insideEllipse) {
         if (!s.active) {
-          // Initialize droplet right where cursor enters so it blooms from cursor point
           s.blobX = pos.nx;
           s.blobY = pos.ny;
           s.trailX = pos.nx;
@@ -434,17 +364,9 @@ export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProp
         s.targetX = pos.nx;
         s.targetY = pos.ny;
         ensureAnimating();
-      } else if (e.pointerType !== 'touch') {
-        if (s.active) {
-          s.active = false;
-          ensureAnimating();
-        }
-      } else {
-        // Touch drag moved outside face ellipse -> smoothly contract
-        if (s.active) {
-          s.active = false;
-          ensureAnimating();
-        }
+      } else if (s.active) {
+        s.active = false;
+        ensureAnimating();
       }
     };
 
@@ -533,7 +455,7 @@ export function LiquidMaskReveal({ reducedMotion = false }: LiquidMaskRevealProp
         draggable={false}
       />
 
-      {/* Lightweight Canvas 2D liquid-masked overlay compositing the aligned chrome mask */}
+      {/* Full-resolution Canvas 2D liquid-clip overlay compositing the sharp chrome mask */}
       <canvas
         ref={stageCanvasRef}
         width={DISPLAY_CANVAS_W}
