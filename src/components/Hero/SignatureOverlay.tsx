@@ -21,7 +21,7 @@ export const SIGNATURE_STROKES = [
 ] as const;
 
 /**
- * Bright lime-yellow handwritten autograph SVG locked over the scaled grayscale hero photograph.
+ * Muted Saffron (#D9A441) handwritten autograph SVG locked over the scaled grayscale hero photograph.
  */
 export function SignatureOverlay({ wrapRef, strokeRefs }: SignatureOverlayProps) {
   return (
@@ -41,8 +41,8 @@ export function SignatureOverlay({ wrapRef, strokeRefs }: SignatureOverlayProps)
               }
             }}
             d={d}
-            stroke="#E2FF00"
-            strokeWidth={index === 3 ? 28 : 26}
+            stroke="#D9A441"
+            strokeWidth={index === 3 ? 24 : 21}
             strokeLinecap="round"
             strokeLinejoin="round"
           />

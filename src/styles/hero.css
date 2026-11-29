@@ -1,17 +1,17 @@
-/* Minimal Portrait Hero + Cinematic Scroll & Autograph Architecture */
+/* Minimal Portrait Hero + Warm Ivory Editorial Scroll & Saffron Autograph Architecture */
 
 .portfolio-page {
   position: relative;
   width: 100%;
-  background-color: #262c1e;
+  background-color: #f4efdf;
   overflow-x: clip;
 }
 
 .hero-runway {
   position: relative;
   width: 100%;
-  background-color: #262c1e;
-  color: #000000;
+  background-color: #f4efdf;
+  color: #242326;
 }
 
 .hero-stage {
@@ -20,7 +20,7 @@
   height: 100svh;
   min-height: 540px;
   overflow: clip;
-  background-color: #262c1e;
+  background-color: #f4efdf;
   isolation: isolate;
 }
 
@@ -48,12 +48,12 @@
   will-change: transform;
 }
 
-/* Dark Olive Editorial Backdrop (revealed behind scaled grayscale photograph) */
+/* Warm Ivory Editorial Backdrop (#F4EFDF) revealed behind scaled grayscale photograph */
 .hero-editorial-backdrop {
   position: absolute;
   inset: 0;
   z-index: 5;
-  background-color: #262c1e;
+  background-color: #f4efdf;
   overflow: hidden;
   pointer-events: none;
   will-change: opacity;
@@ -64,7 +64,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.08;
+  opacity: 0.24;
   pointer-events: none;
 }
 
@@ -89,70 +89,70 @@
   will-change: transform;
 }
 
-.hero-editorial-row--lime {
+.hero-editorial-row--indigo {
   font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   font-weight: 600;
-  font-size: clamp(3.6rem, 11vw, 11.5rem);
-  line-height: 0.92;
-  letter-spacing: -0.025em;
-  color: #b1ce1e;
+  font-size: clamp(3.4rem, 9.6vw, 10.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.022em;
+  color: #2c2a63;
   text-transform: uppercase;
 }
 
-.hero-editorial-row--white {
+.hero-editorial-row--charcoal {
   font-family: 'Arial Black', 'Inter', var(--font-display), sans-serif;
   font-weight: 900;
-  font-size: clamp(3.4rem, 10.6vw, 11rem);
-  line-height: 0.92;
+  font-size: clamp(3.1rem, 8.9vw, 9.4rem);
+  line-height: 0.94;
   letter-spacing: -0.03em;
-  color: #f4f5ec;
+  color: #242326;
   text-transform: uppercase;
 }
 
-/* Opening ABOUT editorial statement peeking into lower viewport as photo rises */
+/* Supporting // ABOUT SHAHEEM label & statement below main composition */
 .hero-about-teaser {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: clamp(2rem, 7svh, 5rem);
+  bottom: clamp(1.75rem, 6.2svh, 4.5rem);
   z-index: 8;
   padding-inline: clamp(1.25rem, 6vw, 5.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.85rem;
+  gap: 0.75rem;
   pointer-events: none;
   will-change: transform, opacity;
 }
 
 .hero-about-eyebrow {
   font-family: var(--font-mono);
-  font-size: clamp(0.68rem, 0.95vw, 0.8rem);
+  font-size: clamp(0.68rem, 0.9vw, 0.8rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(244, 245, 236, 0.72);
+  color: #aaa497;
 }
 
 .hero-about-statement {
   margin: 0;
-  max-width: min(92vw, 46rem);
+  max-width: min(92vw, 48rem);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(1.35rem, 3.2vw, 2.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.25rem, 2.75vw, 2.45rem);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
   text-transform: uppercase;
-  color: #f4f5ec;
+  color: #242326;
 }
 
-.hero-about-lime {
+.hero-about-saffron {
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
-  color: #b1ce1e;
+  color: #d9a441;
 }
 
-/* Unified Photograph + Attached Autograph Composite */
+/* Unified Photograph + Attached Saffron Autograph Composite */
 .hero-photo-composite {
   position: absolute;
   inset: 0;
@@ -290,13 +290,13 @@
   cursor: default;
 }
 
-/* SVG Autograph Overlay attached directly inside `.hero-photo-composite` */
+/* SVG Autograph Overlay centered on the photograph & scaled relative to photo width (0.51 -> 59%) */
 .hero-signature-wrap {
   position: absolute;
   left: 50%;
-  top: 56%;
+  top: 48%;
   transform: translate(-50%, -50%);
-  width: clamp(290px, 43vw, 660px);
+  width: 59%;
   z-index: 30;
   pointer-events: none;
   opacity: 0;
@@ -313,12 +313,12 @@
 .placeholders-shell {
   position: relative;
   z-index: 20;
-  background-color: #262c1e;
-  color: #f4f5ec;
+  background-color: #f4efdf;
+  color: #242326;
 }
 
 .placeholder-section {
-  border-top: 1px solid rgba(244, 245, 236, 0.14);
+  border-top: 1px solid rgba(170, 164, 151, 0.45);
   padding: clamp(4.5rem, 10vw, 8.5rem) clamp(1.25rem, 6vw, 5.5rem);
 }
 
@@ -337,19 +337,19 @@
   font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #b1ce1e;
+  color: #d9a441;
   margin-bottom: 1rem;
 }
 
 .placeholder-heading {
   margin: 0 0 2.5rem;
-  font-family: var(--font-display);
+  font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
   font-size: clamp(2.8rem, 7vw, 6rem);
   line-height: 0.94;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
-  color: #f4f5ec;
+  color: #2c2a63;
 }
 
 .placeholder-grid-two {
@@ -362,11 +362,11 @@
   margin: 0;
   font-size: clamp(1rem, 1.35vw, 1.25rem);
   line-height: 1.55;
-  color: rgba(244, 245, 236, 0.9);
+  color: #242326;
 }
 
 .placeholder-copy--muted {
-  color: rgba(244, 245, 236, 0.62);
+  color: #aaa497;
 }
 
 .placeholder-projects-list {
@@ -378,8 +378,8 @@
 .placeholder-project-block,
 .placeholder-note-block {
   padding: 1.5rem;
-  border: 1px solid rgba(244, 245, 236, 0.16);
-  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(170, 164, 151, 0.5);
+  background-color: rgba(44, 42, 99, 0.025);
 }
 
 .placeholder-block-tag {
@@ -387,7 +387,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
-  color: #b1ce1e;
+  color: #d9a441;
   margin-bottom: 0.75rem;
 }
 
@@ -397,14 +397,14 @@
   font-weight: 600;
   font-size: 1.125rem;
   letter-spacing: -0.01em;
-  color: #f4f5ec;
+  color: #242326;
 }
 
 .placeholder-block-desc {
   margin: 0;
   font-size: 0.95rem;
   line-height: 1.5;
-  color: rgba(244, 245, 236, 0.68);
+  color: rgba(36, 35, 38, 0.72);
 }
 
 /* Tablet Layout (768px - 1023px) */
@@ -418,7 +418,7 @@
   }
 
   .hero-signature-wrap {
-    width: clamp(260px, 48vw, 480px);
+    width: 62%;
   }
 
   .placeholder-projects-list {
@@ -442,21 +442,22 @@
     height: clamp(340px, 72svh, 660px);
   }
 
-  .hero-editorial-row--lime {
-    font-size: clamp(3.4rem, 15.5vw, 6.2rem);
+  .hero-editorial-row--indigo {
+    font-size: clamp(3rem, 13.5vw, 5.5rem);
   }
 
-  .hero-editorial-row--white {
-    font-size: clamp(3.2rem, 14.5vw, 5.8rem);
+  .hero-editorial-row--charcoal {
+    font-size: clamp(2.8rem, 12.6vw, 5.1rem);
   }
 
+  /* Centered on clipped 0.76-scale mobile photo (46.5% vertical center, extending smoothly past edges) */
   .hero-signature-wrap {
-    top: 64%;
-    width: min(76vw, 310px);
+    top: 46.5%;
+    width: 87%;
   }
 
   .hero-about-statement {
-    font-size: clamp(1.2rem, 5.8vw, 1.85rem);
+    font-size: clamp(1.1rem, 5vw, 1.65rem);
   }
 
   .placeholder-grid-two {
