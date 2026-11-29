@@ -158,7 +158,10 @@ export function Hero() {
           <HeroTypography shaheemRef={shaheemRef} />
         </div>
 
-        <HeroPortrait portraitRef={portraitRef} />
+        <HeroPortrait
+          portraitRef={portraitRef}
+          reducedMotion={prefersReducedMotion}
+        />
       </section>
     </main>
   );
