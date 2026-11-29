@@ -138,7 +138,7 @@ function buildMetaballField(): {
     }
   }
 
-  const colors = ['#00E5FF', '#FF1ED2', '#FDD500', '#2BFF88'];
+  const colors = ['#D9A441', '#242326', '#2C2A63', '#AAA497'];
   const particles: ChromaticParticle[] = [];
   const count = 18;
   for (let k = 0; k < count; k++) {
@@ -227,7 +227,7 @@ export function HeroBackground({
                 values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -11"
                 result="gooAlpha"
               />
-              <feFlood floodColor="#FDD500" result="yellowFill" />
+              <feFlood floodColor="#2C2A63" result="yellowFill" />
               <feComposite
                 in="yellowFill"
                 in2="gooAlpha"
@@ -242,7 +242,7 @@ export function HeroBackground({
               />
               <feFlood
                 ref={cyanFloodRef}
-                floodColor="#00E5FF"
+                floodColor="#D9A441"
                 floodOpacity="0"
                 result="cyanC"
               />
@@ -256,7 +256,7 @@ export function HeroBackground({
 
               <feFlood
                 ref={magentaFloodRef}
-                floodColor="#FF1ED2"
+                floodColor="#242326"
                 floodOpacity="0"
                 result="magC"
               />
@@ -270,7 +270,7 @@ export function HeroBackground({
 
               <feFlood
                 ref={greenFloodRef}
-                floodColor="#2BFF88"
+                floodColor="#AAA497"
                 floodOpacity="0"
                 result="grnC"
               />
@@ -315,12 +315,12 @@ export function HeroBackground({
             <path
               ref={liquidDropletRef}
               d={DROPLET_KEYFRAMES.idle0}
-              fill="#FDD500"
+              fill="#2C2A63"
             />
             <path
               ref={scallopPathRef}
               d={SCALLOP_PATH_START}
-              fill="#FDD500"
+              fill="#2C2A63"
               opacity="0"
             />
             {bands.map((bandIndex) => (
@@ -346,7 +346,7 @@ export function HeroBackground({
                       cx={480}
                       cy={270}
                       r={0}
-                      fill="#FDD500"
+                      fill="#2C2A63"
                     />
                   ))}
               </g>
