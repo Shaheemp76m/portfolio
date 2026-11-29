@@ -1,11 +1,11 @@
-/* Editorial Hero Architecture & Typography */
+/* Minimal Portrait Hero Architecture — Faithful to result.jpg */
 
 .hero-runway {
   position: relative;
   width: 100%;
-  min-height: 148vh;
-  background-color: var(--hero-yellow);
-  color: var(--hero-black);
+  min-height: 120vh;
+  background-color: #feed00;
+  color: #000000;
 }
 
 .hero-stage {
@@ -13,19 +13,17 @@
   top: 0;
   width: 100%;
   height: 100svh;
-  min-height: 620px;
+  min-height: 540px;
   overflow: clip;
-  background-color: var(--hero-yellow);
-  display: grid;
-  grid-template-rows: auto 1fr auto;
+  background-color: #feed00;
   isolation: isolate;
 }
 
-/* Phase 01-03 Graphic Intro Layers (defaults hidden if animations don't run) */
+/* Stage 1-3 Preloader & Metaball Curtain (preserved intact) */
 .hero-intro-curtain {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 50;
   background-color: var(--hero-black);
   pointer-events: none;
   opacity: 0;
@@ -45,178 +43,61 @@
   will-change: transform;
 }
 
+/* Layer 1: Full-screen yellow background */
 .hero-canvas-reveal {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: var(--hero-yellow);
+  background-color: #feed00;
 }
 
-/* Editorial Swiss Hairlines */
-.hero-grid-lines {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-}
-
-/* Dotted / Halftone Canvas */
-.hero-dot-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  overflow: clip;
-}
-
-.hero-dot-svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* Top Editorial Header — uses CSS vars so GSAP transitions yellow-on-black -> black-on-yellow cleanly */
-.hero-header {
-  --header-ink: var(--hero-black);
-  --header-border: var(--hero-black);
-  --header-divider: rgba(15, 15, 12, 0.2);
-  --header-tag-bg: var(--hero-white);
-  --header-tag-ink: var(--hero-black);
-  --header-dark-bg: var(--hero-black);
-  --header-dark-ink: var(--hero-yellow);
-  --header-active-bg: var(--hero-black);
-  --header-active-ink: var(--hero-yellow);
-  --header-toggle-bg: var(--hero-yellow);
-  --header-toggle-ink: var(--hero-black);
-
-  position: relative;
-  z-index: 30;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  gap: 1rem;
-  padding: clamp(1rem, 2.2vw, 1.75rem) clamp(1rem, 3vw, 2.5rem);
-  color: var(--header-ink);
-}
-
-.hero-header-emblem {
-  color: var(--header-ink);
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-}
-
-.hero-nav {
-  display: flex;
-  align-items: center;
-  justify-self: end;
-  gap: 0.375rem;
-}
-
-.hero-nav-item {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.375rem 0.75rem;
-  border: 1px solid var(--header-border);
-  border-radius: 999px;
-  background-color: transparent;
-  color: var(--header-ink);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.hero-nav-item[data-active='true'] {
-  background-color: var(--header-active-bg);
-  color: var(--header-active-ink);
-}
-
-.hero-nav-item:hover,
-.hero-nav-item:focus-visible {
-  background-color: var(--hero-black);
-  color: var(--hero-yellow);
-  border-color: var(--hero-black);
-}
-
-.hero-nav-item:focus-visible,
-.hero-chip:focus-visible,
-.hero-motion-toggle:focus-visible {
-  outline: 2px solid var(--hero-black);
-  outline-offset: 3px;
-}
-
-.hero-motion-toggle {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.375rem 0.65rem;
-  border: 1px solid var(--header-border);
-  border-radius: 999px;
-  background-color: var(--header-toggle-bg);
-  color: var(--header-toggle-ink);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.hero-motion-toggle:hover {
-  background-color: var(--hero-black);
-  color: var(--hero-white);
-  border-color: var(--hero-black);
-}
-
-/* Center Composition Stage — SHAHEEM text lives here (z-index 10) */
+/* Layer 2: Oversized black SHAHEEM typography (z-index 10) */
 .hero-center {
   position: relative;
   z-index: 10;
-  /* Takes the middle grid row; portrait is absolutely positioned over it */
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: flex-start;
-  min-height: 0;
+  justify-content: center;
+  pointer-events: none;
 }
 
-/* SHAHEEM full-bleed headline */
 .hero-headline-wrap {
-  position: relative;
   width: 100%;
+  padding-inline: clamp(1rem, 4.2vw, 4.5rem);
+  padding-top: clamp(1rem, 3.2vw, 3.2rem);
+  text-align: center;
   user-select: text;
-  /* Align text to top-left; portrait overlaps from center-bottom */
-  padding-inline: clamp(0.5rem, 2vw, 1.5rem);
-  padding-top: clamp(0.25rem, 1.5vw, 1rem);
+  pointer-events: auto;
 }
 
 .hero-shaheem-text {
   margin: 0;
-  font-family: var(--font-display);
+  width: 100%;
+  font-family: 'Arial Black', 'Inter', var(--font-display), sans-serif;
   font-weight: 900;
   text-transform: uppercase;
-  color: var(--hero-black);
-  /* Scale to nearly fill viewport width */
-  font-size: clamp(4rem, 15.5vw, 16rem);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  color: #000000;
+  font-size: clamp(3.2rem, 19.2vw, 22rem);
+  line-height: 0.85;
+  letter-spacing: -0.025em;
   white-space: nowrap;
+  text-align: center;
   will-change: transform, opacity;
-  /* Behind portrait (portrait is z-index 20) */
-  position: relative;
-  z-index: 10;
 }
 
-/* Portrait — absolutely fills the stage, centered horizontally, anchored to bottom */
+/* Layer 3: Transparent portrait cutout in the foreground (z-index 20) */
+/* Centered with flex/inset-inline so GSAP transforms never break horizontal centering */
 .hero-portrait-wrap {
   position: absolute;
-  /* Center horizontally */
-  left: 50%;
-  transform: translateX(-50%);
-  /* Anchored at bottom so feet touch the base; shift up to let head cut into text */
-  bottom: -2%;
-  /* Height spans roughly 85% of viewport height on desktop */
-  height: clamp(360px, 90svh, 980px);
-  /* Width derived from the portrait's natural ~1.33:1 h/w ratio */
-  width: auto;
+  left: 0;
+  right: 0;
+  bottom: -10%;
+  height: clamp(380px, 87svh, 1020px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
   z-index: 20;
   pointer-events: none;
   will-change: transform, opacity;
@@ -226,214 +107,45 @@
   display: block;
   height: 100%;
   width: auto;
+  max-width: none;
   object-fit: contain;
-  /* Preserve alpha channel — no background, no masking */
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* Bottom Editorial Footer Bar */
-.hero-footer {
-  position: relative;
-  z-index: 30;
-  display: flex;
-  align-items: flex-end;
-  padding: clamp(1rem, 2vw, 1.5rem) clamp(1rem, 3vw, 2.5rem)
-    clamp(1.25rem, 2.5vw, 2rem);
-  background-color: transparent;
-}
-
-.hero-bio-block {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  max-width: 39rem;
-}
-
-.hero-bio-copy {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(0.95rem, 1.3vw, 1.1875rem);
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  color: var(--hero-black);
-}
-
-.hero-disciplines {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.hero-chip {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.55rem;
-  border: 1px solid var(--hero-black);
-  background-color: transparent;
-  color: var(--hero-black);
-  cursor: default;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 160ms ease;
-}
-
-.hero-chip:hover {
-  background-color: var(--hero-black);
-  color: var(--hero-yellow);
-  transform: translateY(-1px);
-}
-
-/* Scroll Indicator */
-.hero-scroll-indicator {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  justify-self: end;
-}
-
-.hero-scroll-text {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.hero-scroll-track {
-  position: relative;
-  width: 26px;
-  height: 46px;
-  border: 1px solid var(--hero-black);
-  border-radius: 999px;
-  display: flex;
-  justify-content: center;
-  padding-top: 7px;
-  background-color: var(--hero-white);
-}
-
-.hero-scroll-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background-color: var(--hero-black);
-  @media (prefers-reduced-motion: no-preference) {
-    animation: hero-scroll-bob 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-  }
-}
-
-.hero-stage[data-motion-paused='true'] .hero-scroll-dot {
-  animation: none;
-}
-
-@keyframes hero-scroll-bob {
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  65% {
-    transform: translateY(20px);
-    opacity: 0.3;
-  }
-}
-
-/* Scroll Runway End Marker inside Hero */
-.hero-runway-end {
-  position: absolute;
-  bottom: 0.75rem;
-  left: clamp(1rem, 3vw, 2.5rem);
-  right: clamp(1rem, 3vw, 2.5rem);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: rgba(15, 15, 12, 0.72);
-  pointer-events: none;
-}
-
 /* Tablet Layout (768px - 1023px) */
 @media (max-width: 1023px) {
-  .hero-runway {
-    min-height: 125vh;
-  }
-
   .hero-shaheem-text {
-    font-size: clamp(3.5rem, 13.5vw, 10rem);
+    font-size: clamp(3rem, 18.8vw, 14rem);
   }
 
   .hero-portrait-wrap {
-    height: clamp(300px, 76svh, 760px);
-  }
-
-  .hero-nav-hide-tablet {
-    display: none;
+    height: clamp(340px, 82svh, 820px);
   }
 }
 
-/* Mobile Layout (< 768px) — Recomposed, readable, zero pointer dependency */
+/* Mobile Layout (< 768px) */
 @media (max-width: 767px) {
   .hero-runway {
-    min-height: 112vh;
+    min-height: 105vh;
   }
 
-  .hero-stage {
-    min-height: 100svh;
-    height: auto;
-  }
-
-  .hero-header {
-    display: flex;
-    justify-content: flex-end;
-    padding: 0.875rem 1rem;
-  }
-
-  .hero-nav {
-    gap: 0.35rem;
-  }
-
-  .hero-nav-item--secondary {
-    display: none;
-  }
-
-  .hero-header .hero-tag--dark {
-    display: none;
-  }
-
-  .hero-center {
-    padding: 0.75rem 0.75rem 0;
+  .hero-headline-wrap {
+    padding-inline: 0.75rem;
+    padding-top: clamp(2.5rem, 14vh, 7rem);
   }
 
   .hero-shaheem-text {
-    font-size: clamp(3rem, 16.5vw, 5.5rem);
-    letter-spacing: -0.04em;
+    font-size: clamp(2.6rem, 18.2vw, 5.5rem);
+    letter-spacing: -0.03em;
   }
 
-  /* Portrait takes up most of the viewport on mobile */
   .hero-portrait-wrap {
-    height: clamp(260px, 68svh, 580px);
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .hero-footer {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding: 1rem;
+    height: clamp(340px, 72svh, 660px);
   }
 }
 
-/* Reduced Motion overrides: preserve hover color transitions, disable spatial loops */
+/* Reduced Motion overrides */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

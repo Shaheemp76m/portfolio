@@ -7,8 +7,6 @@ export interface HeroInteractionRefs {
   runway: HTMLElement | null;
   stage: HTMLElement | null;
   portrait: HTMLDivElement | null;
-  primaryScroll: SVGGElement | null;
-  primaryCluster: SVGGElement | null;
 }
 
 export interface HeroInteractionOptions {
@@ -18,8 +16,7 @@ export interface HeroInteractionOptions {
 }
 
 /**
- * Attaches ScrollTrigger depth choreography across the hero runway
- * and fine-pointer parallax interactions on desktop devices.
+ * Attaches subtle ScrollTrigger depth and fine-pointer parallax interactions.
  */
 export function createHeroInteractions(
   refs: HeroInteractionRefs,
@@ -30,7 +27,6 @@ export function createHeroInteractions(
   }
 
   const triggers: ScrollTrigger[] = [];
-  const tweens: gsap.core.Tween[] = [];
 
   if (refs.runway) {
     const scrollTl = gsap.timeline({
@@ -46,24 +42,11 @@ export function createHeroInteractions(
       triggers.push(scrollTl.scrollTrigger);
     }
 
-    // Portrait scrolls upward slightly as user scrolls (parallax depth)
     if (refs.portrait) {
       scrollTl.to(
         refs.portrait,
         {
-          y: isCompactViewport ? -24 : -52,
-          ease: 'none',
-        },
-        0,
-      );
-    }
-
-    if (refs.primaryScroll) {
-      scrollTl.to(
-        refs.primaryScroll,
-        {
-          y: isCompactViewport ? -20 : -46,
-          x: isCompactViewport ? 10 : 24,
+          y: isCompactViewport ? -18 : -36,
           ease: 'none',
         },
         0,
@@ -71,7 +54,6 @@ export function createHeroInteractions(
     }
   }
 
-  // Fine-pointer interactions only on hover-capable desktop devices
   const supportsFinePointer =
     typeof window !== 'undefined' &&
     typeof window.matchMedia === 'function' &&
@@ -79,26 +61,17 @@ export function createHeroInteractions(
 
   if (!supportsFinePointer || isCompactViewport || isMotionPaused || !refs.stage) {
     return () => {
-      tweens.forEach((t) => t.kill());
       triggers.forEach((st) => st.kill());
     };
   }
 
   const stage = refs.stage;
 
-  // Portrait pointer tracking — subtle lean toward cursor
   const portraitX = refs.portrait
     ? gsap.quickTo(refs.portrait, 'x', { duration: 0.7, ease: 'power3.out' })
     : null;
   const portraitY = refs.portrait
     ? gsap.quickTo(refs.portrait, 'y', { duration: 0.7, ease: 'power3.out' })
-    : null;
-
-  const dotsX = refs.primaryCluster
-    ? gsap.quickTo(refs.primaryCluster, 'x', { duration: 0.85, ease: 'power2.out' })
-    : null;
-  const dotsY = refs.primaryCluster
-    ? gsap.quickTo(refs.primaryCluster, 'y', { duration: 0.85, ease: 'power2.out' })
     : null;
 
   const handlePointerMove = (event: PointerEvent) => {
@@ -109,19 +82,13 @@ export function createHeroInteractions(
     const nx = (event.clientX - rect.left) / rect.width - 0.5;
     const ny = (event.clientY - rect.top) / rect.height - 0.5;
 
-    // Portrait leans gently toward cursor
-    portraitX?.(nx * 14);
-    portraitY?.(ny * 10);
-
-    dotsX?.(-nx * 16);
-    dotsY?.(-ny * 12);
+    portraitX?.(nx * 12);
+    portraitY?.(ny * 8);
   };
 
   const handlePointerLeave = () => {
     portraitX?.(0);
     portraitY?.(0);
-    dotsX?.(0);
-    dotsY?.(0);
   };
 
   stage.addEventListener('pointermove', handlePointerMove, { passive: true });
@@ -130,7 +97,6 @@ export function createHeroInteractions(
   return () => {
     stage.removeEventListener('pointermove', handlePointerMove);
     stage.removeEventListener('pointerleave', handlePointerLeave);
-    tweens.forEach((t) => t.kill());
     triggers.forEach((st) => st.kill());
   };
 }
