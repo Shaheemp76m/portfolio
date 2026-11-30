@@ -5,21 +5,17 @@
 export function PlaceholderSections() {
   return (
     <div className="placeholders-shell" aria-label="Portfolio sections">
-      {/* Placeholder 01 — ABOUT */}
-      <section className="placeholder-section" id="about">
-        <div className="placeholder-inner">
+      {/* 01 — ABOUT */}
+      <section className="placeholder-section placeholder-section--about" id="about">
+        <div className="placeholder-inner placeholder-inner--about">
           <span className="placeholder-index">01 // ABOUT</span>
-          <h2 className="placeholder-heading">ABOUT</h2>
-          <div className="placeholder-grid-two">
-            <p className="placeholder-copy">
-              Temporary editorial bio block for Shaheem. Focuses on systems architecture,
-              hardware exploration, and building expressive interactive interfaces on the web.
-            </p>
-            <p className="placeholder-copy placeholder-copy--muted">
-              Structural placeholder confirming seamless scroll continuity after the central
-              grayscale hero photograph and handwritten autograph rise into the editorial flow.
-            </p>
-          </div>
+          <p className="about-editorial-statement">
+            <span className="about-editorial-indigo">DRIVEN</span> BY{' '}
+            <span className="about-editorial-saffron">CURIOSITY</span>, EXPLORING{' '}
+            <span className="about-editorial-indigo">SYSTEMS</span>, AND BUILDING THINGS
+            THAT PUSH MY UNDERSTANDING OF{' '}
+            <span className="about-editorial-saffron">TECHNOLOGY</span>.
+          </p>
         </div>
       </section>
 
