@@ -9,6 +9,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { EditorialBackdrop } from './EditorialBackdrop';
 import { HeroBackground } from './HeroBackground';
 import { HeroPortrait } from './HeroPortrait';
+import { HeroTopography } from './HeroTopography';
 import { HeroTypography } from './HeroTypography';
 import { PlaceholderSections } from './PlaceholderSections';
 import { SignatureOverlay } from './SignatureOverlay';
@@ -217,6 +218,7 @@ export function Hero() {
                 className="hero-canvas-reveal"
                 aria-hidden="true"
               />
+              <HeroTopography reducedMotion={prefersReducedMotion} />
               <div className="hero-center">
                 <HeroTypography shaheemRef={shaheemRef} />
               </div>
