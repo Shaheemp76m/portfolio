@@ -337,6 +337,10 @@
   padding: clamp(4.5rem, 10vw, 8.5rem) clamp(1.25rem, 6vw, 5.5rem);
 }
 
+.placeholder-section--about {
+  padding-block: clamp(6rem, 13vw, 11.5rem);
+}
+
 .placeholder-section--last {
   padding-bottom: clamp(6rem, 12vw, 10rem);
 }
@@ -344,6 +348,33 @@
 .placeholder-inner {
   max-width: 72rem;
   margin-inline: auto;
+}
+
+.placeholder-inner--about {
+  max-width: 82rem;
+  text-align: center;
+}
+
+.about-editorial-statement {
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.85vw, 4.65rem);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+  color: #242326;
+  text-wrap: balance;
+}
+
+.about-editorial-indigo {
+  color: #2c2a63;
+}
+
+.about-editorial-saffron {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  color: #d9a441;
 }
 
 .placeholder-index {
