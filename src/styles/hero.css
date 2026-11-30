@@ -178,6 +178,21 @@
   background-color: #f4efdf;
 }
 
+/* Layer 1b inside photo frame: Animated topographic contour lines (behind typography & portrait) */
+.hero-topography-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-topography-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* Layer 2 inside photo frame: Oversized black SHAHEEM typography (z-index 10) */
 .hero-center {
   position: relative;
