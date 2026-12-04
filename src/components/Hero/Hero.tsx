@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { createHeroIdleAnimations, type HeroIdleController } from '../../animations/heroIdle';
 import { createHeroInteractions } from '../../animations/heroInteractions';
 import { createHeroIntroTimeline } from '../../animations/heroIntro';
-import { createHeroPreloaderTimeline } from '../../animations/heroPreloader';
 import { createHeroScrollTimeline } from '../../animations/heroScroll';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { EditorialBackdrop } from './EditorialBackdrop';
@@ -37,14 +36,7 @@ export function Hero() {
   const runwayRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLElement>(null);
   const introCurtainRef = useRef<HTMLDivElement>(null);
-  const metaballGroupRef = useRef<SVGGElement>(null);
-  const liquidDropletRef = useRef<SVGPathElement>(null);
-  const cyanFloodRef = useRef<SVGFEFloodElement>(null);
-  const magentaFloodRef = useRef<SVGFEFloodElement>(null);
-  const greenFloodRef = useRef<SVGFEFloodElement>(null);
-  const bandRefs = useRef<(SVGGElement | null)[]>([]);
-  const particlesGroupRef = useRef<SVGGElement>(null);
-  const scallopPathRef = useRef<SVGPathElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const yellowCanvasRef = useRef<HTMLDivElement>(null);
 
   const shaheemRef = useRef<HTMLHeadingElement>(null);
@@ -80,13 +72,10 @@ export function Hero() {
     const compact = isCompactRef.current;
 
     const ctx = gsap.context(() => {
-      const introTl = createHeroIntroTimeline(
+      createHeroIntroTimeline(
         {
           introCurtain: introCurtainRef.current,
-          metaballGroup: metaballGroupRef.current,
-          bandRefs: bandRefs.current,
-          particlesGroup: particlesGroupRef.current,
-          scallopPath: scallopPathRef.current,
+          progressBar: progressBarRef.current,
           yellowCanvas: yellowCanvasRef.current,
           shaheemText: shaheemRef.current,
           portrait: portraitRef.current,
@@ -94,7 +83,6 @@ export function Hero() {
         {
           reducedMotion: prefersReducedMotion,
           isCompactViewport: compact,
-          paused: !prefersReducedMotion,
           onComplete: () => {
             if (prefersReducedMotion) return;
             idleControllerRef.current = createHeroIdleAnimations(
@@ -106,26 +94,6 @@ export function Hero() {
           },
         },
       );
-
-      if (!prefersReducedMotion && introTl) {
-        createHeroPreloaderTimeline(
-          {
-            introCurtain: introCurtainRef.current,
-            metaballGroup: metaballGroupRef.current,
-            liquidDroplet: liquidDropletRef.current,
-            cyanFlood: cyanFloodRef.current,
-            magentaFlood: magentaFloodRef.current,
-            greenFlood: greenFloodRef.current,
-            particlesGroup: particlesGroupRef.current,
-            header: null,
-          },
-          {
-            onHandoff: () => {
-              introTl.play(0);
-            },
-          },
-        );
-      }
     }, stageRef);
 
     return () => {
@@ -195,17 +163,10 @@ export function Hero() {
           className="hero-stage"
           aria-label="Shaheem Personal Portfolio Hero"
         >
-          {/* Preserved preloader & metaball intro curtain (above everything during page load) */}
+          {/* Minimal Warm Ivory loading curtain */}
           <HeroBackground
             introCurtainRef={introCurtainRef}
-            metaballGroupRef={metaballGroupRef}
-            liquidDropletRef={liquidDropletRef}
-            cyanFloodRef={cyanFloodRef}
-            magentaFloodRef={magentaFloodRef}
-            greenFloodRef={greenFloodRef}
-            bandRefs={bandRefs}
-            particlesGroupRef={particlesGroupRef}
-            scallopPathRef={scallopPathRef}
+            progressBarRef={progressBarRef}
           />
 
           {/* Dark editorial environment + infinite horizontal typography */}
