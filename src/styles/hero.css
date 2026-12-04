@@ -48,12 +48,12 @@
   will-change: transform;
 }
 
-/* Warm Ivory Editorial Backdrop (#F4EFDF) revealed behind scaled grayscale photograph */
+/* Dark Charcoal-Olive Editorial Backdrop (#1D1E19) revealed behind cropped monochrome portrait */
 .hero-editorial-backdrop {
   position: absolute;
   inset: 0;
   z-index: 5;
-  background-color: #f4efdf;
+  background-color: #1d1e19;
   overflow: hidden;
   pointer-events: none;
   will-change: opacity;
@@ -64,7 +64,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.24;
+  opacity: 0.08;
   pointer-events: none;
 }
 
@@ -72,13 +72,14 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 48%;
+  top: 49%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   gap: 0.08em;
   pointer-events: none;
   user-select: none;
+  will-change: transform, opacity;
 }
 
 .hero-editorial-row {
@@ -89,67 +90,30 @@
   will-change: transform;
 }
 
-.hero-editorial-row--indigo {
-  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  font-weight: 600;
-  font-size: clamp(3.4rem, 9.6vw, 10.25rem);
+.hero-marquee-group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.hero-editorial-row--saffron {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-variation-settings: 'opsz' 20, 'wght' 700;
+  font-size: clamp(3.1rem, 8.6vw, 9rem);
   line-height: 0.94;
-  letter-spacing: -0.022em;
-  color: #2c2a63;
+  letter-spacing: -0.02em;
+  color: #d9a441;
   text-transform: uppercase;
 }
 
-.hero-editorial-row--charcoal {
-  font-family: 'Arial Black', 'Inter', var(--font-display), sans-serif;
-  font-weight: 900;
-  font-size: clamp(3.1rem, 8.9vw, 9.4rem);
+.hero-editorial-row--ivory {
+  font-family: var(--font-display), 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.9rem, 8vw, 8.4rem);
   line-height: 0.94;
   letter-spacing: -0.03em;
-  color: #242326;
+  color: #f4efdf;
   text-transform: uppercase;
-}
-
-/* Supporting // ABOUT SHAHEEM label & statement below main composition */
-.hero-about-teaser {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(1.75rem, 6.2svh, 4.5rem);
-  z-index: 8;
-  padding-inline: clamp(1.25rem, 6vw, 5.5rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.75rem;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.hero-about-eyebrow {
-  font-family: var(--font-mono);
-  font-size: clamp(0.68rem, 0.9vw, 0.8rem);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #aaa497;
-}
-
-.hero-about-statement {
-  margin: 0;
-  max-width: min(92vw, 48rem);
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.25rem, 2.75vw, 2.45rem);
-  line-height: 1.12;
-  letter-spacing: -0.022em;
-  text-transform: uppercase;
-  color: #242326;
-}
-
-.hero-about-saffron {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 700;
-  color: #d9a441;
 }
 
 /* Unified Photograph + Attached Saffron Autograph Composite */
@@ -207,8 +171,8 @@
 
 .hero-headline-wrap {
   width: 100%;
-  padding-inline: clamp(1rem, 4.2vw, 4.5rem);
-  padding-top: clamp(1rem, 3.2vw, 3.2rem);
+  padding-inline: clamp(0.85rem, 3.6vw, 4rem);
+  padding-top: clamp(2.6rem, 8.6svh, 5.1rem);
   text-align: center;
   user-select: text;
   pointer-events: auto;
@@ -217,16 +181,39 @@
 .hero-shaheem-text {
   margin: 0;
   width: 100%;
-  font-family: 'Yink', 'Arial Black', 'Inter', var(--font-display), sans-serif;
-  font-weight: 900;
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  font-weight: 800;
+  font-optical-sizing: none;
+  font-variation-settings: 'opsz' 18, 'wght' 800;
   text-transform: uppercase;
   color: #2c2a63;
-  font-size: clamp(3.2rem, 19.2vw, 22rem);
-  line-height: 0.85;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.85rem, 17.8vw, 20.5rem);
+  line-height: 0.84;
+  letter-spacing: -0.03em;
   white-space: nowrap;
   text-align: center;
   will-change: transform, opacity;
+}
+
+.hero-shaheem-glyphs {
+  display: inline-block;
+  transform: scaleY(1.22);
+  transform-origin: center top;
+}
+
+/* Layer 2b inside photo frame: Organic saffron curve (above SHAHEEM, behind portrait) */
+.hero-saffron-curve-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-saffron-curve-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Layer 3 inside photo frame: Transparent portrait cutout in foreground (z-index 20) */
@@ -234,8 +221,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -10%;
-  height: clamp(380px, 87svh, 1020px);
+  bottom: -6%;
+  height: clamp(380px, 88svh, 1020px);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -305,13 +292,147 @@
   cursor: default;
 }
 
-/* SVG Autograph Overlay centered on the photograph & scaled relative to photo width (0.51 -> 59%) */
+/* Layer 4 inside photo frame: Editorial metadata, discipline stack & manifesto */
+.hero-editorial-details {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.hero-meta-row {
+  position: absolute;
+  left: clamp(1.25rem, 4.2vw, 4.5rem);
+  right: clamp(1.25rem, 4.2vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-meta-row--top {
+  top: clamp(1.1rem, 3.8svh, 2.25rem);
+}
+
+.hero-meta-row--bottom {
+  bottom: clamp(1.1rem, 4.2svh, 2.4rem);
+}
+
+.hero-meta-cluster {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.65rem, 1.4vw, 1.15rem);
+}
+
+.hero-meta-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.62rem, 0.82vw, 0.8rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #2c2a63;
+  white-space: nowrap;
+}
+
+.hero-meta-rule {
+  display: inline-block;
+  height: 1px;
+  background-color: rgba(44, 42, 99, 0.65);
+  flex-shrink: 0;
+}
+
+.hero-meta-rule--wide {
+  width: clamp(48px, 12.5vw, 190px);
+}
+
+.hero-meta-rule--short {
+  width: clamp(24px, 3.2vw, 52px);
+}
+
+.hero-location-pin {
+  width: clamp(11px, 0.95vw, 14px);
+  height: auto;
+  flex-shrink: 0;
+}
+
+.hero-discipline-stack {
+  position: absolute;
+  left: clamp(1.5rem, 5.4vw, 5.8rem);
+  top: 60.5%;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.75rem, 1.5vw, 1.35rem);
+}
+
+.hero-discipline-accent {
+  width: clamp(22px, 2.1vw, 32px);
+  height: 2px;
+  background-color: #d9a441;
+  flex-shrink: 0;
+}
+
+.hero-discipline-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.66rem, 0.88vw, 0.86rem);
+  line-height: 1.3;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #2c2a63;
+}
+
+.hero-manifesto-quote {
+  position: absolute;
+  right: clamp(1.5rem, 4.8vw, 5rem);
+  top: 56.5%;
+  margin: 0;
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.54vw, 1.48rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: #2c2a63;
+  text-align: left;
+}
+
+.hero-manifesto-br {
+  display: inline;
+}
+
+.hero-manifesto-highlight {
+  position: relative;
+  display: inline-block;
+  padding: 0.01em 0.34em 0.05em;
+  isolation: isolate;
+}
+
+.hero-manifesto-highlight::before {
+  content: '';
+  position: absolute;
+  inset: 0.06em -0.02em;
+  background-color: #d9a441;
+  transform: skewX(-10deg);
+  z-index: -1;
+}
+
+.hero-manifesto-highlight-text {
+  position: relative;
+  z-index: 1;
+  color: #2c2a63;
+  font-weight: 600;
+}
+
+/* SVG Autograph Overlay centered over the cropped monochrome portrait */
 .hero-signature-wrap {
   position: absolute;
   left: 50%;
-  top: 48%;
+  top: 52%;
   transform: translate(-50%, -50%);
-  width: 59%;
+  width: clamp(290px, 43vw, 640px);
   z-index: 30;
   pointer-events: none;
   opacity: 0;
@@ -324,190 +445,317 @@
   overflow: visible;
 }
 
-/* Structural Placeholder Sections (01 ABOUT -> 02 PROJECTS -> 03 EXPERIMENTS -> 04 CONTACT) */
+/* Dark Editorial Climax Section (#about) + Saffron Geometric Block Reveal */
 .placeholders-shell {
   position: relative;
   z-index: 20;
-  background-color: #f4efdf;
-  color: #242326;
+  background-color: #1d1e19;
+  color: #f4efdf;
 }
 
-.placeholder-section {
-  border-top: 1px solid rgba(170, 164, 151, 0.45);
-  padding: clamp(4.5rem, 10vw, 8.5rem) clamp(1.25rem, 6vw, 5.5rem);
+.editorial-climax-section {
+  position: relative;
+  margin-top: -2px;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #1d1e19;
+  color: #f4efdf;
+  padding: clamp(4.5rem, 10vw, 8.5rem) clamp(1.25rem, 4.5vw, 4.25rem);
+  overflow: hidden;
 }
 
-.placeholder-section--about {
-  padding-block: clamp(6rem, 13vw, 11.5rem);
-}
-
-.placeholder-section--last {
-  padding-bottom: clamp(6rem, 12vw, 10rem);
-}
-
-.placeholder-inner {
-  max-width: 72rem;
+.editorial-climax-inner {
+  max-width: 84rem;
   margin-inline: auto;
-}
-
-.placeholder-inner--about {
-  max-width: 82rem;
   text-align: center;
 }
 
-.about-editorial-statement {
-  margin: 0 auto;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(2rem, 4.85vw, 4.65rem);
-  line-height: 1.04;
-  letter-spacing: -0.028em;
-  text-transform: uppercase;
-  color: #242326;
-  text-wrap: balance;
+.editorial-climax-emblem {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4.25rem);
 }
 
-.about-editorial-indigo {
-  color: #2c2a63;
+.editorial-climax-crest {
+  width: 40px;
+  height: 24px;
 }
 
-.about-editorial-saffron {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 700;
-  color: #d9a441;
-}
-
-.placeholder-index {
-  display: inline-block;
+.editorial-climax-eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  font-size: clamp(0.66rem, 0.85vw, 0.78rem);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #d9a441;
-  margin-bottom: 1rem;
-}
-
-.placeholder-heading {
-  margin: 0 0 2.5rem;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 700;
-  font-size: clamp(2.8rem, 7vw, 6rem);
-  line-height: 0.94;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  color: #2c2a63;
-}
-
-.placeholder-grid-two {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.placeholder-copy {
-  margin: 0;
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
-  line-height: 1.55;
-  color: #242326;
-}
-
-.placeholder-copy--muted {
   color: #aaa497;
 }
 
-.placeholder-projects-list {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.25rem);
+.editorial-climax-bar {
+  display: inline-block;
+  width: 34px;
+  height: 2px;
+  background-color: #d9a441;
 }
 
-.placeholder-project-block,
-.placeholder-note-block {
-  padding: 1.5rem;
-  border: 1px solid rgba(170, 164, 151, 0.5);
-  background-color: rgba(44, 42, 99, 0.025);
+.editorial-climax-heading {
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.06em;
+  font-size: clamp(1.9rem, 6vw, 6rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
 }
 
-.placeholder-block-tag {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  color: #d9a441;
-  margin-bottom: 0.75rem;
+.climax-row {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding-inline: 0.08em;
+  padding-block: 0.04em;
 }
 
-.placeholder-block-title {
-  margin: 0 0 0.65rem;
+.climax-row-text {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  will-change: clip-path, transform, opacity;
+}
+
+.climax-sans-ivory {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.125rem;
-  letter-spacing: -0.01em;
-  color: #242326;
+  font-weight: 700;
+  color: #f4efdf;
 }
 
-.placeholder-block-desc {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: rgba(36, 35, 38, 0.72);
+.climax-serif-saffron {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-variation-settings: 'opsz' 18, 'wght' 700;
+  color: #d9a441;
+}
+
+.climax-row-block {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.climax-row-block--main {
+  inset: -2% 0 -2% 0;
+  z-index: 2;
+  background-color: #d9a441;
+}
+
+.climax-row-block--accent {
+  top: 14%;
+  bottom: -4%;
+  left: -3%;
+  right: -2%;
+  z-index: 3;
+  background-color: #d9a441;
+  opacity: 0.94;
+}
+
+/* Medium Desktop / Landscape Tablet (<= 1180px): preserve bottom metadata contrast */
+@media (max-width: 1180px) {
+  .hero-meta-row--bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.75rem clamp(1.25rem, 4.2vw, 4.5rem) clamp(1rem, 3svh, 1.8rem);
+    background: linear-gradient(
+      to top,
+      rgba(244, 239, 223, 0.96) 54%,
+      rgba(244, 239, 223, 0) 100%
+    );
+  }
+
+  .hero-meta-rule--short {
+    width: clamp(18px, 2vw, 34px);
+  }
 }
 
 /* Tablet Layout (768px - 1023px) */
 @media (max-width: 1023px) {
+  .hero-headline-wrap {
+    padding-inline: clamp(1rem, 3.2vw, 2.5rem);
+    padding-top: clamp(2.8rem, 8svh, 4.5rem);
+  }
+
   .hero-shaheem-text {
-    font-size: clamp(3rem, 18.8vw, 14rem);
+    font-size: clamp(2.6rem, 15.8vw, 10.5rem);
   }
 
   .hero-portrait-wrap {
-    height: clamp(340px, 82svh, 820px);
+    bottom: -4%;
+    height: clamp(320px, 76svh, 740px);
+  }
+
+  .hero-discipline-stack {
+    left: clamp(1rem, 3.2vw, 2.5rem);
+    top: 63%;
+    gap: 0.75rem;
+  }
+
+  .hero-manifesto-quote {
+    right: clamp(1rem, 3.2vw, 2.5rem);
+    top: 60%;
+    font-size: clamp(0.85rem, 1.65vw, 1.12rem);
   }
 
   .hero-signature-wrap {
-    width: 62%;
+    top: 52%;
+    width: clamp(260px, 52vw, 460px);
+  }
+}
+
+/* Portrait Tablet / Narrow Tablet (< 900px) */
+@media (max-width: 900px) and (min-width: 768px) {
+  .hero-headline-wrap {
+    padding-top: clamp(3rem, 6.5svh, 4.5rem);
   }
 
-  .placeholder-projects-list {
-    grid-template-columns: 1fr;
+  .hero-discipline-stack {
+    top: clamp(12.2rem, 23.5svh, 16rem);
+    left: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .hero-manifesto-quote {
+    top: clamp(11.8rem, 22.8svh, 15.5rem);
+    right: clamp(1.25rem, 4vw, 2.5rem);
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+  }
+
+  .hero-portrait-wrap {
+    bottom: -3%;
+    height: clamp(500px, 67svh, 730px);
+  }
+
+  .hero-saffron-curve-layer {
+    top: 26%;
+    height: 74%;
   }
 }
 
 /* Mobile Layout (< 768px) */
 @media (max-width: 767px) {
   .hero-headline-wrap {
-    padding-inline: 0.75rem;
-    padding-top: clamp(2.5rem, 14vh, 7rem);
+    padding-inline: 0.85rem;
+    padding-top: clamp(2.75rem, 6.8svh, 4rem);
   }
 
   .hero-shaheem-text {
-    font-size: clamp(2.6rem, 18.2vw, 5.5rem);
-    letter-spacing: -0.03em;
+    font-size: clamp(2.35rem, 15.8vw, 4.8rem);
+    letter-spacing: -0.028em;
+  }
+
+  .hero-shaheem-glyphs {
+    transform: scaleY(1.12);
+  }
+
+  .hero-saffron-curve-layer {
+    top: 29%;
+    height: 71%;
+  }
+
+  .hero-manifesto-br {
+    display: none;
+  }
+
+  .hero-meta-row {
+    left: 1rem;
+    right: 1rem;
+  }
+
+  .hero-meta-row--top {
+    top: 1rem;
+  }
+
+  .hero-meta-row--bottom {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem 1rem 0.95rem;
+    background: linear-gradient(
+      to top,
+      rgba(244, 239, 223, 0.96) 58%,
+      rgba(244, 239, 223, 0) 100%
+    );
+  }
+
+  .hero-meta-rule--wide {
+    width: 32px;
+  }
+
+  .hero-meta-rule--short {
+    display: none;
+  }
+
+  .hero-meta-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+
+  .hero-discipline-stack {
+    left: 1rem;
+    right: 1rem;
+    top: clamp(6.9rem, 16.2svh, 9.2rem);
+    gap: 0.55rem;
+  }
+
+  .hero-discipline-accent {
+    width: 18px;
+  }
+
+  .hero-discipline-lines {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.7rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.13em;
+  }
+
+  .hero-manifesto-quote {
+    left: 1rem;
+    right: 1rem;
+    top: clamp(8.6rem, 20.5svh, 11.8rem);
+    max-width: 21rem;
+    font-size: 0.94rem;
+    line-height: 1.3;
   }
 
   .hero-portrait-wrap {
-    height: clamp(340px, 72svh, 660px);
+    bottom: -4%;
+    height: clamp(390px, 65svh, 580px);
   }
 
-  .hero-editorial-row--indigo {
-    font-size: clamp(3rem, 13.5vw, 5.5rem);
+  .hero-editorial-row--saffron {
+    font-size: clamp(2.5rem, 11.5vw, 4.6rem);
   }
 
-  .hero-editorial-row--charcoal {
-    font-size: clamp(2.8rem, 12.6vw, 5.1rem);
+  .hero-editorial-row--ivory {
+    font-size: clamp(2.35rem, 10.6vw, 4.2rem);
   }
 
-  /* Centered on clipped 0.76-scale mobile photo (46.5% vertical center, extending smoothly past edges) */
   .hero-signature-wrap {
-    top: 46.5%;
-    width: 87%;
+    top: 53%;
+    width: clamp(240px, 72vw, 340px);
   }
 
-  .hero-about-statement {
-    font-size: clamp(1.1rem, 5vw, 1.65rem);
+  .editorial-climax-heading {
+    font-size: clamp(1.75rem, 8vw, 3rem);
+    gap: 0.14em;
   }
 
-  .placeholder-grid-two {
-    grid-template-columns: 1fr;
+  .climax-row-block--accent {
+    display: none;
   }
 }
 
