@@ -3,6 +3,15 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CollagePlaceholder } from './CollagePlaceholder';
+import systemsLabImg from '../../assets/collage/retro-crt-terminal-desk.jpg';
+import architectureImg from '../../assets/collage/php-mysql-code-macro.jpg';
+import selectedBuildImg from '../../assets/collage/hacking-art-of-exploitation-keyboard.jpg';
+import prototypeImg from '../../assets/collage/nano-editor-backlit-keyboard.jpg';
+import interfaceStudyImg from '../../assets/collage/raspberry-pi-adafruit-touchscreen.jpg';
+import fieldNotesImg from '../../assets/collage/wireframe-hand-crt-artwork.jpg';
+import hardwareLabImg from '../../assets/collage/esp32-breadboard-health-monitor.jpg';
+import explorationImg from '../../assets/collage/geolocation-json-silhouette.jpg';
+import experimentImg from '../../assets/collage/termux-mobile-linux-terminal.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -199,6 +208,9 @@ export function EditorialCollage() {
           label="SYSTEMS LAB, 2024"
           aspectRatio="4 / 5"
           className="collage-pos--1"
+          imageSrc={systemsLabImg}
+          imageAlt="Vintage CRT terminal running diagnostic output alongside mechanical keyboards"
+          objectPosition="center 45%"
         />
 
         {/* Staggered lower-left square */}
@@ -206,6 +218,9 @@ export function EditorialCollage() {
           label="ARCHITECTURE, 2024"
           aspectRatio="1 / 1"
           className="collage-pos--2"
+          imageSrc={architectureImg}
+          imageAlt="Close-up of PHP and SQL source code on a dark editor screen"
+          objectPosition="center center"
         />
 
         {/* Editorial serif quote #1 */}
@@ -222,6 +237,9 @@ export function EditorialCollage() {
           label="SELECTED BUILD, 2025"
           aspectRatio="1 / 1.04"
           className="collage-pos--3"
+          imageSrc={selectedBuildImg}
+          imageAlt="Hacking: The Art of Exploitation book resting on an amber backlit keyboard"
+          objectPosition="center center"
         />
 
         {/* Upper-right compact square */}
@@ -229,6 +247,9 @@ export function EditorialCollage() {
           label="PROTOTYPE 04, 2024"
           aspectRatio="1 / 1"
           className="collage-pos--4"
+          imageSrc={prototypeImg}
+          imageAlt="Terminal code open in nano above a backlit laptop keyboard"
+          objectPosition="center center"
         />
 
         {/* Lower-middle landscape study */}
@@ -236,6 +257,9 @@ export function EditorialCollage() {
           label="INTERFACE STUDY, 2025"
           aspectRatio="5 / 4"
           className="collage-pos--5"
+          imageSrc={interfaceStudyImg}
+          imageAlt="Raspberry Pi with Adafruit touchscreen inside an acrylic enclosure"
+          objectPosition="center center"
         />
 
         {/* Mid-right staggered vertical */}
@@ -243,6 +267,9 @@ export function EditorialCollage() {
           label="FIELD NOTES, 2024"
           aspectRatio="1 / 1.08"
           className="collage-pos--6"
+          imageSrc={fieldNotesImg}
+          imageAlt="Wireframe hand reaching out of a retro monitor toward a human hand"
+          objectPosition="center 50%"
         />
 
         {/* Lower-right compact portrait */}
@@ -250,6 +277,9 @@ export function EditorialCollage() {
           label="HARDWARE LAB, 2024"
           aspectRatio="4 / 5"
           className="collage-pos--7"
+          imageSrc={hardwareLabImg}
+          imageAlt="Breadboard sensor prototype in front of embedded C++ and TensorFlow code"
+          objectPosition="center 72%"
         />
 
         {/* Far-right large vertical portrait */}
@@ -257,6 +287,9 @@ export function EditorialCollage() {
           label="EXPLORATION, 2025"
           aspectRatio="3 / 4"
           className="collage-pos--8"
+          imageSrc={explorationImg}
+          imageAlt="Silhouette standing before projected JSON geolocation investigation data"
+          objectPosition="center 35%"
         />
 
         {/* Editorial serif quote #2 */}
@@ -273,6 +306,9 @@ export function EditorialCollage() {
           label="EXPERIMENT 07, 2025"
           aspectRatio="1 / 1"
           className="collage-pos--9"
+          imageSrc={experimentImg}
+          imageAlt="Mobile Linux Termux session installing packages on an Android device"
+          objectPosition="center 26%"
         />
       </div>
     </section>
