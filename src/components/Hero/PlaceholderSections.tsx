@@ -1,86 +1,66 @@
 /**
- * Structural placeholder sections following the cinematic scroll signature reveal.
- * Uses the authoritative Warm Ivory / Deep Indigo / Charcoal / Warm Stone / Muted Saffron palette.
+ * Final dark editorial climax statement (#about) revealed via staggered saffron rectangular blocks.
  */
 export function PlaceholderSections() {
   return (
     <div className="placeholders-shell" aria-label="Portfolio sections">
-      {/* 01 — ABOUT */}
-      <section className="placeholder-section placeholder-section--about" id="about">
-        <div className="placeholder-inner placeholder-inner--about">
-          <span className="placeholder-index">01 // ABOUT</span>
-          <p className="about-editorial-statement">
-            <span className="about-editorial-indigo">DRIVEN</span> BY{' '}
-            <span className="about-editorial-saffron">CURIOSITY</span>, EXPLORING{' '}
-            <span className="about-editorial-indigo">SYSTEMS</span>, AND BUILDING THINGS
-            THAT PUSH MY UNDERSTANDING OF{' '}
-            <span className="about-editorial-saffron">TECHNOLOGY</span>.
-          </p>
-        </div>
-      </section>
-
-      {/* Placeholder 02 — PROJECTS */}
-      <section className="placeholder-section" id="projects">
-        <div className="placeholder-inner">
-          <span className="placeholder-index">02 // PROJECTS</span>
-          <h2 className="placeholder-heading">PROJECTS</h2>
-          <div className="placeholder-projects-list">
-            <article className="placeholder-project-block">
-              <span className="placeholder-block-tag">01</span>
-              <h3 className="placeholder-block-title">PROJECT PLACEHOLDER ONE</h3>
-              <p className="placeholder-block-desc">
-                Structural placeholder block reserved for upcoming selected systems work.
-              </p>
-            </article>
-            <article className="placeholder-project-block">
-              <span className="placeholder-block-tag">02</span>
-              <h3 className="placeholder-block-title">PROJECT PLACEHOLDER TWO</h3>
-              <p className="placeholder-block-desc">
-                Structural placeholder block reserved for security and hardware engineering.
-              </p>
-            </article>
-            <article className="placeholder-project-block">
-              <span className="placeholder-block-tag">03</span>
-              <h3 className="placeholder-block-title">PROJECT PLACEHOLDER THREE</h3>
-              <p className="placeholder-block-desc">
-                Structural placeholder block reserved for experimental interactive web studies.
-              </p>
-            </article>
+      {/* 01 — ABOUT: Oversized dark editorial statement with saffron block-wipe reveal */}
+      <section className="editorial-climax-section" id="about">
+        <div className="editorial-climax-inner">
+          <div className="editorial-climax-emblem" aria-hidden="true">
+            <svg
+              className="editorial-climax-crest"
+              viewBox="0 0 40 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M11 4L5 12L11 20M29 4L35 12L29 20"
+                stroke="#AAA497"
+                strokeWidth="1.5"
+                strokeLinecap="square"
+              />
+              <circle cx="20" cy="12" r="4.5" stroke="#D9A441" strokeWidth="1.5" />
+            </svg>
+            <span className="editorial-climax-eyebrow">01 // PHILOSOPHY</span>
+            <span className="editorial-climax-bar" />
           </div>
-        </div>
-      </section>
 
-      {/* Placeholder 03 — EXPERIMENTS */}
-      <section className="placeholder-section" id="experiments">
-        <div className="placeholder-inner">
-          <span className="placeholder-index">03 // EXPERIMENTS</span>
-          <h2 className="placeholder-heading">EXPERIMENTS</h2>
-          <div className="placeholder-grid-two">
-            <div className="placeholder-note-block">
-              <h3 className="placeholder-block-title">EXPERIMENT LOG 01</h3>
-              <p className="placeholder-block-desc">
-                Temporary space for interactive sketches, motion prototypes, and shader studies.
-              </p>
-            </div>
-            <div className="placeholder-note-block">
-              <h3 className="placeholder-block-title">EXPERIMENT LOG 02</h3>
-              <p className="placeholder-block-desc">
-                Temporary space for low-level tools, hardware interfaces, and lab notes.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+          <h2 className="editorial-climax-heading">
+            <span className="climax-row">
+              <span className="climax-row-text">
+                <span className="climax-serif-saffron">QUESTIONING</span>{' '}
+                <span className="climax-sans-ivory">SYSTEMS.</span>
+              </span>
+              <span className="climax-row-block climax-row-block--main" aria-hidden="true" />
+              <span className="climax-row-block climax-row-block--accent" aria-hidden="true" />
+            </span>
 
-      {/* Placeholder 04 — CONTACT */}
-      <section className="placeholder-section placeholder-section--last" id="contact">
-        <div className="placeholder-inner">
-          <span className="placeholder-index">04 // CONTACT</span>
-          <h2 className="placeholder-heading">CONTACT</h2>
-          <p className="placeholder-copy">
-            Temporary contact placeholder block — direct inquiries, links, and closing footer
-            layout will be finalized in the next phase.
-          </p>
+            <span className="climax-row">
+              <span className="climax-row-text">
+                <span className="climax-sans-ivory">CHALLENGING</span>{' '}
+                <span className="climax-serif-saffron">ASSUMPTIONS.</span>
+              </span>
+              <span className="climax-row-block climax-row-block--main" aria-hidden="true" />
+              <span className="climax-row-block climax-row-block--accent" aria-hidden="true" />
+            </span>
+
+            <span className="climax-row">
+              <span className="climax-row-text">
+                <span className="climax-sans-ivory">BUILDING WHAT COMES</span>
+              </span>
+              <span className="climax-row-block climax-row-block--main" aria-hidden="true" />
+              <span className="climax-row-block climax-row-block--accent" aria-hidden="true" />
+            </span>
+
+            <span className="climax-row">
+              <span className="climax-row-text">
+                <span className="climax-serif-saffron">NEXT.</span>
+              </span>
+              <span className="climax-row-block climax-row-block--main" aria-hidden="true" />
+              <span className="climax-row-block climax-row-block--accent" aria-hidden="true" />
+            </span>
+          </h2>
         </div>
       </section>
     </div>

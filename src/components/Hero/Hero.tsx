@@ -8,6 +8,7 @@ import { createHeroScrollTimeline } from '../../animations/heroScroll';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { EditorialBackdrop } from './EditorialBackdrop';
 import { HeroBackground } from './HeroBackground';
+import { HeroEditorialDetails, HeroSaffronCurve } from './HeroEditorialDetails';
 import { HeroPortrait } from './HeroPortrait';
 import { HeroTopography } from './HeroTopography';
 import { HeroTypography } from './HeroTypography';
@@ -56,7 +57,6 @@ export function Hero() {
   const editorialBackdropRef = useRef<HTMLDivElement>(null);
   const editorialLineTopRef = useRef<HTMLDivElement>(null);
   const editorialLineBottomRef = useRef<HTMLDivElement>(null);
-  const aboutTeaserRef = useRef<HTMLDivElement>(null);
   const signatureWrapRef = useRef<HTMLDivElement>(null);
   const signatureStrokeRefs = useRef<(SVGPathElement | null)[]>([]);
 
@@ -147,7 +147,6 @@ export function Hero() {
           editorialBackdrop: editorialBackdropRef.current,
           editorialLineTop: editorialLineTopRef.current,
           editorialLineBottom: editorialLineBottomRef.current,
-          aboutTeaser: aboutTeaserRef.current,
           signatureWrap: signatureWrapRef.current,
           signatureStrokes: signatureStrokeRefs.current,
           faceHitbox: faceHitboxRef.current,
@@ -202,12 +201,11 @@ export function Hero() {
             scallopPathRef={scallopPathRef}
           />
 
-          {/* Dark olive editorial environment + oversized horizontal moving text */}
+          {/* Dark editorial environment + infinite horizontal typography */}
           <EditorialBackdrop
             backdropRef={editorialBackdropRef}
             lineTopRef={editorialLineTopRef}
             lineBottomRef={editorialLineBottomRef}
-            aboutTeaserRef={aboutTeaserRef}
           />
 
           {/* Unified photograph + attached lime autograph composite */}
@@ -222,11 +220,13 @@ export function Hero() {
               <div className="hero-center">
                 <HeroTypography shaheemRef={shaheemRef} />
               </div>
+              <HeroSaffronCurve />
               <HeroPortrait
                 portraitRef={portraitRef}
                 faceHitboxRef={faceHitboxRef}
                 reducedMotion={prefersReducedMotion}
               />
+              <HeroEditorialDetails />
             </div>
 
             <SignatureOverlay
