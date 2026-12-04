@@ -19,6 +19,7 @@ export interface HeroScrollRefs {
 export interface HeroScrollOptions {
   reducedMotion: boolean;
   isCompactViewport: boolean;
+  onScrollActiveChange?: (isScrolled: boolean) => void;
 }
 
 /**
@@ -34,7 +35,7 @@ export interface HeroScrollOptions {
  */
 export function createHeroScrollTimeline(
   refs: HeroScrollRefs,
-  { reducedMotion, isCompactViewport }: HeroScrollOptions,
+  { reducedMotion, isCompactViewport, onScrollActiveChange }: HeroScrollOptions,
 ): gsap.core.Timeline | null {
   if (!refs.runway || !refs.stage) return null;
 
@@ -78,11 +79,12 @@ export function createHeroScrollTimeline(
   const heroFadeOutTargets = refs.photoFrame
     ? Array.from(
         refs.photoFrame.querySelectorAll<HTMLElement>(
-          '.hero-topography-layer, .hero-headline-wrap, .hero-saffron-curve-layer, .hero-editorial-details',
+          '.hero-topography-layer, .hero-headline-wrap, .hero-saffron-curve-layer',
         ),
       )
     : [];
-  const portraitWrap = refs.photoFrame?.querySelector<HTMLElement>('.hero-portrait-wrap') ?? null;
+
+  const faceOriginY = isCompactViewport ? '47%' : isTabletViewport ? '45%' : '42%';
 
   // Initial scroll-0 state preserves the ivory hero completely unchanged
   if (refs.photoComposite) {
@@ -94,15 +96,7 @@ export function createHeroScrollTimeline(
       scale: 1,
       filter: 'grayscale(0) contrast(1) brightness(1)',
       clipPath: 'inset(0% 0% 0% 0%)',
-      transformOrigin: isCompactViewport ? '50% 60%' : '50% 49%',
-    });
-  }
-
-  if (portraitWrap) {
-    gsap.set(portraitWrap, {
-      yPercent: 0,
-      scale: 1,
-      transformOrigin: '50% 42%',
+      transformOrigin: `50% ${faceOriginY}`,
     });
   }
 
@@ -190,6 +184,7 @@ export function createHeroScrollTimeline(
           refs.faceHitbox.style.pointerEvents =
             self.progress > 0.025 ? 'none' : 'auto';
         }
+        onScrollActiveChange?.(self.progress > 0.005);
         syncMarqueePlayback(self.isActive && self.progress >= 0.06 && self.progress < 0.99);
       },
       onLeave: () => syncMarqueePlayback(false),
@@ -229,43 +224,18 @@ export function createHeroScrollTimeline(
   }
 
   const targetClipPath = isCompactViewport
-    ? 'inset(32% 14% 12% 14%)'
+    ? 'inset(21% 14% 25% 14%)'
     : isTabletViewport
-      ? 'inset(21% 21% 20% 21%)'
-      : 'inset(21% 29% 21% 29%)';
+      ? 'inset(19% 21% 22% 21%)'
+      : 'inset(17% 29% 25% 29%)';
 
   if (refs.photoFrame) {
     tl.to(
       refs.photoFrame,
       {
-        scale: isCompactViewport ? 0.86 : isTabletViewport ? 0.72 : 0.78,
+        scale: isCompactViewport ? 0.84 : isTabletViewport ? 0.74 : 0.78,
         filter: 'grayscale(1) contrast(1.06) brightness(0.84)',
         clipPath: targetClipPath,
-        duration: 0.34,
-        ease: 'power2.inOut',
-      },
-      0,
-    );
-  }
-
-  if (portraitWrap) {
-    tl.to(
-      portraitWrap,
-      {
-        yPercent: isCompactViewport ? -4 : -2.5,
-        scale: isCompactViewport ? 1.05 : 1.06,
-        duration: 0.34,
-        ease: 'power2.inOut',
-      },
-      0,
-    );
-  }
-
-  if (isCompactViewport && refs.photoComposite) {
-    tl.to(
-      refs.photoComposite,
-      {
-        y: '-10svh',
         duration: 0.34,
         ease: 'power2.inOut',
       },

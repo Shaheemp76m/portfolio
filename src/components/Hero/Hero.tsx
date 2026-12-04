@@ -8,7 +8,7 @@ import { createHeroScrollTimeline } from '../../animations/heroScroll';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { EditorialBackdrop } from './EditorialBackdrop';
 import { HeroBackground } from './HeroBackground';
-import { HeroEditorialDetails, HeroSaffronCurve } from './HeroEditorialDetails';
+import { HeroSaffronCurve } from './HeroEditorialDetails';
 import { HeroPortrait } from './HeroPortrait';
 import { HeroTopography } from './HeroTopography';
 import { HeroTypography } from './HeroTypography';
@@ -154,6 +154,13 @@ export function Hero() {
         {
           reducedMotion: prefersReducedMotion,
           isCompactViewport,
+          onScrollActiveChange: (isScrolled) => {
+            if (isScrolled) {
+              idleControllerRef.current?.pause();
+            } else {
+              idleControllerRef.current?.resume();
+            }
+          },
         },
       );
     }, runwayRef);
@@ -226,7 +233,6 @@ export function Hero() {
                 faceHitboxRef={faceHitboxRef}
                 reducedMotion={prefersReducedMotion}
               />
-              <HeroEditorialDetails />
             </div>
 
             <SignatureOverlay
