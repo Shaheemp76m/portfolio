@@ -1,5 +1,8 @@
+import { EditorialCollage } from './EditorialCollage';
+
 /**
- * Final dark editorial climax statement (#about) revealed via staggered saffron rectangular blocks.
+ * Final dark editorial climax statement (#about) revealed via staggered saffron rectangular blocks,
+ * followed by the editorial image collage section.
  */
 export function PlaceholderSections() {
   return (
@@ -63,6 +66,8 @@ export function PlaceholderSections() {
           </h2>
         </div>
       </section>
+
+      <EditorialCollage />
     </div>
   );
 }

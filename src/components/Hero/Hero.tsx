@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createHeroIdleAnimations, type HeroIdleController } from '../../animations/heroIdle';
 import { createHeroInteractions } from '../../animations/heroInteractions';
 import { createHeroIntroTimeline } from '../../animations/heroIntro';
@@ -131,6 +132,8 @@ export function Hero() {
           },
         },
       );
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
     }, runwayRef);
 
     return () => {
