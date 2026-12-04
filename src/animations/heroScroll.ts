@@ -25,13 +25,12 @@ export interface HeroScrollOptions {
 /**
  * Coordinates the scroll-driven transition from the warm ivory hero into a dark charcoal
  * editorial chapter:
- *   0.00 -> 0.34: Hero chrome fades out, portrait tightens into a centered monochrome face crop,
+ *   0.00 -> 0.38: Hero chrome fades out, portrait tightens into a centered monochrome face crop,
  *                 and the full-bleed background progressively shifts to deep charcoal (#1D1E19).
- *   0.08 -> 0.98: Independent infinite horizontal typography runs seamlessly in Saffron & Ivory.
- *   0.34 -> 0.70: Saffron SVG signature progressively draws across the cropped portrait.
- *   0.72 -> 1.00: Cropped portrait, signature & marquee rise smoothly upward into the dark
- *                 #about section, where staggered saffron rectangular blocks wipe to reveal
- *                 "QUESTIONING SYSTEMS. CHALLENGING ASSUMPTIONS. BUILDING WHAT COMES NEXT."
+ *   0.14 -> 0.99: Independent infinite horizontal typography runs seamlessly in Saffron & Ivory.
+ *   0.38 -> 0.86: Saffron SVG signature progressively draws across the cropped portrait.
+ *   0.86 -> 1.00: Brief visual hold before the pinned stage naturally releases and scrolls
+ *                 directly into the dark #about section below with staggered saffron block wipes.
  */
 export function createHeroScrollTimeline(
   refs: HeroScrollRefs,
@@ -88,7 +87,13 @@ export function createHeroScrollTimeline(
 
   // Initial scroll-0 state preserves the ivory hero completely unchanged
   if (refs.photoComposite) {
-    gsap.set(refs.photoComposite, { y: 0, x: 0, autoAlpha: 1 });
+    gsap.set(refs.photoComposite, {
+      y: 0,
+      x: 0,
+      rotation: 0,
+      autoAlpha: 1,
+      transformOrigin: `50% ${faceOriginY}`,
+    });
   }
 
   if (refs.photoFrame) {
@@ -136,38 +141,26 @@ export function createHeroScrollTimeline(
     });
   });
 
-  // Independent continuous infinite horizontal marquees (paused until visible)
+  // Independent, calm-paced continuous infinite horizontal marquees (never paused by autograph or scroll callbacks)
   const marqueeTopTween = refs.editorialLineTop
     ? gsap.to(refs.editorialLineTop, {
         xPercent: -50,
-        duration: isCompactViewport ? 30 : 24,
+        duration: isCompactViewport ? 56 : 52,
         ease: 'none',
         repeat: -1,
-        paused: true,
       })
     : null;
 
   const marqueeBottomTween = refs.editorialLineBottom
     ? gsap.to(refs.editorialLineBottom, {
         xPercent: 0,
-        duration: isCompactViewport ? 34 : 28,
+        duration: isCompactViewport ? 64 : 58,
         ease: 'none',
         repeat: -1,
-        paused: true,
       })
     : null;
 
-  const syncMarqueePlayback = (active: boolean) => {
-    if (active) {
-      marqueeTopTween?.play();
-      marqueeBottomTween?.play();
-    } else {
-      marqueeTopTween?.pause();
-      marqueeBottomTween?.pause();
-    }
-  };
-
-  const scrollDistance = isCompactViewport ? 1400 : isTabletViewport ? 2100 : 2500;
+  const scrollDistance = isCompactViewport ? 1050 : isTabletViewport ? 1500 : 1750;
 
   const tl = gsap.timeline({
     scrollTrigger: {
@@ -185,10 +178,7 @@ export function createHeroScrollTimeline(
             self.progress > 0.025 ? 'none' : 'auto';
         }
         onScrollActiveChange?.(self.progress > 0.005);
-        syncMarqueePlayback(self.isActive && self.progress >= 0.06 && self.progress < 0.99);
       },
-      onLeave: () => syncMarqueePlayback(false),
-      onLeaveBack: () => syncMarqueePlayback(false),
     },
     onKill: () => {
       marqueeTopTween?.kill();
@@ -224,16 +214,16 @@ export function createHeroScrollTimeline(
   }
 
   const targetClipPath = isCompactViewport
-    ? 'inset(21% 14% 25% 14%)'
+    ? 'inset(19% 11% 23% 11%)'
     : isTabletViewport
-      ? 'inset(19% 21% 22% 21%)'
-      : 'inset(17% 29% 25% 29%)';
+      ? 'inset(17% 17% 20% 17%)'
+      : 'inset(15% 25% 23% 25%)';
 
   if (refs.photoFrame) {
     tl.to(
       refs.photoFrame,
       {
-        scale: isCompactViewport ? 0.84 : isTabletViewport ? 0.74 : 0.78,
+        scale: isCompactViewport ? 0.94 : isTabletViewport ? 0.88 : 0.94,
         filter: 'grayscale(1) contrast(1.06) brightness(0.84)',
         clipPath: targetClipPath,
         duration: 0.34,
@@ -243,8 +233,20 @@ export function createHeroScrollTimeline(
     );
   }
 
+  if (refs.photoComposite) {
+    tl.to(
+      refs.photoComposite,
+      {
+        rotation: isCompactViewport ? -1.5 : -2,
+        duration: 0.34,
+        ease: 'power2.inOut',
+      },
+      0,
+    );
+  }
+
   // =========================================================================
-  // 2. Reveal Infinite Horizontal Editorial Typography (0.12 -> 0.26)
+  // 2. Reveal Infinite Horizontal Editorial Typography (0.14 -> 0.30)
   // =========================================================================
   if (marqueeStage) {
     tl.to(
@@ -254,26 +256,26 @@ export function createHeroScrollTimeline(
         duration: 0.16,
         ease: 'power1.out',
       },
-      0.12,
+      0.14,
     );
   }
 
   // =========================================================================
-  // 3. Progressive SVG Signature Drawing Across the Cropped Portrait (0.34 -> 0.70)
+  // 3. Progressive SVG Signature Drawing Across the Cropped Portrait (0.38 -> 0.86)
   // =========================================================================
   if (refs.signatureWrap) {
-    tl.set(refs.signatureWrap, { autoAlpha: 1 }, 0.335);
+    tl.set(refs.signatureWrap, { autoAlpha: 1 }, 0.375);
   }
 
   const strokeWindows: [number, number][] = [
-    [0.34, 0.13],
-    [0.46, 0.13],
-    [0.58, 0.09],
-    [0.67, 0.03],
+    [0.38, 0.16],
+    [0.53, 0.16],
+    [0.68, 0.13],
+    [0.81, 0.05],
   ];
 
   strokes.forEach((stroke, idx) => {
-    const [startAt, dur] = strokeWindows[idx] ?? [0.34, 0.1];
+    const [startAt, dur] = strokeWindows[idx] ?? [0.38, 0.12];
     tl.set(stroke, { autoAlpha: 1 }, startAt);
     tl.to(
       stroke,
@@ -286,34 +288,8 @@ export function createHeroScrollTimeline(
     );
   });
 
-  // =========================================================================
-  // 4. Portrait + Signature & Marquee Glide Upward Toward Climax Statement (0.72 -> 1.00)
-  // =========================================================================
-  if (refs.photoComposite) {
-    tl.to(
-      refs.photoComposite,
-      {
-        y: isCompactViewport ? '-64svh' : '-68svh',
-        autoAlpha: 0.15,
-        duration: 0.28,
-        ease: 'power1.inOut',
-      },
-      0.72,
-    );
-  }
-
-  if (marqueeStage) {
-    tl.to(
-      marqueeStage,
-      {
-        y: isCompactViewport ? '-42svh' : '-48svh',
-        autoAlpha: 0,
-        duration: 0.28,
-        ease: 'power1.inOut',
-      },
-      0.72,
-    );
-  }
+  // Ensure timeline duration spans cleanly to 1.00 for a brief hold before natural unpinning
+  tl.to({}, { duration: 0.14 }, 0.86);
 
   // =========================================================================
   // 5. Final Dark Climax Statement & Saffron Geometric Block Reveal
@@ -356,8 +332,8 @@ export function createHeroScrollTimeline(
     const climaxTl = gsap.timeline({
       scrollTrigger: {
         trigger: climaxSection,
-        start: 'top 90%',
-        end: isCompactViewport ? 'center 56%' : 'center 52%',
+        start: 'top 95%',
+        end: isCompactViewport ? 'top 36%' : 'top 28%',
         scrub: 0.4,
         invalidateOnRefresh: true,
       },
