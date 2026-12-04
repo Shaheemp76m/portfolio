@@ -299,13 +299,13 @@
   cursor: default;
 }
 
-/* SVG Autograph Overlay centered over the cropped monochrome portrait */
+/* Oversized tilted SVG Autograph sweeping boldly across & beyond the portrait print */
 .hero-signature-wrap {
   position: absolute;
-  left: 50%;
-  top: 47%;
+  left: 52%;
+  top: 55%;
   transform: translate(-50%, -50%);
-  width: clamp(340px, 50vw, 760px);
+  width: clamp(480px, 66vw, 1020px);
   z-index: 30;
   pointer-events: none;
   opacity: 0;
@@ -316,6 +316,8 @@
   width: 100%;
   height: auto;
   overflow: visible;
+  transform: rotate(-10deg);
+  transform-origin: center center;
 }
 
 /* Dark Editorial Climax Section (#about) + Saffron Geometric Block Reveal */
@@ -433,6 +435,149 @@
   opacity: 0.94;
 }
 
+/* Editorial Image & Text Collage Section (follows #about) */
+.editorial-collage-section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background-color: #1d1e19;
+  color: #f4efdf;
+  --collage-label: #aaa497;
+  --collage-contour: rgba(170, 164, 151, 0.14);
+}
+
+.editorial-collage-contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.editorial-collage-track {
+  position: relative;
+  z-index: 2;
+  width: 248vw;
+  height: 100%;
+  will-change: transform;
+}
+
+.collage-item {
+  position: absolute;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  will-change: transform;
+}
+
+.collage-item-label {
+  font-family: var(--font-mono);
+  font-size: clamp(0.58rem, 0.68vw, 0.72rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--collage-label);
+  white-space: nowrap;
+}
+
+.collage-item-surface {
+  width: 100%;
+  background-color: #ffffff;
+}
+
+.collage-quote-block {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  will-change: transform;
+}
+
+.collage-quote-text {
+  margin: 0;
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1rem, 1.45vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+
+.collage-quote-accent {
+  width: 44px;
+  height: 2px;
+  background-color: #d9a441;
+}
+
+/* Asymmetric Horizontal Canvas Positions (Desktop & Tablet) */
+.collage-pos--1 {
+  left: 34vw;
+  top: 15svh;
+  width: clamp(175px, 15vw, 245px);
+}
+
+.collage-pos--2 {
+  left: 38vw;
+  top: 61svh;
+  width: clamp(155px, 13.5vw, 220px);
+}
+
+.collage-pos--quote-1 {
+  left: 65vw;
+  top: 9svh;
+  width: clamp(220px, 21vw, 330px);
+}
+
+.collage-pos--3 {
+  left: 63vw;
+  top: 33svh;
+  width: clamp(280px, 31vw, 480px);
+}
+
+.collage-pos--4 {
+  left: 108vw;
+  top: 10svh;
+  width: clamp(130px, 11.5vw, 185px);
+}
+
+.collage-pos--5 {
+  left: 112vw;
+  top: 53svh;
+  width: clamp(200px, 17.5vw, 285px);
+}
+
+.collage-pos--6 {
+  left: 147vw;
+  top: 15svh;
+  width: clamp(130px, 11.5vw, 185px);
+}
+
+.collage-pos--7 {
+  left: 141vw;
+  top: 63svh;
+  width: clamp(140px, 12.5vw, 200px);
+}
+
+.collage-pos--8 {
+  left: 175vw;
+  top: 6svh;
+  width: clamp(200px, 19vw, 300px);
+}
+
+.collage-pos--quote-2 {
+  left: 175vw;
+  top: 73.5svh;
+  width: clamp(225px, 22vw, 345px);
+}
+
+.collage-pos--9 {
+  left: 214vw;
+  top: 23svh;
+  width: clamp(155px, 13.5vw, 220px);
+}
+
 /* Tablet Layout (768px - 1023px) */
 @media (max-width: 1023px) {
   .hero-headline-wrap {
@@ -450,8 +595,9 @@
   }
 
   .hero-signature-wrap {
-    top: 47%;
-    width: clamp(300px, 58vw, 520px);
+    left: 52%;
+    top: 54%;
+    width: clamp(420px, 74vw, 720px);
   }
 }
 
@@ -497,8 +643,9 @@
   }
 
   .hero-signature-wrap {
-    top: 48%;
-    width: clamp(260px, 78vw, 370px);
+    left: 51%;
+    top: 55%;
+    width: clamp(320px, 94vw, 460px);
   }
 
   .editorial-climax-heading {
@@ -508,6 +655,87 @@
 
   .climax-row-block--accent {
     display: none;
+  }
+
+  /* Mobile Collage: asymmetric vertical editorial flow */
+  .editorial-collage-section {
+    height: auto;
+    min-height: auto;
+    padding: 3.5rem 1.25rem 5rem;
+  }
+
+  .editorial-collage-track {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+
+  .collage-item,
+  .collage-quote-block {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+
+  .collage-item-label {
+    font-size: 0.65rem;
+  }
+
+  .collage-quote-text {
+    font-size: 1.08rem;
+  }
+
+  .collage-pos--1 {
+    width: 58%;
+    align-self: flex-end;
+  }
+
+  .collage-pos--2 {
+    width: 52%;
+    align-self: flex-start;
+  }
+
+  .collage-pos--quote-1,
+  .collage-pos--quote-2 {
+    width: 88%;
+    align-self: flex-start;
+  }
+
+  .collage-pos--3 {
+    width: 88%;
+    align-self: center;
+  }
+
+  .collage-pos--4 {
+    width: 46%;
+    align-self: flex-end;
+  }
+
+  .collage-pos--5 {
+    width: 72%;
+    align-self: flex-start;
+  }
+
+  .collage-pos--6 {
+    width: 48%;
+    align-self: flex-end;
+  }
+
+  .collage-pos--7 {
+    width: 54%;
+    align-self: flex-start;
+  }
+
+  .collage-pos--8 {
+    width: 78%;
+    align-self: flex-end;
+  }
+
+  .collage-pos--9 {
+    width: 56%;
+    align-self: flex-start;
   }
 }
 
@@ -519,5 +747,27 @@
 
   .hero-intro-curtain {
     display: none;
+  }
+
+  .editorial-collage-section {
+    height: auto;
+    min-height: auto;
+    padding: 4rem clamp(1.25rem, 4vw, 4rem);
+  }
+
+  .editorial-collage-track {
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+
+  .collage-item,
+  .collage-quote-block {
+    position: relative;
+    left: auto;
+    top: auto;
   }
 }
