@@ -72,7 +72,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 49%;
+  top: 46%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
@@ -172,7 +172,7 @@
 .hero-headline-wrap {
   width: 100%;
   padding-inline: clamp(0.85rem, 3.6vw, 4rem);
-  padding-top: clamp(2.6rem, 8.6svh, 5.1rem);
+  padding-top: clamp(2rem, 6.2svh, 4.4rem);
   text-align: center;
   user-select: text;
   pointer-events: auto;
@@ -292,145 +292,11 @@
   cursor: default;
 }
 
-/* Layer 4 inside photo frame: Editorial metadata, discipline stack & manifesto */
-.hero-editorial-details {
-  position: absolute;
-  inset: 0;
-  z-index: 25;
-  pointer-events: none;
-}
-
-.hero-meta-row {
-  position: absolute;
-  left: clamp(1.25rem, 4.2vw, 4.5rem);
-  right: clamp(1.25rem, 4.2vw, 4.5rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.hero-meta-row--top {
-  top: clamp(1.1rem, 3.8svh, 2.25rem);
-}
-
-.hero-meta-row--bottom {
-  bottom: clamp(1.1rem, 4.2svh, 2.4rem);
-}
-
-.hero-meta-cluster {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(0.65rem, 1.4vw, 1.15rem);
-}
-
-.hero-meta-label {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(0.62rem, 0.82vw, 0.8rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #2c2a63;
-  white-space: nowrap;
-}
-
-.hero-meta-rule {
-  display: inline-block;
-  height: 1px;
-  background-color: rgba(44, 42, 99, 0.65);
-  flex-shrink: 0;
-}
-
-.hero-meta-rule--wide {
-  width: clamp(48px, 12.5vw, 190px);
-}
-
-.hero-meta-rule--short {
-  width: clamp(24px, 3.2vw, 52px);
-}
-
-.hero-location-pin {
-  width: clamp(11px, 0.95vw, 14px);
-  height: auto;
-  flex-shrink: 0;
-}
-
-.hero-discipline-stack {
-  position: absolute;
-  left: clamp(1.5rem, 5.4vw, 5.8rem);
-  top: 60.5%;
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(0.75rem, 1.5vw, 1.35rem);
-}
-
-.hero-discipline-accent {
-  width: clamp(22px, 2.1vw, 32px);
-  height: 2px;
-  background-color: #d9a441;
-  flex-shrink: 0;
-}
-
-.hero-discipline-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 0.28em;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(0.66rem, 0.88vw, 0.86rem);
-  line-height: 1.3;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
-  color: #2c2a63;
-}
-
-.hero-manifesto-quote {
-  position: absolute;
-  right: clamp(1.5rem, 4.8vw, 5rem);
-  top: 56.5%;
-  margin: 0;
-  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(0.95rem, 1.54vw, 1.48rem);
-  line-height: 1.32;
-  letter-spacing: -0.01em;
-  color: #2c2a63;
-  text-align: left;
-}
-
-.hero-manifesto-br {
-  display: inline;
-}
-
-.hero-manifesto-highlight {
-  position: relative;
-  display: inline-block;
-  padding: 0.01em 0.34em 0.05em;
-  isolation: isolate;
-}
-
-.hero-manifesto-highlight::before {
-  content: '';
-  position: absolute;
-  inset: 0.06em -0.02em;
-  background-color: #d9a441;
-  transform: skewX(-10deg);
-  z-index: -1;
-}
-
-.hero-manifesto-highlight-text {
-  position: relative;
-  z-index: 1;
-  color: #2c2a63;
-  font-weight: 600;
-}
-
 /* SVG Autograph Overlay centered over the cropped monochrome portrait */
 .hero-signature-wrap {
   position: absolute;
   left: 50%;
-  top: 52%;
+  top: 47%;
   transform: translate(-50%, -50%);
   width: clamp(290px, 43vw, 640px);
   z-index: 30;
@@ -563,30 +429,11 @@
   opacity: 0.94;
 }
 
-/* Medium Desktop / Landscape Tablet (<= 1180px): preserve bottom metadata contrast */
-@media (max-width: 1180px) {
-  .hero-meta-row--bottom {
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 1.75rem clamp(1.25rem, 4.2vw, 4.5rem) clamp(1rem, 3svh, 1.8rem);
-    background: linear-gradient(
-      to top,
-      rgba(244, 239, 223, 0.96) 54%,
-      rgba(244, 239, 223, 0) 100%
-    );
-  }
-
-  .hero-meta-rule--short {
-    width: clamp(18px, 2vw, 34px);
-  }
-}
-
 /* Tablet Layout (768px - 1023px) */
 @media (max-width: 1023px) {
   .hero-headline-wrap {
     padding-inline: clamp(1rem, 3.2vw, 2.5rem);
-    padding-top: clamp(2.8rem, 8svh, 4.5rem);
+    padding-top: clamp(2.4rem, 6.5svh, 4rem);
   }
 
   .hero-shaheem-text {
@@ -598,20 +445,8 @@
     height: clamp(320px, 76svh, 740px);
   }
 
-  .hero-discipline-stack {
-    left: clamp(1rem, 3.2vw, 2.5rem);
-    top: 63%;
-    gap: 0.75rem;
-  }
-
-  .hero-manifesto-quote {
-    right: clamp(1rem, 3.2vw, 2.5rem);
-    top: 60%;
-    font-size: clamp(0.85rem, 1.65vw, 1.12rem);
-  }
-
   .hero-signature-wrap {
-    top: 52%;
+    top: 47%;
     width: clamp(260px, 52vw, 460px);
   }
 }
@@ -619,28 +454,12 @@
 /* Portrait Tablet / Narrow Tablet (< 900px) */
 @media (max-width: 900px) and (min-width: 768px) {
   .hero-headline-wrap {
-    padding-top: clamp(3rem, 6.5svh, 4.5rem);
-  }
-
-  .hero-discipline-stack {
-    top: clamp(12.2rem, 23.5svh, 16rem);
-    left: clamp(1.25rem, 4vw, 2.5rem);
-  }
-
-  .hero-manifesto-quote {
-    top: clamp(11.8rem, 22.8svh, 15.5rem);
-    right: clamp(1.25rem, 4vw, 2.5rem);
-    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    padding-top: clamp(2.5rem, 6.5svh, 4.2rem);
   }
 
   .hero-portrait-wrap {
-    bottom: -3%;
-    height: clamp(500px, 67svh, 730px);
-  }
-
-  .hero-saffron-curve-layer {
-    top: 26%;
-    height: 74%;
+    bottom: -5%;
+    height: clamp(560px, 78svh, 860px);
   }
 }
 
@@ -648,7 +467,7 @@
 @media (max-width: 767px) {
   .hero-headline-wrap {
     padding-inline: 0.85rem;
-    padding-top: clamp(2.75rem, 6.8svh, 4rem);
+    padding-top: clamp(3rem, 9.5svh, 5.5rem);
   }
 
   .hero-shaheem-text {
@@ -660,80 +479,9 @@
     transform: scaleY(1.12);
   }
 
-  .hero-saffron-curve-layer {
-    top: 29%;
-    height: 71%;
-  }
-
-  .hero-manifesto-br {
-    display: none;
-  }
-
-  .hero-meta-row {
-    left: 1rem;
-    right: 1rem;
-  }
-
-  .hero-meta-row--top {
-    top: 1rem;
-  }
-
-  .hero-meta-row--bottom {
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 1.5rem 1rem 0.95rem;
-    background: linear-gradient(
-      to top,
-      rgba(244, 239, 223, 0.96) 58%,
-      rgba(244, 239, 223, 0) 100%
-    );
-  }
-
-  .hero-meta-rule--wide {
-    width: 32px;
-  }
-
-  .hero-meta-rule--short {
-    display: none;
-  }
-
-  .hero-meta-label {
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-  }
-
-  .hero-discipline-stack {
-    left: 1rem;
-    right: 1rem;
-    top: clamp(6.9rem, 16.2svh, 9.2rem);
-    gap: 0.55rem;
-  }
-
-  .hero-discipline-accent {
-    width: 18px;
-  }
-
-  .hero-discipline-lines {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.25rem 0.7rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.13em;
-  }
-
-  .hero-manifesto-quote {
-    left: 1rem;
-    right: 1rem;
-    top: clamp(8.6rem, 20.5svh, 11.8rem);
-    max-width: 21rem;
-    font-size: 0.94rem;
-    line-height: 1.3;
-  }
-
   .hero-portrait-wrap {
-    bottom: -4%;
-    height: clamp(390px, 65svh, 580px);
+    bottom: -6%;
+    height: clamp(460px, 78svh, 680px);
   }
 
   .hero-editorial-row--saffron {
@@ -745,7 +493,7 @@
   }
 
   .hero-signature-wrap {
-    top: 53%;
+    top: 48%;
     width: clamp(240px, 72vw, 340px);
   }
 
