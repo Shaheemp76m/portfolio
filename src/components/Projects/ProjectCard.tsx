@@ -66,10 +66,9 @@ function buildFrameGeometry(w: number, h: number, captionWidth: number): FrameGe
 
 export interface ProjectCardProps {
   project: ProjectEntry;
-  columnIndex: number;
 }
 
-export function ProjectCard({ project, columnIndex }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
   const clipId = useId().replace(/:/g, '');
@@ -94,18 +93,9 @@ export function ProjectCard({ project, columnIndex }: ProjectCardProps) {
     return () => ro.disconnect();
   }, [project.aspectRatio, project.title, project.year]);
 
-  const staggerClass =
-    columnIndex === 1
-      ? 'proj-card--stagger-lg'
-      : columnIndex === 3
-        ? 'proj-card--stagger-sm'
-        : columnIndex === 2
-          ? 'proj-card--stagger-xs'
-          : '';
-
   return (
     <article
-      className={`proj-card-slot ${staggerClass} ${project.featured ? 'proj-card-slot--featured' : ''}`}
+      className={`proj-card-slot ${project.featured ? 'proj-card-slot--featured' : ''}`}
       data-proj-card
     >
       <a

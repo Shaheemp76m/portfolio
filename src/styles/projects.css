@@ -1,12 +1,66 @@
 /* ==========================================================================
+   Scene Transition Handoff (.proj-handoff-*) & Banner Scene (.proj-banner-scene)
+   ========================================================================== */
+
+.proj-handoff-track {
+  position: relative;
+  width: 100%;
+  background-color: #f4efdf;
+}
+
+/* Pins DualProfileSection (#perspectives) cleanly while BannerScene rises over it */
+.proj-handoff-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.proj-handoff-sticky .dual-profile-section {
+  height: 100svh;
+  min-height: 600px;
+}
+
+/* Full-viewport photographic curtain that wipes over DualProfileSection */
+.proj-banner-scene {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100svh;
+  overflow: clip;
+  background-color: #111112;
+  box-shadow: 0 -18px 48px rgba(17, 17, 18, 0.32);
+}
+
+.proj-banner-scene-img {
+  display: block;
+  width: 100%;
+  height: 118%;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: saturate(0.84) brightness(0.76) contrast(1.06);
+  will-change: transform;
+}
+
+.proj-banner-scene-fade {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: clamp(72px, 14svh, 160px);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 17, 18, 0) 0%,
+    rgba(17, 17, 18, 0.78) 60%,
+    #111112 100%
+  );
+}
+
+/* ==========================================================================
    Projects — Selected Work Gallery (.proj-*)
-   Modelled directly on the Hall of Fame 4-column asymmetric showcase architecture
-   adapted to Shaheem's portfolio palette (#111112 Charcoal, #F4EFDF Warm Ivory,
-   #D9A441 Saffron, #AAA497 Warm Stone, #2C2A63 Deep Indigo).
    ========================================================================== */
 
 .proj-section {
   position: relative;
+  z-index: 12;
   width: 100%;
   background-color: #111112;
   color: #f4efdf;
@@ -14,55 +68,11 @@
   --proj-gap: clamp(12px, 1.15vw, 18px);
 }
 
-/* Full-width photographic banner bridging DualProfileSection into dark gallery */
-.proj-banner-wrap {
-  position: relative;
-  width: 100%;
-  height: clamp(230px, 38vw, 520px);
-  overflow: hidden;
-  background-color: #111112;
-}
-
-.proj-banner-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-  filter: saturate(0.84) brightness(0.76) contrast(1.06);
-  transform: scale(1.015);
-}
-
-.proj-banner-fade-top {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 12px;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(244, 239, 223, 0.45) 0%,
-    rgba(17, 17, 18, 0) 100%
-  );
-}
-
-.proj-banner-fade-bottom {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: clamp(64px, 12vw, 148px);
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(17, 17, 18, 0) 0%,
-    rgba(17, 17, 18, 0.72) 56%,
-    #111112 100%
-  );
-}
-
 /* Inner container mirroring live reference `.c.home-helmets` edge gutters */
 .proj-container {
   position: relative;
   width: 100%;
-  padding: clamp(28px, 3.2vw, 48px) clamp(14px, 1.16vw, 22px) clamp(72px, 9.5vw, 144px);
+  padding: clamp(32px, 3.6vw, 56px) clamp(14px, 1.16vw, 22px) clamp(84px, 10.5vw, 152px);
 }
 
 /* Header block: left dual typography heading, right mid-column description */
@@ -72,7 +82,7 @@
   column-gap: var(--proj-gap);
   row-gap: 1.5rem;
   align-items: start;
-  margin-bottom: clamp(44px, 8vw, 112px);
+  margin-bottom: clamp(48px, 7.5vw, 108px);
 }
 
 .proj-heading-group {
@@ -122,13 +132,20 @@
   color: #aaa497;
 }
 
-/* Irregular 4-column desktop gallery */
+/* Multi-column gallery driven independently per column */
 .proj-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--proj-gap);
   row-gap: var(--proj-gap);
   align-items: start;
+}
+
+.proj-grid--cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.proj-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .proj-col {
@@ -136,21 +153,19 @@
   flex-direction: column;
   gap: var(--proj-gap);
   min-width: 0;
+  will-change: transform;
 }
 
-/* Rhythmic vertical column staggers mirroring reference */
-.proj-col--2 {
-  padding-top: clamp(26px, 3.8vw, 56px);
+/* Reduced-motion fallback static stagger when GSAP parallax is disabled */
+.proj-section--reduced .proj-col--2 {
+  padding-top: clamp(24px, 3.4vw, 52px);
 }
 
-.proj-col--3 {
-  padding-top: clamp(6px, 0.9vw, 14px);
+.proj-section--reduced .proj-col--4 {
+  padding-top: clamp(14px, 2vw, 30px);
 }
 
-.proj-col--4 {
-  padding-top: clamp(16px, 2.3vw, 34px);
-}
-
+.proj-grid-item,
 .proj-card-slot {
   position: relative;
   width: 100%;
@@ -319,9 +334,9 @@
   color: #ffffff;
 }
 
-/* Centered closing statement + compact Saffron CTA matching reference callout */
+/* Centered closing statement + compact Saffron CTA */
 .proj-closing {
-  margin-top: clamp(72px, 11vw, 152px);
+  margin-top: clamp(76px, 11vw, 152px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -381,9 +396,13 @@
 }
 
 /* ==========================================================================
-   Tablet & Mobile Breakpoints (2-column asymmetric flow)
+   Tablet & Mobile Breakpoints (2-column parallax + adapted scene heights)
    ========================================================================== */
 @media (max-width: 1023px) {
+  .proj-banner-scene {
+    height: 100svh;
+  }
+
   .proj-header {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-bottom: clamp(32px, 6vw, 56px);
@@ -397,26 +416,20 @@
     grid-column: 2 / span 1;
     max-width: none;
   }
-
-  .proj-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-  }
-
-  .proj-col {
-    display: contents;
-  }
-
-  .proj-grid-item {
-    order: var(--proj-order, 0);
-  }
-
-  .proj-grid-item--mobile-col2 .proj-card-slot {
-    margin-top: clamp(14px, 2.8vw, 28px);
-  }
 }
 
 @media (max-width: 767px) {
+  .proj-handoff-sticky .dual-profile-section {
+    height: auto;
+    min-height: min(100svh, 820px);
+    padding: 2.5rem 0 3.25rem;
+    gap: 1.75rem;
+  }
+
+  .proj-banner-scene {
+    height: 100svh;
+  }
+
   .proj-header {
     grid-template-columns: 1fr;
     row-gap: 1.15rem;
@@ -425,10 +438,6 @@
   .proj-heading-group,
   .proj-intro-wrap {
     grid-column: 1 / -1;
-  }
-
-  .proj-banner-wrap {
-    height: clamp(200px, 52vw, 310px);
   }
 
   .proj-card-caption {
@@ -446,6 +455,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .proj-banner-scene-img,
+  .proj-col {
+    will-change: auto;
+  }
+
   .proj-card,
   .proj-card-img,
   .proj-card-frame,

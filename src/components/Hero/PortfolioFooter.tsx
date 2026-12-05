@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { SIGNATURE_STROKES } from './SignatureOverlay';
-import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../config/contact';
+import { buildContactMailtoHref, SOCIAL_LINKS } from '../../config/contact';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const PAGE_LINKS = [
@@ -68,7 +68,7 @@ export function PortfolioFooter() {
   const panelRef = useRef<HTMLDivElement>(null);
   const clipPathRef = useRef<SVGPathElement>(null);
   const reducedMotion = useReducedMotion();
-  const [contactOpen, setContactOpen] = useState(false);
+  const mailtoHref = buildContactMailtoHref();
 
   const configuredSocials = SOCIAL_LINKS.filter(
     (item): item is { id: typeof item.id; label: string; href: string } =>
@@ -81,10 +81,6 @@ export function PortfolioFooter() {
     if (target === 'top') {
       window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
       return;
-    }
-
-    if (target === '#contact') {
-      setContactOpen(true);
     }
 
     const el = document.querySelector(target);
@@ -110,7 +106,7 @@ export function PortfolioFooter() {
     const ro = new ResizeObserver(updateClip);
     ro.observe(panel);
     return () => ro.disconnect();
-  }, [contactOpen]);
+  }, []);
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -286,15 +282,9 @@ export function PortfolioFooter() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  className="pf-touch-link"
-                  onClick={() => setContactOpen((prev) => !prev)}
-                  aria-expanded={contactOpen}
-                  aria-controls="pf-contact-drawer"
-                >
+                <a href={mailtoHref} className="pf-touch-link">
                   GET IN TOUCH
-                </button>
+                </a>
               </nav>
 
               <div className="pf-side-col pf-side-col--right" aria-label="Social links">
@@ -331,64 +321,13 @@ export function PortfolioFooter() {
             <div className="pf-bottom-band">
               <div className="pf-cta-wrap">
                 <p className="pf-cta-eyebrow">LET&apos;S BUILD SOMETHING.</p>
-                <button
-                  type="button"
-                  className="pf-cta-btn"
-                  onClick={() => setContactOpen((prev) => !prev)}
-                  aria-expanded={contactOpen}
-                  aria-controls="pf-contact-drawer"
-                >
+                <a href={mailtoHref} className="pf-cta-btn">
                   <span>CONTACT ME</span>
                   <span className="pf-cta-arrow" aria-hidden="true">
                     ↗
                   </span>
-                </button>
+                </a>
               </div>
-
-              {contactOpen && (
-                <div
-                  id="pf-contact-drawer"
-                  className="pf-contact-drawer"
-                  role="region"
-                  aria-label="Direct contact options"
-                >
-                  <div className="pf-contact-drawer-inner">
-                    {CONTACT_EMAIL ? (
-                      <a
-                        href={`mailto:${CONTACT_EMAIL}`}
-                        className="pf-contact-pill pf-contact-pill--primary"
-                      >
-                        {CONTACT_EMAIL}
-                      </a>
-                    ) : (
-                      <span className="pf-contact-note">
-                        Configure <code>CONTACT_EMAIL</code> in <code>src/config/contact.ts</code>
-                      </span>
-                    )}
-
-                    {configuredSocials.map((item) => (
-                      <a
-                        key={item.id}
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pf-contact-pill"
-                      >
-                        {item.label} ↗
-                      </a>
-                    ))}
-
-                    <button
-                      type="button"
-                      className="pf-contact-close"
-                      onClick={() => setContactOpen(false)}
-                      aria-label="Close contact options"
-                    >
-                      CLOSE
-                    </button>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
 

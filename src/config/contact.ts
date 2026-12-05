@@ -11,6 +11,17 @@ export interface SocialLinkConfig {
  */
 export const CONTACT_EMAIL: string | null = null;
 
+export const CONTACT_SUBJECT = "Portfolio Contact — Let's Build Something";
+
+/**
+ * Builds a properly encoded mailto URL using CONTACT_EMAIL when configured,
+ * without inventing any placeholder recipient if CONTACT_EMAIL is null.
+ */
+export function buildContactMailtoHref(email: string | null = CONTACT_EMAIL): string {
+  const recipient = email?.trim() ?? '';
+  return `mailto:${recipient}?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;
+}
+
 export const SOCIAL_LINKS: readonly SocialLinkConfig[] = [
   {
     id: 'github',
@@ -20,12 +31,12 @@ export const SOCIAL_LINKS: readonly SocialLinkConfig[] = [
   {
     id: 'linkedin',
     label: 'LINKEDIN',
-    href: null,
+    href: 'https://www.linkedin.com/in/shaheem-muhammed-p-b4b298270F',
   },
   {
     id: 'instagram',
     label: 'INSTAGRAM',
-    href: null,
+    href: 'https://www.instagram.com/sh4.h.eem?gwpx=bHF4ZWdubW1iNWd0',
   },
   {
     id: 'youtube',
