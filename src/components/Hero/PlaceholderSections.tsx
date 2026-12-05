@@ -1,3 +1,4 @@
+import { DualProfileSection } from './DualProfileSection';
 import { EditorialCollage } from './EditorialCollage';
 
 /**
@@ -68,6 +69,7 @@ export function PlaceholderSections() {
       </section>
 
       <EditorialCollage />
+      <DualProfileSection />
     </div>
   );
 }
