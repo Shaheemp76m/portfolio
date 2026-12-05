@@ -1,0 +1,175 @@
+import { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import unmaskedProfileImg from '../../assets/profile/unmasked-profile.png';
+import maskedProfileImg from '../../assets/profile/masked-profile.png';
+
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Two-sided opposing editorial section following the collage:
+ * masked left profile and unmasked right profile facing inward toward
+ * the central ON SYSTEMS / BEYOND THE SURFACE typography.
+ */
+export function DualProfileSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || reducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      const leftPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--left');
+      const rightPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--right');
+      const columns = section.querySelectorAll<HTMLElement>('.dual-profile-col');
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 78%',
+          once: true,
+        },
+      });
+
+      if (leftPortrait) {
+        tl.from(
+          leftPortrait,
+          { x: -24, opacity: 0, duration: 0.75, ease: 'power2.out' },
+          0,
+        );
+      }
+
+      if (rightPortrait) {
+        tl.from(
+          rightPortrait,
+          { x: 24, opacity: 0, duration: 0.75, ease: 'power2.out' },
+          0,
+        );
+      }
+
+      if (columns.length) {
+        tl.from(
+          columns,
+          {
+            y: 20,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power2.out',
+          },
+          0.1,
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
+  return (
+    <section
+      ref={sectionRef}
+      className="dual-profile-section"
+      id="perspectives"
+      aria-label="On Systems and Beyond the Surface"
+    >
+      {/* Subtle Warm Stone topographic contours */}
+      <svg
+        className="dual-profile-contours"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMid slice"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M 180,-40 C 310,210 120,460 360,720 C 510,880 860,820 1120,940"
+          stroke="rgba(170, 164, 151, 0.34)"
+          strokeWidth="1.1"
+        />
+        <path
+          d="M 1360,-20 C 1220,240 1390,510 1140,760 C 980,920 680,860 520,950"
+          stroke="rgba(170, 164, 151, 0.34)"
+          strokeWidth="1.1"
+        />
+        <ellipse
+          cx="800"
+          cy="450"
+          rx="320"
+          ry="210"
+          transform="rotate(-12 800 450)"
+          stroke="rgba(170, 164, 151, 0.28)"
+          strokeWidth="1.1"
+        />
+      </svg>
+
+      {/* Opposing side-profile portraits */}
+      <div className="dual-profile-portraits">
+        <figure className="dual-profile-figure dual-profile-figure--left">
+          <img
+            src={maskedProfileImg}
+            alt="Side profile wearing a black hoodie and Guy Fawkes-style mask facing right"
+            className="dual-profile-img dual-profile-img--left"
+            decoding="async"
+            draggable={false}
+          />
+        </figure>
+
+        <figure className="dual-profile-figure dual-profile-figure--right">
+          <img
+            src={unmaskedProfileImg}
+            alt="Unmasked side profile wearing a black hoodie facing left"
+            className="dual-profile-img dual-profile-img--right"
+            decoding="async"
+            draggable={false}
+          />
+        </figure>
+      </div>
+
+      {/* Central dual editorial text columns */}
+      <div className="dual-profile-center">
+        <div className="dual-profile-col">
+          <h2 className="dual-profile-heading">
+            <span className="dual-heading-serif">ON</span>
+            <span className="dual-heading-sans">SYSTEMS</span>
+          </h2>
+          <p className="dual-profile-copy">
+            Understanding how technology works beneath the surface.
+          </p>
+          <span className="dual-profile-mark" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                stroke="#2C2A63"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </div>
+
+        <div className="dual-profile-col">
+          <h2 className="dual-profile-heading">
+            <span className="dual-heading-serif">BEYOND THE</span>
+            <span className="dual-heading-sans">SURFACE</span>
+          </h2>
+          <p className="dual-profile-copy">
+            Questioning assumptions, exploring possibilities and building new things.
+          </p>
+          <span className="dual-profile-mark" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
+                stroke="#2C2A63"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}

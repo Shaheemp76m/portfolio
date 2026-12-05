@@ -588,6 +588,139 @@
   width: clamp(155px, 13.5vw, 220px);
 }
 
+/* Two-Sided Opposing Editorial Profile Section (#perspectives) */
+.dual-profile-section {
+  position: relative;
+  width: 100%;
+  min-height: clamp(620px, 92svh, 940px);
+  background-color: #f4efdf;
+  color: #242326;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid rgba(170, 164, 151, 0.25);
+}
+
+.dual-profile-contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dual-profile-portraits {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.dual-profile-figure {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  height: clamp(460px, 80svh, 820px);
+  pointer-events: none;
+}
+
+.dual-profile-figure--left {
+  left: 0;
+  aspect-ratio: 764 / 1224;
+  max-width: 28vw;
+}
+
+.dual-profile-figure--right {
+  right: 0;
+  aspect-ratio: 738 / 1224;
+  max-width: 28vw;
+}
+
+.dual-profile-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.dual-profile-img--left {
+  object-position: 82% 24%;
+}
+
+.dual-profile-img--right {
+  object-position: 18% 24%;
+}
+
+.dual-profile-center {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  padding-inline: clamp(250px, 27vw, 440px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.25rem, 4.5vw, 5rem);
+  align-items: start;
+}
+
+.dual-profile-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.dual-profile-heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.dual-heading-serif {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  font-variation-settings: 'opsz' 36, 'wght' 500;
+  font-size: clamp(1.5rem, 2.45vw, 2.6rem);
+  color: #2c2a63;
+}
+
+.dual-heading-sans {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3vw, 3.15rem);
+  color: #242326;
+}
+
+.dual-profile-copy {
+  margin: 0;
+  max-width: 19rem;
+  font-family: var(--font-display);
+  font-size: clamp(0.88rem, 1vw, 1rem);
+  line-height: 1.5;
+  color: rgba(36, 35, 38, 0.78);
+}
+
+.dual-profile-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background-color: #d9a441;
+  margin-top: 0.35rem;
+}
+
+.dual-profile-mark svg {
+  width: 14px;
+  height: 14px;
+}
+
 /* Tablet Layout (768px - 1023px) */
 @media (max-width: 1023px) {
   .hero-headline-wrap {
@@ -608,6 +741,32 @@
     left: 52%;
     top: 54%;
     width: clamp(420px, 74vw, 720px);
+  }
+
+  .dual-profile-section {
+    min-height: clamp(540px, 76svh, 760px);
+  }
+
+  .dual-profile-figure {
+    height: clamp(380px, 64svh, 580px);
+  }
+
+  .dual-profile-figure--left,
+  .dual-profile-figure--right {
+    max-width: 25vw;
+  }
+
+  .dual-profile-center {
+    padding-inline: clamp(190px, 24vw, 270px);
+    gap: 2rem;
+  }
+
+  .dual-heading-serif {
+    font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  }
+
+  .dual-heading-sans {
+    font-size: clamp(1.75rem, 3.8vw, 2.6rem);
   }
 }
 
@@ -746,6 +905,48 @@
   .collage-pos--9 {
     width: 56%;
     align-self: flex-start;
+  }
+
+  /* Mobile Two-Sided Opposing Editorial Section */
+  .dual-profile-section {
+    min-height: auto;
+    flex-direction: column;
+    padding: 3.5rem 0 4.5rem;
+    gap: 2.5rem;
+  }
+
+  .dual-profile-portraits {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 0.75rem;
+  }
+
+  .dual-profile-figure {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    height: clamp(230px, 42svh, 330px);
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .dual-profile-center {
+    padding-inline: 1.25rem;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .dual-heading-serif {
+    font-size: 1.85rem;
+  }
+
+  .dual-heading-sans {
+    font-size: 2.2rem;
   }
 }
 
