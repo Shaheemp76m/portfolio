@@ -1,11 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SIGNATURE_STROKES } from './SignatureOverlay';
 import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../config/contact';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const PAGE_LINKS = [
   { label: 'HOME', target: 'top' },
@@ -33,12 +30,12 @@ function buildPanelClipPath(w: number, h: number): string {
   const crownTopRight = w * (isMobile ? 0.66 : 0.555);
   const crownEnd = w * (isMobile ? 0.76 : 0.622);
 
-  // Lower center bay & stepped outer corner pockets
-  const botStep = isMobile ? 14 : Math.min(28, Math.max(22, h * 0.038));
+  // Lower center bay & stepped outer corner pockets (exact 28px pocket height on desktop/tablet)
+  const botStep = isMobile ? 14 : 28;
   const botFlatY = h - botStep;
-  const leftLedgeEnd = isMobile ? w * 0.16 : Math.max(255, w * 0.22);
+  const leftLedgeEnd = isMobile ? w * 0.16 : Math.max(280, w * 0.23);
   const leftSlopeEnd = leftLedgeEnd + (isMobile ? 22 : 42);
-  const rightSlopeStart = isMobile ? w * 0.84 - 22 : w - Math.max(165, w * 0.135) - 42;
+  const rightSlopeStart = isMobile ? w * 0.84 - 22 : w - Math.max(175, w * 0.14) - 42;
   const rightLedgeStart = rightSlopeStart + (isMobile ? 22 : 42);
 
   return [
@@ -115,61 +112,74 @@ export function PortfolioFooter() {
     return () => ro.disconnect();
   }, [contactOpen]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const footer = footerRef.current;
     if (!footer || reducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      const panel = footer.querySelector<HTMLElement>('.pf-panel');
-      const headlineLines = footer.querySelectorAll<HTMLElement>('.pf-headline-line');
-      const signature = footer.querySelector<HTMLElement>('.pf-signature');
-      const portrait = footer.querySelector<HTMLElement>('.pf-portrait-img');
-      const sideCols = footer.querySelectorAll<HTMLElement>('.pf-side-col');
-      const ctaWrap = footer.querySelector<HTMLElement>('.pf-cta-wrap');
+    let played = false;
+    const ctx = gsap.context(() => {}, footerRef);
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: footer,
-          start: 'top 92%',
-          once: true,
-          refreshPriority: -2,
-        },
+    const playEntrance = () => {
+      if (played) return;
+      played = true;
+
+      ctx.add(() => {
+        const panel = footer.querySelector<HTMLElement>('.pf-panel');
+        const headlineLines = footer.querySelectorAll<HTMLElement>('.pf-headline-line');
+        const signature = footer.querySelector<HTMLElement>('.pf-signature');
+        const portrait = footer.querySelector<HTMLElement>('.pf-portrait-img');
+        const sideCols = footer.querySelectorAll<HTMLElement>('.pf-side-col');
+        const ctaWrap = footer.querySelector<HTMLElement>('.pf-cta-wrap');
+
+        const tl = gsap.timeline();
+        if (panel) {
+          tl.from(panel, { y: 18, duration: 0.6, ease: 'power2.out' }, 0);
+        }
+        if (signature) {
+          tl.from(signature, { opacity: 0, y: 12, duration: 0.55, ease: 'power2.out' }, 0.08);
+        }
+        if (headlineLines.length) {
+          tl.from(
+            headlineLines,
+            { opacity: 0, y: 20, stagger: 0.09, duration: 0.6, ease: 'power2.out' },
+            0.12,
+          );
+        }
+        if (portrait) {
+          tl.from(portrait, { opacity: 0, y: 30, duration: 0.75, ease: 'power2.out' }, 0.16);
+        }
+        if (sideCols.length) {
+          tl.from(
+            sideCols,
+            { opacity: 0, y: 16, stagger: 0.07, duration: 0.55, ease: 'power2.out' },
+            0.24,
+          );
+        }
+        if (ctaWrap) {
+          tl.from(ctaWrap, { opacity: 0, y: 14, duration: 0.5, ease: 'power2.out' }, 0.3);
+        }
       });
+    };
 
-      if (panel) {
-        tl.from(panel, { y: 18, duration: 0.6, ease: 'power2.out' }, 0);
-      }
-      if (signature) {
-        tl.from(signature, { opacity: 0, y: 12, duration: 0.55, ease: 'power2.out' }, 0.12);
-      }
-      if (headlineLines.length) {
-        tl.from(
-          headlineLines,
-          { opacity: 0, y: 22, stagger: 0.1, duration: 0.65, ease: 'power2.out' },
-          0.16,
-        );
-      }
-      if (portrait) {
-        tl.from(portrait, { opacity: 0, y: 34, duration: 0.8, ease: 'power2.out' }, 0.2);
-      }
-      if (sideCols.length) {
-        tl.from(
-          sideCols,
-          { opacity: 0, y: 18, stagger: 0.08, duration: 0.6, ease: 'power2.out' },
-          0.32,
-        );
-      }
-      if (ctaWrap) {
-        tl.from(ctaWrap, { opacity: 0, y: 16, duration: 0.55, ease: 'power2.out' }, 0.4);
-      }
-    }, footerRef);
+    const rect = footer.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.96) {
+      playEntrance();
+      return () => ctx.revert();
+    }
 
-    const rafId = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          playEntrance();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.03 },
+    );
+    observer.observe(footer);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      observer.disconnect();
       ctx.revert();
     };
   }, [reducedMotion]);
