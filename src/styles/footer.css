@@ -201,9 +201,7 @@
 .pf-nav-link:focus-visible,
 .pf-touch-link:focus-visible,
 .pf-cta-btn:focus-visible,
-.pf-back-top:focus-visible,
-.pf-contact-pill:focus-visible,
-.pf-contact-close:focus-visible {
+.pf-back-top:focus-visible {
   outline: 2px solid #d9a441;
   outline-offset: 3px;
 }
@@ -214,6 +212,7 @@
   border: 0;
   padding: 0.15rem 0.25rem;
   cursor: pointer;
+  text-decoration: none;
   font-family: 'Barlow Semi Condensed', var(--font-display);
   font-weight: 800;
   font-size: clamp(0.88rem, 1vw, 1rem);
@@ -291,6 +290,7 @@
   font-size: clamp(0.9rem, 1.05vw, 1.05rem);
   letter-spacing: 0.05em;
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
   transition: transform 0.2s ease, background-color 0.2s ease;
@@ -307,72 +307,6 @@
   justify-content: center;
   font-size: 1rem;
   line-height: 1;
-}
-
-/* Restrained inline contact drawer */
-.pf-contact-drawer {
-  margin-top: 1rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid rgba(170, 164, 151, 0.22);
-  width: min(100%, 42rem);
-}
-
-.pf-contact-drawer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.pf-contact-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid rgba(217, 164, 65, 0.45);
-  background-color: rgba(44, 42, 99, 0.42);
-  color: #f4efdf;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.pf-contact-pill--primary {
-  background-color: #2c2a63;
-  border-color: #d9a441;
-}
-
-.pf-contact-pill:hover {
-  background-color: #d9a441;
-  color: #18181a;
-}
-
-.pf-contact-note {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: rgba(244, 239, 223, 0.72);
-}
-
-.pf-contact-note code {
-  color: #d9a441;
-}
-
-.pf-contact-close {
-  background: none;
-  border: 0;
-  padding: 0.45rem 0.65rem;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  color: rgba(170, 164, 151, 0.85);
-}
-
-.pf-contact-close:hover {
-  color: #f4efdf;
 }
 
 /* Bottom legal baseline centered vertically & horizontally inside the 28px corner pockets */

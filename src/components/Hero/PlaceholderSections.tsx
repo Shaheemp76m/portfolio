@@ -1,5 +1,6 @@
 import { DualProfileSection } from './DualProfileSection';
 import { EditorialCollage } from './EditorialCollage';
+import { ProjectsBannerScene } from '../Projects/ProjectsBannerScene';
 import { ProjectsSection } from '../Projects/ProjectsSection';
 import { PortfolioFooter } from './PortfolioFooter';
 
@@ -71,7 +72,12 @@ export function PlaceholderSections() {
       </section>
 
       <EditorialCollage />
-      <DualProfileSection />
+      <div className="proj-handoff-track">
+        <div className="proj-handoff-sticky">
+          <DualProfileSection />
+        </div>
+        <ProjectsBannerScene />
+      </div>
       <ProjectsSection />
       <PortfolioFooter />
     </div>
