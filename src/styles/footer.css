@@ -63,7 +63,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(4.25rem, 11.5svh, 7.25rem) clamp(1.5rem, 6.5vw, 6.5rem) clamp(2.1rem, 4svh, 3rem);
+  padding: clamp(3.4rem, 9svh, 6.2rem) clamp(1.5rem, 6.5vw, 6.5rem) clamp(2.1rem, 4svh, 3rem);
   color: #f4efdf;
 }
 
@@ -227,14 +227,14 @@
   color: #f4efdf;
 }
 
-/* Central foreground portrait separated below the headline & flush at bottom bay */
+/* Central foreground portrait matching live reference ~67% height proportion */
 .pf-portrait-wrap {
   position: absolute;
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
   z-index: 4;
-  height: clamp(330px, 50svh, 500px);
+  height: clamp(450px, 66svh, 675px);
   aspect-ratio: 1448 / 1086;
   pointer-events: none;
 }
@@ -432,7 +432,7 @@
 
   .pf-portrait-wrap {
     bottom: 0;
-    height: clamp(300px, 44svh, 420px);
+    height: clamp(370px, 56svh, 530px);
   }
 }
 
@@ -452,11 +452,11 @@
   }
 
   .pf-panel {
-    min-height: clamp(610px, 84svh, 740px);
+    min-height: clamp(660px, 90svh, 800px);
     border-radius: 16px;
-    padding: 2.75rem 1rem 1.85rem;
+    padding: 2.35rem 1rem 1.85rem;
     justify-content: flex-start;
-    gap: 1.15rem;
+    gap: 0.95rem;
   }
 
   .pf-signature {
@@ -482,9 +482,13 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem 0.5rem;
-    padding: 0.35rem 0 0;
+    padding: 0.15rem 0 0;
     flex: 0 0 auto;
     z-index: 5;
+  }
+
+  .pf-touch-link {
+    margin-top: 0.45rem;
   }
 
   .pf-side-col {
@@ -500,7 +504,7 @@
     left: 50%;
     bottom: 0;
     transform: translateX(-50%);
-    height: clamp(245px, 36svh, 315px);
+    height: clamp(290px, 43svh, 365px);
     width: auto;
     z-index: 4;
   }
@@ -521,9 +525,9 @@
   }
 }
 
-/* Small Mobile (<= 375px): keep GET IN TOUCH cleanly clear of portrait */
+/* Small Mobile (<= 375px): keep GET IN TOUCH cleanly clear of larger portrait */
 @media (max-width: 375px) {
   .pf-portrait-wrap {
-    height: clamp(220px, 33svh, 280px);
+    height: clamp(265px, 40svh, 320px);
   }
 }
