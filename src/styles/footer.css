@@ -1,17 +1,34 @@
 /* ==========================================================================
    Portfolio Footer & Contact Finale (.pf-*)
-   Two-layer composition preserving global palette:
-   Layer 1 (Outer Frame): Warm muted amber/saffron atmospheric gradient
-   Layer 2 (Inner Card):  Deep navy/near-black radial gradient (#14182B -> #0A0B10)
+   Reverse-engineered from reference architecture (`is-footer` -> `footer-bg-gradient`
+   -> `c.is-footer` -> `footer-layout-clip` -> `footer-legal-links-w`)
+   Palette: Warm Ivory #F4EFDF -> Saffron/Amber #D9A441 | Solid Card #131418 | Charcoal #242326
    ========================================================================== */
 
 .pf-footer {
   position: relative;
   width: 100%;
-  background:
-    radial-gradient(ellipse 72% 46% at 50% 4%, rgba(244, 239, 223, 0.42) 0%, rgba(217, 164, 65, 0.14) 52%, transparent 100%),
-    radial-gradient(ellipse 85% 58% at 50% 100%, rgba(154, 106, 30, 0.48) 0%, transparent 74%),
-    linear-gradient(180deg, #e0c179 0%, #d9a441 44%, #bf872a 100%);
+  background-color: #f4efdf;
+  overflow: visible;
+}
+
+/* Overhead radial gradient layer spanning the entire footer section behind the card */
+.pf-outer-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 50% -185%, rgba(217, 164, 65, 0) 64%, rgba(217, 164, 65, 0.92) 78%, #c98f2d 92%);
+}
+
+/* Upper gradient runway matching `.spacer._14rem` so outer amber frames the top smoothly */
+.pf-top-runway {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: clamp(32px, 6svh, 76px);
+  pointer-events: none;
 }
 
 .pf-clip-defs {
@@ -21,28 +38,32 @@
   pointer-events: none;
 }
 
+/* Uniform outer inset padding matching `.c.is-footer` (~16px-20px desktop, ~13px mobile) */
 .pf-frame {
   position: relative;
+  z-index: 2;
   width: 100%;
-  min-height: 100svh;
-  padding: clamp(18px, 2.2vw, 32px) clamp(18px, 2.2vw, 32px) clamp(6px, 0.9svh, 12px);
-  display: flex;
-  flex-direction: column;
+  padding: clamp(14px, 1.25vw, 22px);
 }
 
+.pf-layout-w {
+  position: relative;
+  width: 100%;
+}
+
+/* Solid dark card clipped with curved crown notch & stepped bottom corner pockets */
 .pf-panel {
   position: relative;
   width: 100%;
-  flex: 1 1 auto;
-  min-height: clamp(580px, 84svh, 880px);
+  min-height: clamp(610px, 88svh, 880px);
   background-color: #131418;
-  border-radius: clamp(18px, 1.5vw, 26px);
+  border-radius: clamp(16px, 1.5vw, 26px);
   clip-path: url(#pf-panel-clip);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(3rem, 7.6svh, 5.25rem) clamp(1.5rem, 6.5vw, 6.5rem) clamp(2rem, 3.8svh, 2.9rem);
+  padding: clamp(4.25rem, 11.5svh, 7.25rem) clamp(1.5rem, 6.5vw, 6.5rem) clamp(2.1rem, 4svh, 3rem);
   color: #f4efdf;
 }
 
@@ -55,7 +76,7 @@
   z-index: 1;
 }
 
-/* Upper-center enlarged tilted signature & dominant two-line statement */
+/* Upper-center signature & two-line headline */
 .pf-hero-block {
   position: relative;
   z-index: 3;
@@ -66,8 +87,8 @@
 }
 
 .pf-signature {
-  width: clamp(215px, 22.5vw, 330px);
-  margin-top: clamp(-14px, -1.2svh, -4px);
+  width: clamp(205px, 21.5vw, 315px);
+  margin-top: clamp(-46px, -4.8svh, -26px);
   margin-bottom: clamp(-14px, -1vw, -6px);
   transform: rotate(-13deg);
   transform-origin: center center;
@@ -85,7 +106,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 0.9;
+  line-height: 0.88;
   letter-spacing: -0.02em;
   word-spacing: 0.08em;
   text-transform: uppercase;
@@ -99,7 +120,7 @@
 .pf-headline-sans {
   font-family: 'Barlow Semi Condensed', var(--font-display);
   font-weight: 800;
-  font-size: clamp(2.25rem, 4.6vw, 5.4rem);
+  font-size: clamp(2.35rem, 4.85vw, 5.6rem);
   color: #f4efdf;
 }
 
@@ -107,11 +128,11 @@
   font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
   font-weight: 600;
   font-variation-settings: 'opsz' 36, 'wght' 600;
-  font-size: clamp(2.12rem, 4.35vw, 5.1rem);
+  font-size: clamp(2.22rem, 4.6vw, 5.3rem);
   color: #d9a441;
 }
 
-/* Middle stage: symmetrically aligned left nav & right social column */
+/* Middle stage: symmetrically aligned left nav & right social column (~51% down panel) */
 .pf-stage {
   position: relative;
   z-index: 5;
@@ -119,14 +140,14 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding-top: clamp(2.25rem, 6.8svh, 5rem);
+  padding-top: clamp(2.4rem, 7.2svh, 5.2rem);
   padding-bottom: clamp(1rem, 2.5svh, 2.25rem);
-  padding-inline: clamp(0.5rem, 4.5vw, 5.5rem);
+  padding-inline: clamp(0.5rem, 6.5vw, 7.5rem);
   pointer-events: none;
 }
 
 .pf-side-col {
-  width: clamp(130px, 15vw, 220px);
+  width: clamp(130px, 14vw, 210px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -162,8 +183,8 @@
   text-decoration: none;
   font-family: 'Barlow Semi Condensed', var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.25rem, 1.7vw, 1.65rem);
-  line-height: 1.06;
+  font-size: clamp(1.25rem, 1.72vw, 1.65rem);
+  line-height: 1.05;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   color: #f4efdf;
@@ -206,14 +227,14 @@
   color: #f4efdf;
 }
 
-/* Central layered foreground portrait separated below the headline & flush at bottom edge */
+/* Central foreground portrait separated below the headline & flush at bottom bay */
 .pf-portrait-wrap {
   position: absolute;
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
   z-index: 4;
-  height: clamp(330px, 51svh, 505px);
+  height: clamp(330px, 50svh, 500px);
   aspect-ratio: 1448 / 1086;
   pointer-events: none;
 }
@@ -229,7 +250,7 @@
   filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.55));
 }
 
-/* Bottom band: centered Contact CTA near the lower edge */
+/* Lower-center Contact CTA */
 .pf-bottom-band {
   position: relative;
   z-index: 6;
@@ -354,18 +375,24 @@
   color: #f4efdf;
 }
 
-/* Balanced bottom legal bar aligned with outer frame */
+/* Bottom legal baseline positioned inside the stepped corner pockets on Desktop & Tablet */
 .pf-legal-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 7;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: clamp(0.45rem, 0.9svh, 0.75rem) 0.15rem clamp(0.4rem, 0.8svh, 0.65rem);
+  padding: 0 2px 3px;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
+  font-size: clamp(0.56rem, 0.68vw, 0.64rem);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #18181a;
+  pointer-events: none;
 }
 
 .pf-legal-copy {
@@ -375,12 +402,13 @@
 .pf-back-top {
   background: none;
   border: 0;
-  padding: 0.15rem 0.3rem;
+  padding: 0.15rem 0.2rem;
   cursor: pointer;
+  pointer-events: auto;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
+  font-size: clamp(0.56rem, 0.68vw, 0.64rem);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #18181a;
   transition: opacity 0.2s ease;
@@ -392,17 +420,14 @@
 
 /* Tablet (768px - 1023px) */
 @media (max-width: 1023px) {
-  .pf-frame {
-    padding: clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px) clamp(6px, 0.8svh, 10px);
-  }
-
   .pf-panel {
-    padding: 3rem 1.75rem 2.25rem;
+    min-height: clamp(580px, 84svh, 880px);
+    padding: clamp(3.75rem, 9svh, 5.5rem) 1.75rem 2.25rem;
   }
 
   .pf-stage {
-    padding-top: 2rem;
-    padding-inline: 0.25rem;
+    padding-top: 2.25rem;
+    padding-inline: 0.5rem;
   }
 
   .pf-portrait-wrap {
@@ -411,24 +436,32 @@
   }
 }
 
-/* Mobile (< 768px): proportional outer inset + portrait flush at bottom behind CTA */
+/* Mobile (< 768px): links cleanly above bottom portrait, legal bar below panel */
 @media (max-width: 767px) {
+  .pf-top-runway {
+    height: clamp(20px, 3.5svh, 36px);
+  }
+
+  .pf-outer-gradient {
+    background-image:
+      radial-gradient(circle at 50% -185%, rgba(217, 164, 65, 0) 58%, rgba(217, 164, 65, 0.94) 76%, #c98f2d 92%);
+  }
+
   .pf-frame {
-    min-height: 100svh;
-    padding: 12px 12px 6px;
+    padding: 13px;
   }
 
   .pf-panel {
-    min-height: clamp(630px, 86svh, 770px);
-    border-radius: 18px;
-    padding: 2.35rem 1rem 1.75rem;
+    min-height: clamp(610px, 84svh, 740px);
+    border-radius: 16px;
+    padding: 2.75rem 1rem 1.85rem;
     justify-content: flex-start;
-    gap: 1.25rem;
+    gap: 1.15rem;
   }
 
   .pf-signature {
-    width: clamp(165px, 46vw, 225px);
-    margin-top: -6px;
+    width: clamp(160px, 44vw, 215px);
+    margin-top: -10px;
     margin-bottom: -8px;
     transform: rotate(-12deg);
   }
@@ -467,7 +500,7 @@
     left: 50%;
     bottom: 0;
     transform: translateX(-50%);
-    height: clamp(245px, 36svh, 320px);
+    height: clamp(245px, 36svh, 315px);
     width: auto;
     z-index: 4;
   }
@@ -478,9 +511,19 @@
   }
 
   .pf-legal-bar {
-    flex-direction: column;
-    text-align: center;
-    gap: 0.25rem;
-    padding: 0.45rem 0.25rem;
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.65rem 0.15rem 0.25rem;
+  }
+}
+
+/* Small Mobile (<= 375px): keep GET IN TOUCH cleanly clear of portrait */
+@media (max-width: 375px) {
+  .pf-portrait-wrap {
+    height: clamp(220px, 33svh, 280px);
   }
 }

@@ -16,42 +16,46 @@ const PAGE_LINKS = [
 ] as const;
 
 /**
- * Generates an organic stepped architectural SVG path for `.pf-panel` matching the reference's
- * curved top-center notch crown and stepped bottom-left/bottom-right corner transitions.
+ * Architectural SVG clip-path derived from the live reference silhouette:
+ * flat corner radius, curved upper-center arch (38%..62.6%), and stepped
+ * bottom-left / bottom-right corner pockets housing the legal baseline on desktop/tablet.
  */
 function buildPanelClipPath(w: number, h: number): string {
   if (w <= 0 || h <= 0) return '';
 
   const isMobile = w < 640;
-  const r = isMobile ? 18 : Math.min(26, w * 0.02);
+  const r = isMobile ? 16 : Math.min(26, Math.max(16, w * 0.018));
 
-  // Top edge baseline & center curved dome/notch
-  const topY = isMobile ? 16 : Math.min(34, Math.max(22, h * 0.048));
-  const notchHalf = isMobile ? Math.min(82, w * 0.23) : Math.min(185, Math.max(115, w * 0.135));
-  const notchShoulder = notchHalf * 0.36;
-  const cx = w / 2;
+  // Upper flat baseline & curved dome crown (matches 4.85% ratio on desktop)
+  const topY = isMobile ? 18 : Math.min(36, Math.max(24, h * 0.0485));
+  const crownStart = w * (isMobile ? 0.24 : 0.378);
+  const crownTopLeft = w * (isMobile ? 0.34 : 0.445);
+  const crownTopRight = w * (isMobile ? 0.66 : 0.555);
+  const crownEnd = w * (isMobile ? 0.76 : 0.622);
 
-  // Bottom edge center bay & stepped outer corner ledges
-  const botStep = isMobile ? 12 : Math.min(18, Math.max(12, h * 0.025));
+  // Lower center bay & stepped outer corner pockets
+  const botStep = isMobile ? 14 : Math.min(28, Math.max(22, h * 0.038));
   const botFlatY = h - botStep;
-  const ledgeW = isMobile ? Math.min(68, w * 0.19) : Math.min(235, Math.max(110, w * 0.172));
-  const ledgeCurve = isMobile ? 22 : 42;
+  const leftLedgeEnd = isMobile ? w * 0.16 : Math.max(255, w * 0.22);
+  const leftSlopeEnd = leftLedgeEnd + (isMobile ? 22 : 42);
+  const rightSlopeStart = isMobile ? w * 0.84 - 22 : w - Math.max(165, w * 0.135) - 42;
+  const rightLedgeStart = rightSlopeStart + (isMobile ? 22 : 42);
 
   return [
     `M 0 ${topY + r}`,
     `Q 0 ${topY} ${r} ${topY}`,
-    `L ${cx - notchHalf - notchShoulder} ${topY}`,
-    `C ${cx - notchHalf - notchShoulder * 0.35} ${topY} ${cx - notchHalf + notchShoulder * 0.15} 0 ${cx - notchHalf + notchShoulder * 0.75} 0`,
-    `L ${cx + notchHalf - notchShoulder * 0.75} 0`,
-    `C ${cx + notchHalf - notchShoulder * 0.15} 0 ${cx + notchHalf + notchShoulder * 0.35} ${topY} ${cx + notchHalf + notchShoulder} ${topY}`,
+    `L ${crownStart} ${topY}`,
+    `C ${crownStart + (crownTopLeft - crownStart) * 0.45} ${topY} ${crownTopLeft - (crownTopLeft - crownStart) * 0.4} 0 ${crownTopLeft} 0`,
+    `L ${crownTopRight} 0`,
+    `C ${crownTopRight + (crownEnd - crownTopRight) * 0.4} 0 ${crownEnd - (crownEnd - crownTopRight) * 0.45} ${topY} ${crownEnd} ${topY}`,
     `L ${w - r} ${topY}`,
     `Q ${w} ${topY} ${w} ${topY + r}`,
     `L ${w} ${botFlatY - r}`,
     `Q ${w} ${botFlatY} ${w - r} ${botFlatY}`,
-    `L ${w - ledgeW + ledgeCurve} ${botFlatY}`,
-    `C ${w - ledgeW + ledgeCurve * 0.35} ${botFlatY} ${w - ledgeW - ledgeCurve * 0.15} ${h} ${w - ledgeW - ledgeCurve * 0.7} ${h}`,
-    `L ${ledgeW + ledgeCurve * 0.7} ${h}`,
-    `C ${ledgeW + ledgeCurve * 0.15} ${h} ${ledgeW - ledgeCurve * 0.35} ${botFlatY} ${ledgeW - ledgeCurve} ${botFlatY}`,
+    `L ${rightLedgeStart} ${botFlatY}`,
+    `C ${rightLedgeStart - 16} ${botFlatY} ${rightSlopeStart + 16} ${h} ${rightSlopeStart} ${h}`,
+    `L ${leftSlopeEnd} ${h}`,
+    `C ${leftSlopeEnd - 16} ${h} ${leftLedgeEnd + 16} ${botFlatY} ${leftLedgeEnd} ${botFlatY}`,
     `L ${r} ${botFlatY}`,
     `Q 0 ${botFlatY} 0 ${botFlatY - r}`,
     'Z',
@@ -59,8 +63,8 @@ function buildPanelClipPath(w: number, h: number): string {
 }
 
 /**
- * Framed editorial footer & contact finale inspired by the reference composition,
- * adapted to Shaheem's Warm Ivory, Deep Indigo (#2C2A63), Saffron (#D9A441), and Navy-Charcoal palette.
+ * Framed editorial footer & contact finale reconstructed from the live reference
+ * architecture, adapted to Shaheem's Warm Ivory, Saffron (#D9A441), Indigo (#2C2A63), and Charcoal palette.
  */
 export function PortfolioFooter() {
   const footerRef = useRef<HTMLElement>(null);
@@ -126,7 +130,7 @@ export function PortfolioFooter() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: footer,
-          start: 'top 94%',
+          start: 'top 92%',
           once: true,
           refreshPriority: -2,
         },
@@ -146,7 +150,7 @@ export function PortfolioFooter() {
         );
       }
       if (portrait) {
-        tl.from(portrait, { opacity: 0, y: 36, duration: 0.8, ease: 'power2.out' }, 0.2);
+        tl.from(portrait, { opacity: 0, y: 34, duration: 0.8, ease: 'power2.out' }, 0.2);
       }
       if (sideCols.length) {
         tl.from(
@@ -177,7 +181,13 @@ export function PortfolioFooter() {
       className="pf-footer"
       aria-label="Portfolio footer and contact"
     >
-      {/* Hidden SVG clipPath defining the organic notched & stepped inner panel edge */}
+      {/* Overhead radial gradient layer bridging Warm Ivory above into Saffron/Amber around the card */}
+      <div className="pf-outer-gradient" aria-hidden="true" />
+
+      {/* Gradient top runway mirroring `.spacer._14rem` above `.c.is-footer` */}
+      <div className="pf-top-runway" aria-hidden="true" />
+
+      {/* Hidden SVG clipPath defining the exact notched crown & stepped lower corner pockets */}
       <svg className="pf-clip-defs" width="0" height="0" aria-hidden="true">
         <defs>
           <clipPath id="pf-panel-clip" clipPathUnits="userSpaceOnUse">
@@ -186,203 +196,205 @@ export function PortfolioFooter() {
         </defs>
       </svg>
 
-      {/* Prominent Saffron (#D9A441) outer frame */}
+      {/* Proportional outer container padding (`.c.is-footer`) */}
       <div className="pf-frame">
-        {/* Main deep navy-charcoal panel clipped cleanly by the organic architectural contour */}
-        <div ref={panelRef} className="pf-panel">
-          {/* Subtle Warm Stone topographic contours */}
-          <svg
-            className="pf-contours"
-            viewBox="0 0 1600 900"
-            preserveAspectRatio="xMidYMid slice"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M -60,210 C 190,110 340,340 580,260 C 820,180 980,40 1240,140 C 1420,210 1540,120 1680,190"
-              stroke="rgba(170, 164, 151, 0.14)"
-              strokeWidth="1.2"
-            />
-            <path
-              d="M -40,640 C 210,520 390,740 660,650 C 910,565 1120,760 1390,620 C 1510,555 1590,610 1660,570"
-              stroke="rgba(170, 164, 151, 0.12)"
-              strokeWidth="1.2"
-            />
-            <ellipse
-              cx="800"
-              cy="430"
-              rx="480"
-              ry="290"
-              transform="rotate(-8 800 430)"
-              stroke="rgba(170, 164, 151, 0.1)"
-              strokeWidth="1.1"
-            />
-          </svg>
+        <div className="pf-layout-w">
+          {/* Solid dark charcoal inner card clipped to architectural frame silhouette */}
+          <div ref={panelRef} className="pf-panel">
+            {/* Subtle Warm Stone topographic contours */}
+            <svg
+              className="pf-contours"
+              viewBox="0 0 1600 900"
+              preserveAspectRatio="xMidYMid slice"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M -60,210 C 190,110 340,340 580,260 C 820,180 980,40 1240,140 C 1420,210 1540,120 1680,190"
+                stroke="rgba(170, 164, 151, 0.14)"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M -40,640 C 210,520 390,740 660,650 C 910,565 1120,760 1390,620 C 1510,555 1590,610 1660,570"
+                stroke="rgba(170, 164, 151, 0.12)"
+                strokeWidth="1.2"
+              />
+              <ellipse
+                cx="800"
+                cy="430"
+                rx="480"
+                ry="290"
+                transform="rotate(-8 800 430)"
+                stroke="rgba(170, 164, 151, 0.1)"
+                strokeWidth="1.1"
+              />
+            </svg>
 
-          {/* Upper-center signature + two-line statement */}
-          <div className="pf-hero-block">
-            <div className="pf-signature" aria-hidden="true">
-              <svg viewBox="0 0 3098 1265" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {SIGNATURE_STROKES.map((d, index) => (
-                  <path
-                    key={index}
-                    d={d}
-                    stroke="#D9A441"
-                    strokeWidth={index === 3 ? 28 : 24}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                ))}
-              </svg>
+            {/* Upper-center signature & two-line statement positioned at reference height */}
+            <div className="pf-hero-block">
+              <div className="pf-signature" aria-hidden="true">
+                <svg viewBox="0 0 3098 1265" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {SIGNATURE_STROKES.map((d, index) => (
+                    <path
+                      key={index}
+                      d={d}
+                      stroke="#D9A441"
+                      strokeWidth={index === 3 ? 28 : 24}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  ))}
+                </svg>
+              </div>
+
+              <h2 className="pf-headline">
+                <span className="pf-headline-line">
+                  <span className="pf-headline-sans">CURIOUS</span>{' '}
+                  <span className="pf-headline-serif">BY NATURE.</span>
+                </span>
+                <span className="pf-headline-line">
+                  <span className="pf-headline-sans">BUILT TO</span>{' '}
+                  <span className="pf-headline-serif">UNDERSTAND.</span>
+                </span>
+              </h2>
             </div>
 
-            <h2 className="pf-headline">
-              <span className="pf-headline-line">
-                <span className="pf-headline-sans">CURIOUS</span>{' '}
-                <span className="pf-headline-serif">BY NATURE.</span>
-              </span>
-              <span className="pf-headline-line">
-                <span className="pf-headline-sans">BUILT TO</span>{' '}
-                <span className="pf-headline-serif">UNDERSTAND.</span>
-              </span>
-            </h2>
-          </div>
+            {/* Middle stage: symmetrically positioned Left Nav & Right Social column */}
+            <div className="pf-stage">
+              <nav className="pf-side-col pf-side-col--left" aria-label="Footer page navigation">
+                <span className="pf-col-label">PAGES</span>
+                <ul className="pf-link-list">
+                  {PAGE_LINKS.map((item) => (
+                    <li key={item.label}>
+                      <button
+                        type="button"
+                        className="pf-nav-link"
+                        onClick={() => handleNavigate(item.target)}
+                      >
+                        {item.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  className="pf-touch-link"
+                  onClick={() => setContactOpen((prev) => !prev)}
+                  aria-expanded={contactOpen}
+                  aria-controls="pf-contact-drawer"
+                >
+                  GET IN TOUCH
+                </button>
+              </nav>
 
-          {/* Middle stage: Left Navigation & Right Social column flanking central portrait */}
-          <div className="pf-stage">
-            <nav className="pf-side-col pf-side-col--left" aria-label="Footer page navigation">
-              <span className="pf-col-label">PAGES</span>
-              <ul className="pf-link-list">
-                {PAGE_LINKS.map((item) => (
-                  <li key={item.label}>
+              <div className="pf-side-col pf-side-col--right" aria-label="Social links">
+                <span className="pf-col-label">FOLLOW ME</span>
+                <ul className="pf-link-list">
+                  {configuredSocials.map((item) => (
+                    <li key={item.id}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pf-nav-link"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Central foreground portrait flush at bottom edge of `.pf-panel` */}
+            <div className="pf-portrait-wrap">
+              <img
+                src="/assets/shaheem-cutout.png"
+                alt="Shaheem portrait"
+                className="pf-portrait-img"
+                decoding="async"
+                draggable={false}
+              />
+            </div>
+
+            {/* Lower-center Contact CTA */}
+            <div className="pf-bottom-band">
+              <div className="pf-cta-wrap">
+                <p className="pf-cta-eyebrow">LET&apos;S BUILD SOMETHING.</p>
+                <button
+                  type="button"
+                  className="pf-cta-btn"
+                  onClick={() => setContactOpen((prev) => !prev)}
+                  aria-expanded={contactOpen}
+                  aria-controls="pf-contact-drawer"
+                >
+                  <span>CONTACT ME</span>
+                  <span className="pf-cta-arrow" aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+              </div>
+
+              {contactOpen && (
+                <div
+                  id="pf-contact-drawer"
+                  className="pf-contact-drawer"
+                  role="region"
+                  aria-label="Direct contact options"
+                >
+                  <div className="pf-contact-drawer-inner">
+                    {CONTACT_EMAIL ? (
+                      <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className="pf-contact-pill pf-contact-pill--primary"
+                      >
+                        {CONTACT_EMAIL}
+                      </a>
+                    ) : (
+                      <span className="pf-contact-note">
+                        Configure <code>CONTACT_EMAIL</code> in <code>src/config/contact.ts</code>
+                      </span>
+                    )}
+
+                    {configuredSocials.map((item) => (
+                      <a
+                        key={item.id}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="pf-contact-pill"
+                      >
+                        {item.label} ↗
+                      </a>
+                    ))}
+
                     <button
                       type="button"
-                      className="pf-nav-link"
-                      onClick={() => handleNavigate(item.target)}
+                      className="pf-contact-close"
+                      onClick={() => setContactOpen(false)}
+                      aria-label="Close contact options"
                     >
-                      {item.label}
+                      CLOSE
                     </button>
-                  </li>
-                ))}
-              </ul>
-              <button
-                type="button"
-                className="pf-touch-link"
-                onClick={() => setContactOpen((prev) => !prev)}
-                aria-expanded={contactOpen}
-                aria-controls="pf-contact-drawer"
-              >
-                GET IN TOUCH
-              </button>
-            </nav>
-
-            <div className="pf-side-col pf-side-col--right" aria-label="Social links">
-              <span className="pf-col-label">FOLLOW ME</span>
-              <ul className="pf-link-list">
-                {configuredSocials.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pf-nav-link"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Central layered foreground portrait extending all the way to the lower edge */}
-          <div className="pf-portrait-wrap">
-            <img
-              src="/assets/shaheem-cutout.png"
-              alt="Shaheem portrait"
-              className="pf-portrait-img"
-              decoding="async"
-              draggable={false}
-            />
-          </div>
-
-          {/* Bottom-center CTA anchored close to the lower boundary */}
-          <div className="pf-bottom-band">
-            <div className="pf-cta-wrap">
-              <p className="pf-cta-eyebrow">LET&apos;S BUILD SOMETHING.</p>
-              <button
-                type="button"
-                className="pf-cta-btn"
-                onClick={() => setContactOpen((prev) => !prev)}
-                aria-expanded={contactOpen}
-                aria-controls="pf-contact-drawer"
-              >
-                <span>CONTACT ME</span>
-                <span className="pf-cta-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </button>
-            </div>
-
-            {contactOpen && (
-              <div
-                id="pf-contact-drawer"
-                className="pf-contact-drawer"
-                role="region"
-                aria-label="Direct contact options"
-              >
-                <div className="pf-contact-drawer-inner">
-                  {CONTACT_EMAIL ? (
-                    <a
-                      href={`mailto:${CONTACT_EMAIL}`}
-                      className="pf-contact-pill pf-contact-pill--primary"
-                    >
-                      {CONTACT_EMAIL}
-                    </a>
-                  ) : (
-                    <span className="pf-contact-note">
-                      Configure <code>CONTACT_EMAIL</code> in <code>src/config/contact.ts</code>
-                    </span>
-                  )}
-
-                  {configuredSocials.map((item) => (
-                    <a
-                      key={item.id}
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pf-contact-pill"
-                    >
-                      {item.label} ↗
-                    </a>
-                  ))}
-
-                  <button
-                    type="button"
-                    className="pf-contact-close"
-                    onClick={() => setContactOpen(false)}
-                    aria-label="Close contact options"
-                  >
-                    CLOSE
-                  </button>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
-        </div>
 
-        {/* Minimal bottom legal strip inside the lower saffron boundary */}
-        <div className="pf-legal-bar">
-          <span className="pf-legal-copy">
-            &copy; {currentYear} SHAHEEM. ALL RIGHTS RESERVED.
-          </span>
-          <button
-            type="button"
-            className="pf-back-top"
-            onClick={() => handleNavigate('top')}
-          >
-            BACK TO TOP ↑
-          </button>
+          {/* Bottom legal baseline tucked cleanly inside the stepped corner pockets */}
+          <div className="pf-legal-bar">
+            <span className="pf-legal-copy">
+              &copy; {currentYear} SHAHEEM. ALL RIGHTS RESERVED.
+            </span>
+            <button
+              type="button"
+              className="pf-back-top"
+              onClick={() => handleNavigate('top')}
+            >
+              BACK TO TOP ↑
+            </button>
+          </div>
         </div>
       </div>
     </footer>
