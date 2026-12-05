@@ -177,7 +177,7 @@ export function DualProfileSection() {
 
       {/* Central dual editorial text columns */}
       <div className="dual-profile-center">
-        <div className="dual-profile-col">
+        <div className="dual-profile-col dual-profile-col--left">
           <h2 className="dual-profile-heading">
             <span className="dual-heading-serif">ON</span>
             <span className="dual-heading-sans">SYSTEMS</span>
@@ -188,9 +188,9 @@ export function DualProfileSection() {
           <span className="dual-profile-mark" aria-hidden="true">
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
-                d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
-                stroke="#2C2A63"
-                strokeWidth="1.5"
+                d="M11.5 11.5L4.5 4.5M4.5 4.5H10M4.5 4.5V10"
+                stroke="#242326"
+                strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -198,7 +198,7 @@ export function DualProfileSection() {
           </span>
         </div>
 
-        <div className="dual-profile-col">
+        <div className="dual-profile-col dual-profile-col--right">
           <h2 className="dual-profile-heading">
             <span className="dual-heading-serif">BEYOND THE</span>
             <span className="dual-heading-sans">SURFACE</span>
@@ -210,8 +210,8 @@ export function DualProfileSection() {
             <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
                 d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
-                stroke="#2C2A63"
-                strokeWidth="1.5"
+                stroke="#242326"
+                strokeWidth="1.6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
