@@ -1,5 +1,6 @@
 import { DualProfileSection } from './DualProfileSection';
 import { EditorialCollage } from './EditorialCollage';
+import { PortfolioFooter } from './PortfolioFooter';
 
 /**
  * Final dark editorial climax statement (#about) revealed via staggered saffron rectangular blocks,
@@ -70,6 +71,7 @@ export function PlaceholderSections() {
 
       <EditorialCollage />
       <DualProfileSection />
+      <PortfolioFooter />
     </div>
   );
 }
