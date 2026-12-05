@@ -7,7 +7,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion';
 const PAGE_LINKS = [
   { label: 'HOME', target: 'top' },
   { label: 'ABOUT', target: '#about' },
-  { label: 'PROJECTS', target: '#collage' },
+  { label: 'PROJECTS', target: '#projects' },
   { label: 'EXPERIMENTS', target: '#perspectives' },
   { label: 'CONTACT', target: '#contact' },
 ] as const;
