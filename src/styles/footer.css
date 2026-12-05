@@ -1,0 +1,566 @@
+/* ==========================================================================
+   Portfolio Footer & Contact Finale (.pf-*)
+   Scoped styles preserving global palette:
+   Deep Charcoal #171719 | Warm Ivory #F4EFDF | Saffron #D9A441 | Indigo #2C2A63
+   ========================================================================== */
+
+.pf-footer {
+  position: relative;
+  width: 100%;
+  background-color: #d9a441;
+}
+
+.pf-frame {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: #d9a441;
+  padding: clamp(32px, 5.2svh, 58px) clamp(12px, 1.25vw, 20px) 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Smooth curved top-center crown rising into the upper saffron band */
+.pf-top-notch-svg {
+  position: relative;
+  display: block;
+  margin: 0 auto -1px;
+  width: clamp(190px, 21vw, 310px);
+  height: clamp(20px, 3svh, 34px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pf-panel {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: clamp(560px, 82svh, 820px);
+  background: radial-gradient(ellipse at 50% 42%, #222125 0%, #19181b 74%), #1b1a1d;
+  border-radius: clamp(18px, 1.5vw, 24px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2.5rem, 6.8svh, 4.75rem) clamp(1.5rem, 6.5vw, 6.5rem) clamp(1.35rem, 2.8svh, 2.25rem);
+  color: #f4efdf;
+}
+
+/* Bottom-left & bottom-right Saffron ledges creating the stepped lower silhouette */
+.pf-corner-ledge {
+  position: absolute;
+  bottom: -1px;
+  width: clamp(140px, 16vw, 230px);
+  height: clamp(12px, 2svh, 20px);
+  z-index: 7;
+  pointer-events: none;
+}
+
+.pf-corner-ledge--left {
+  left: -1px;
+}
+
+.pf-corner-ledge--right {
+  right: -1px;
+}
+
+.pf-contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Upper-center signature & two-line statement */
+.pf-hero-block {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pf-signature {
+  width: clamp(130px, 13.5vw, 195px);
+  margin-bottom: clamp(-24px, -2vw, -14px);
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+
+.pf-signature svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pf-headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  word-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pf-headline-line {
+  display: block;
+  white-space: nowrap;
+}
+
+.pf-headline-sans {
+  font-family: 'Barlow Semi Condensed', var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.85vw, 4.4rem);
+  color: #f4efdf;
+}
+
+.pf-headline-serif {
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-variation-settings: 'opsz' 36, 'wght' 600;
+  font-size: clamp(1.94rem, 3.7vw, 4.22rem);
+  color: #d9a441;
+}
+
+/* Middle stage: symmetrically aligned left nav & right social column mid-portrait */
+.pf-stage {
+  position: relative;
+  z-index: 5;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: clamp(3.5rem, 11svh, 7rem);
+  padding-bottom: clamp(1rem, 2.5svh, 2.5rem);
+  padding-inline: clamp(0.5rem, 4.5vw, 5.5rem);
+  pointer-events: none;
+}
+
+.pf-side-col {
+  width: clamp(130px, 15vw, 220px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  z-index: 5;
+  pointer-events: auto;
+}
+
+.pf-col-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(170, 164, 151, 0.72);
+}
+
+.pf-link-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.18rem;
+}
+
+.pf-nav-link {
+  background: none;
+  border: 0;
+  padding: 0.12rem 0.3rem;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'Barlow Semi Condensed', var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 1.7vw, 1.65rem);
+  line-height: 1.06;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #f4efdf;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pf-nav-link:hover,
+.pf-nav-link:focus-visible {
+  color: #d9a441;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.pf-nav-link:focus-visible,
+.pf-touch-link:focus-visible,
+.pf-cta-btn:focus-visible,
+.pf-back-top:focus-visible,
+.pf-contact-pill:focus-visible,
+.pf-contact-close:focus-visible {
+  outline: 2px solid #d9a441;
+  outline-offset: 3px;
+}
+
+.pf-touch-link {
+  margin-top: 0.75rem;
+  background: none;
+  border: 0;
+  padding: 0.15rem 0.25rem;
+  cursor: pointer;
+  font-family: 'Barlow Semi Condensed', var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.88rem, 1vw, 1rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d9a441;
+  transition: color 0.2s ease;
+}
+
+.pf-touch-link:hover {
+  color: #f4efdf;
+}
+
+/* Central layered foreground portrait anchored flush to bottom of .pf-panel
+   and rising to graze the bottom of line 2 of the headline (like the reference helmet) */
+.pf-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: -44px;
+  transform: translateX(-50%);
+  z-index: 4;
+  height: clamp(400px, 61svh, 575px);
+  aspect-ratio: 1448 / 1086;
+  pointer-events: none;
+}
+
+.pf-portrait-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.55));
+}
+
+/* Bottom band: Technical Identity strip flanking Central Contact CTA */
+.pf-bottom-band {
+  position: relative;
+  z-index: 6;
+  margin-top: auto;
+}
+
+.pf-tech-strip {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+.pf-tech-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.9rem, 2.2vw, 2.25rem);
+}
+
+.pf-tech-group--left {
+  justify-content: flex-start;
+  padding-right: clamp(0.5rem, 2vw, 2rem);
+}
+
+.pf-tech-group--right {
+  justify-content: flex-end;
+  padding-left: clamp(0.5rem, 2vw, 2rem);
+}
+
+.pf-tech-item {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 0.8vw, 0.8rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 223, 0.58);
+  white-space: nowrap;
+}
+
+.pf-cta-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.pf-cta-eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 239, 223, 0.84);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.pf-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: clamp(0.75rem, 1.1vw, 0.9rem) clamp(1.35rem, 1.8vw, 1.7rem);
+  border: 0;
+  border-radius: 7px;
+  background-color: #d9a441;
+  color: #18181a;
+  font-family: 'Barlow Semi Condensed', var(--font-display);
+  font-weight: 800;
+  font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.pf-cta-btn:hover {
+  background-color: #f4efdf;
+  transform: translateY(-2px);
+}
+
+.pf-cta-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Restrained inline contact drawer */
+.pf-contact-drawer {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(170, 164, 151, 0.22);
+}
+
+.pf-contact-drawer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.pf-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.9rem;
+  border-radius: 5px;
+  border: 1px solid rgba(217, 164, 65, 0.45);
+  background-color: rgba(44, 42, 99, 0.35);
+  color: #f4efdf;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pf-contact-pill--primary {
+  background-color: #2c2a63;
+  border-color: #d9a441;
+}
+
+.pf-contact-pill:hover {
+  background-color: #d9a441;
+  color: #18181a;
+}
+
+.pf-contact-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(244, 239, 223, 0.72);
+}
+
+.pf-contact-note code {
+  color: #d9a441;
+}
+
+.pf-contact-close {
+  background: none;
+  border: 0;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: rgba(170, 164, 151, 0.85);
+}
+
+.pf-contact-close:hover {
+  color: #f4efdf;
+}
+
+/* Bottom legal bar inside the Saffron frame */
+.pf-legal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.45rem, 0.85svh, 0.75rem) clamp(0.35rem, 0.6vw, 0.75rem);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #18181a;
+}
+
+.pf-legal-copy {
+  font-weight: 700;
+}
+
+.pf-back-top {
+  background: none;
+  border: 0;
+  padding: 0.2rem 0.35rem;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #18181a;
+  transition: opacity 0.2s ease;
+}
+
+.pf-back-top:hover {
+  opacity: 0.7;
+}
+
+/* Tablet (768px - 1023px) */
+@media (max-width: 1023px) {
+  .pf-panel {
+    padding: 2.25rem 1.75rem 2rem;
+  }
+
+  .pf-stage {
+    padding-top: 2.5rem;
+    padding-inline: 0.25rem;
+  }
+
+  .pf-portrait-wrap {
+    bottom: -22px;
+    height: clamp(340px, 53svh, 470px);
+  }
+
+  .pf-tech-strip {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.85rem;
+  }
+
+  .pf-tech-group--left,
+  .pf-tech-group--right {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .pf-cta-wrap {
+    order: -1;
+  }
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  .pf-frame {
+    min-height: auto;
+    padding: 20px 10px 0;
+  }
+
+  .pf-top-notch-svg {
+    width: 150px;
+    height: 16px;
+  }
+
+  .pf-panel {
+    min-height: auto;
+    border-radius: 16px;
+    padding: 1.75rem 1.15rem 1.75rem;
+    gap: 1.5rem;
+  }
+
+  .pf-corner-ledge {
+    display: none;
+  }
+
+  .pf-headline-line {
+    white-space: normal;
+  }
+
+  .pf-headline-sans {
+    font-size: clamp(1.75rem, 8.8vw, 2.5rem);
+  }
+
+  .pf-headline-serif {
+    font-size: clamp(1.65rem, 8.2vw, 2.35rem);
+  }
+
+  .pf-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'portrait portrait'
+      'left right';
+    gap: 1.25rem 0.75rem;
+    padding: 0;
+  }
+
+  .pf-portrait-wrap {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    grid-area: portrait;
+    justify-self: center;
+    height: clamp(230px, 38svh, 300px);
+    width: auto;
+    max-width: 90vw;
+  }
+
+  .pf-side-col {
+    width: auto;
+  }
+
+  .pf-side-col--left {
+    grid-area: left;
+  }
+
+  .pf-side-col--right {
+    grid-area: right;
+  }
+
+  .pf-nav-link {
+    font-size: 1.15rem;
+  }
+
+  .pf-tech-strip {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.9rem;
+  }
+
+  .pf-tech-group {
+    justify-content: center;
+    gap: 0.65rem 1.1rem;
+  }
+
+  .pf-cta-wrap {
+    order: -1;
+  }
+
+  .pf-legal-bar {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.35rem;
+    padding: 0.75rem 0.25rem;
+  }
+}

@@ -200,7 +200,7 @@ export function DualProfileSection() {
 
         <div className="dual-profile-col dual-profile-col--right">
           <h2 className="dual-profile-heading">
-            <span className="dual-heading-serif">BEYOND THE</span>
+            <span className="dual-heading-serif dual-heading-serif--wide">BEYOND THE</span>
             <span className="dual-heading-sans">SURFACE</span>
           </h2>
           <p className="dual-profile-copy">
