@@ -375,20 +375,22 @@
   color: #f4efdf;
 }
 
-/* Bottom legal baseline positioned inside the stepped corner pockets on Desktop & Tablet */
+/* Bottom legal baseline centered vertically & horizontally inside the 28px corner pockets */
 .pf-legal-bar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
+  height: 28px;
   z-index: 7;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0 2px 3px;
+  padding: 0 clamp(12px, 1.3vw, 20px);
   font-family: var(--font-mono);
-  font-size: clamp(0.56rem, 0.68vw, 0.64rem);
+  font-size: clamp(0.58rem, 0.7vw, 0.66rem);
+  line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #18181a;
@@ -396,18 +398,24 @@
 }
 
 .pf-legal-copy {
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
+  line-height: 1;
 }
 
 .pf-back-top {
+  display: inline-flex;
+  align-items: center;
   background: none;
   border: 0;
-  padding: 0.15rem 0.2rem;
+  padding: 0.2rem 0.25rem;
   cursor: pointer;
   pointer-events: auto;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: clamp(0.56rem, 0.68vw, 0.64rem);
+  font-size: clamp(0.58rem, 0.7vw, 0.66rem);
+  line-height: 1;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #18181a;
@@ -519,9 +527,10 @@
     left: auto;
     right: auto;
     bottom: auto;
+    height: auto;
     flex-direction: row;
     justify-content: space-between;
-    padding: 0.65rem 0.15rem 0.25rem;
+    padding: 0.65rem 0.25rem 0.25rem;
   }
 }
 
