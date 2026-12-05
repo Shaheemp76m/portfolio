@@ -592,7 +592,7 @@
 .dual-profile-section {
   position: relative;
   width: 100%;
-  min-height: clamp(620px, 92svh, 940px);
+  height: clamp(720px, 108svh, 1140px);
   background-color: #f4efdf;
   color: #242326;
   overflow: hidden;
@@ -620,22 +620,23 @@
 
 .dual-profile-figure {
   position: absolute;
-  bottom: 0;
+  bottom: -5svh;
   margin: 0;
-  height: clamp(460px, 80svh, 820px);
+  height: clamp(660px, 96svh, 1120px);
   pointer-events: none;
+  will-change: transform;
 }
 
 .dual-profile-figure--left {
-  left: 0;
+  left: clamp(-210px, -10.5vw, -95px);
   aspect-ratio: 764 / 1224;
-  max-width: 28vw;
+  transform-origin: left bottom;
 }
 
 .dual-profile-figure--right {
-  right: 0;
+  right: clamp(-210px, -10.5vw, -95px);
   aspect-ratio: 738 / 1224;
-  max-width: 28vw;
+  transform-origin: right bottom;
 }
 
 .dual-profile-img {
@@ -744,20 +745,24 @@
   }
 
   .dual-profile-section {
-    min-height: clamp(540px, 76svh, 760px);
+    height: clamp(620px, 105svh, 860px);
   }
 
   .dual-profile-figure {
-    height: clamp(380px, 64svh, 580px);
+    bottom: -4svh;
+    height: clamp(480px, 82svh, 740px);
   }
 
-  .dual-profile-figure--left,
+  .dual-profile-figure--left {
+    left: -13vw;
+  }
+
   .dual-profile-figure--right {
-    max-width: 25vw;
+    right: -13vw;
   }
 
   .dual-profile-center {
-    padding-inline: clamp(190px, 24vw, 270px);
+    padding-inline: clamp(200px, 24vw, 280px);
     gap: 2rem;
   }
 
@@ -909,6 +914,7 @@
 
   /* Mobile Two-Sided Opposing Editorial Section */
   .dual-profile-section {
+    height: auto;
     min-height: auto;
     flex-direction: column;
     padding: 3.5rem 0 4.5rem;
@@ -922,7 +928,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: end;
-    gap: 0.75rem;
+    gap: 0.5rem;
   }
 
   .dual-profile-figure {
@@ -930,9 +936,18 @@
     left: auto;
     right: auto;
     bottom: auto;
-    height: clamp(230px, 42svh, 330px);
-    width: 100%;
-    max-width: 100%;
+    height: clamp(265px, 45svh, 370px);
+    width: 114%;
+    max-width: none;
+  }
+
+  .dual-profile-figure--left {
+    margin-left: -14%;
+  }
+
+  .dual-profile-figure--right {
+    margin-right: -14%;
+    justify-self: end;
   }
 
   .dual-profile-center {

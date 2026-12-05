@@ -20,51 +20,100 @@ export function DualProfileSection() {
     const section = sectionRef.current;
     if (!section || reducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      const leftPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--left');
-      const rightPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--right');
-      const columns = section.querySelectorAll<HTMLElement>('.dual-profile-col');
+    const leftPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--left');
+    const rightPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--right');
+    const center = section.querySelector<HTMLElement>('.dual-profile-center');
 
+    const mm = gsap.matchMedia();
+
+    mm.add('(min-width: 768px)', () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
-          start: 'top 78%',
-          once: true,
+          start: 'top 92%',
+          end: 'bottom bottom',
+          scrub: 0.85,
+          refreshPriority: -1,
+          invalidateOnRefresh: true,
         },
       });
 
       if (leftPortrait) {
-        tl.from(
+        tl.fromTo(
           leftPortrait,
-          { x: -24, opacity: 0, duration: 0.75, ease: 'power2.out' },
+          { xPercent: -28, yPercent: 14, scale: 1.24 },
+          { xPercent: 0, yPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
           0,
         );
       }
 
       if (rightPortrait) {
-        tl.from(
+        tl.fromTo(
           rightPortrait,
-          { x: 24, opacity: 0, duration: 0.75, ease: 'power2.out' },
+          { xPercent: 28, yPercent: 14, scale: 1.24 },
+          { xPercent: 0, yPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
           0,
         );
       }
 
-      if (columns.length) {
-        tl.from(
-          columns,
-          {
-            y: 20,
-            opacity: 0,
-            duration: 0.65,
-            stagger: 0.12,
-            ease: 'power2.out',
-          },
+      if (center) {
+        tl.fromTo(
+          center,
+          { y: 42, scale: 0.96, opacity: 0.45 },
+          { y: 0, scale: 1, opacity: 1, ease: 'power1.out', duration: 0.85, immediateRender: true },
+          0.08,
+        );
+      }
+    });
+
+    mm.add('(max-width: 767px)', () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 90%',
+          end: 'top 22%',
+          scrub: 0.75,
+          refreshPriority: -1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      if (leftPortrait) {
+        tl.fromTo(
+          leftPortrait,
+          { xPercent: -22, scale: 1.16 },
+          { xPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
+          0,
+        );
+      }
+
+      if (rightPortrait) {
+        tl.fromTo(
+          rightPortrait,
+          { xPercent: 22, scale: 1.16 },
+          { xPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
+          0,
+        );
+      }
+
+      if (center) {
+        tl.fromTo(
+          center,
+          { y: 24, opacity: 0.65 },
+          { y: 0, opacity: 1, ease: 'none', duration: 0.85, immediateRender: true },
           0.1,
         );
       }
-    }, sectionRef);
+    });
 
-    return () => ctx.revert();
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      mm.revert();
+    };
   }, [reducedMotion]);
 
   return (
