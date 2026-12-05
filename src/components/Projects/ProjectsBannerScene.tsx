@@ -58,7 +58,6 @@ export function ProjectsBannerScene() {
         decoding="async"
         className="proj-banner-scene-img"
       />
-      <div className="proj-banner-scene-fade" aria-hidden="true" />
     </div>
   );
 }
