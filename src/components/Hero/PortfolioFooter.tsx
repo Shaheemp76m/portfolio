@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SIGNATURE_STROKES } from './SignatureOverlay';
-import { CONTACT_EMAIL, SOCIAL_LINKS, TECH_IDENTITY } from '../../config/contact';
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '../../config/contact';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -16,11 +16,56 @@ const PAGE_LINKS = [
 ] as const;
 
 /**
+ * Generates an organic stepped architectural SVG path for `.pf-panel` matching the reference's
+ * curved top-center notch crown and stepped bottom-left/bottom-right corner transitions.
+ */
+function buildPanelClipPath(w: number, h: number): string {
+  if (w <= 0 || h <= 0) return '';
+
+  const isMobile = w < 640;
+  const r = isMobile ? 18 : Math.min(26, w * 0.02);
+
+  // Top edge baseline & center curved dome/notch
+  const topY = isMobile ? 16 : Math.min(34, Math.max(22, h * 0.048));
+  const notchHalf = isMobile ? Math.min(82, w * 0.23) : Math.min(185, Math.max(115, w * 0.135));
+  const notchShoulder = notchHalf * 0.36;
+  const cx = w / 2;
+
+  // Bottom edge center bay & stepped outer corner ledges
+  const botStep = isMobile ? 12 : Math.min(18, Math.max(12, h * 0.025));
+  const botFlatY = h - botStep;
+  const ledgeW = isMobile ? Math.min(68, w * 0.19) : Math.min(235, Math.max(110, w * 0.172));
+  const ledgeCurve = isMobile ? 22 : 42;
+
+  return [
+    `M 0 ${topY + r}`,
+    `Q 0 ${topY} ${r} ${topY}`,
+    `L ${cx - notchHalf - notchShoulder} ${topY}`,
+    `C ${cx - notchHalf - notchShoulder * 0.35} ${topY} ${cx - notchHalf + notchShoulder * 0.15} 0 ${cx - notchHalf + notchShoulder * 0.75} 0`,
+    `L ${cx + notchHalf - notchShoulder * 0.75} 0`,
+    `C ${cx + notchHalf - notchShoulder * 0.15} 0 ${cx + notchHalf + notchShoulder * 0.35} ${topY} ${cx + notchHalf + notchShoulder} ${topY}`,
+    `L ${w - r} ${topY}`,
+    `Q ${w} ${topY} ${w} ${topY + r}`,
+    `L ${w} ${botFlatY - r}`,
+    `Q ${w} ${botFlatY} ${w - r} ${botFlatY}`,
+    `L ${w - ledgeW + ledgeCurve} ${botFlatY}`,
+    `C ${w - ledgeW + ledgeCurve * 0.35} ${botFlatY} ${w - ledgeW - ledgeCurve * 0.15} ${h} ${w - ledgeW - ledgeCurve * 0.7} ${h}`,
+    `L ${ledgeW + ledgeCurve * 0.7} ${h}`,
+    `C ${ledgeW + ledgeCurve * 0.15} ${h} ${ledgeW - ledgeCurve * 0.35} ${botFlatY} ${ledgeW - ledgeCurve} ${botFlatY}`,
+    `L ${r} ${botFlatY}`,
+    `Q 0 ${botFlatY} 0 ${botFlatY - r}`,
+    'Z',
+  ].join(' ');
+}
+
+/**
  * Framed editorial footer & contact finale inspired by the reference composition,
- * adapted to Shaheem's Warm Ivory, Deep Indigo (#2C2A63), Saffron (#D9A441), and Charcoal palette.
+ * adapted to Shaheem's Warm Ivory, Deep Indigo (#2C2A63), Saffron (#D9A441), and Navy-Charcoal palette.
  */
 export function PortfolioFooter() {
   const footerRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const clipPathRef = useRef<SVGPathElement>(null);
   const reducedMotion = useReducedMotion();
   const [contactOpen, setContactOpen] = useState(false);
 
@@ -29,8 +74,6 @@ export function PortfolioFooter() {
       Boolean(item.href),
   );
 
-  const leftTech = TECH_IDENTITY.slice(0, 3);
-  const rightTech = TECH_IDENTITY.slice(3);
   const currentYear = new Date().getFullYear();
 
   const handleNavigate = (target: string) => {
@@ -49,6 +92,25 @@ export function PortfolioFooter() {
     }
   };
 
+  useEffect(() => {
+    const panel = panelRef.current;
+    const pathEl = clipPathRef.current;
+    if (!panel || !pathEl) return;
+
+    const updateClip = () => {
+      const rect = panel.getBoundingClientRect();
+      const d = buildPanelClipPath(rect.width, rect.height);
+      if (d) {
+        pathEl.setAttribute('d', d);
+      }
+    };
+
+    updateClip();
+    const ro = new ResizeObserver(updateClip);
+    ro.observe(panel);
+    return () => ro.disconnect();
+  }, [contactOpen]);
+
   useLayoutEffect(() => {
     const footer = footerRef.current;
     if (!footer || reducedMotion) return;
@@ -59,7 +121,6 @@ export function PortfolioFooter() {
       const signature = footer.querySelector<HTMLElement>('.pf-signature');
       const portrait = footer.querySelector<HTMLElement>('.pf-portrait-img');
       const sideCols = footer.querySelectorAll<HTMLElement>('.pf-side-col');
-      const techStrip = footer.querySelector<HTMLElement>('.pf-tech-strip');
       const ctaWrap = footer.querySelector<HTMLElement>('.pf-cta-wrap');
 
       const tl = gsap.timeline({
@@ -97,9 +158,6 @@ export function PortfolioFooter() {
       if (ctaWrap) {
         tl.from(ctaWrap, { opacity: 0, y: 16, duration: 0.55, ease: 'power2.out' }, 0.4);
       }
-      if (techStrip) {
-        tl.from(techStrip, { opacity: 0, y: 12, duration: 0.55, ease: 'power2.out' }, 0.48);
-      }
     }, footerRef);
 
     const rafId = requestAnimationFrame(() => {
@@ -119,43 +177,19 @@ export function PortfolioFooter() {
       className="pf-footer"
       aria-label="Portfolio footer and contact"
     >
+      {/* Hidden SVG clipPath defining the organic notched & stepped inner panel edge */}
+      <svg className="pf-clip-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="pf-panel-clip" clipPathUnits="userSpaceOnUse">
+            <path ref={clipPathRef} />
+          </clipPath>
+        </defs>
+      </svg>
+
       {/* Prominent Saffron (#D9A441) outer frame */}
       <div className="pf-frame">
-        {/* Smooth curved top-center notch crown */}
-        <svg
-          className="pf-top-notch-svg"
-          viewBox="0 0 320 34"
-          fill="none"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M 0 34 C 36 34 46 2 84 2 L 236 2 C 274 2 284 34 320 34 Z"
-            fill="#1B1A1D"
-          />
-        </svg>
-
-        {/* Main deep charcoal dark panel */}
-        <div className="pf-panel">
-          {/* Bottom corner Saffron ledges matching reference silhouette */}
-          <svg
-            className="pf-corner-ledge pf-corner-ledge--left"
-            viewBox="0 0 220 22"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M 0 0 L 178 0 C 198 0 202 22 220 22 L 0 22 Z" fill="#D9A441" />
-          </svg>
-          <svg
-            className="pf-corner-ledge pf-corner-ledge--right"
-            viewBox="0 0 220 22"
-            fill="none"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M 0 22 C 18 22 22 0 42 0 L 220 0 L 220 22 Z" fill="#D9A441" />
-          </svg>
+        {/* Main deep navy-charcoal panel clipped cleanly by the organic architectural contour */}
+        <div ref={panelRef} className="pf-panel">
           {/* Subtle Warm Stone topographic contours */}
           <svg
             className="pf-contours"
@@ -214,7 +248,7 @@ export function PortfolioFooter() {
             </h2>
           </div>
 
-          {/* Middle three-zone stage: Left Navigation | Central Portrait | Right Socials */}
+          {/* Middle stage: Left Navigation & Right Social column flanking central portrait */}
           <div className="pf-stage">
             <nav className="pf-side-col pf-side-col--left" aria-label="Footer page navigation">
               <span className="pf-col-label">PAGES</span>
@@ -242,17 +276,6 @@ export function PortfolioFooter() {
               </button>
             </nav>
 
-            {/* Central layered foreground portrait anchored to panel bottom */}
-            <div className="pf-portrait-wrap">
-              <img
-                src="/assets/shaheem-cutout.png"
-                alt="Shaheem portrait"
-                className="pf-portrait-img"
-                decoding="async"
-                draggable={false}
-              />
-            </div>
-
             <div className="pf-side-col pf-side-col--right" aria-label="Social links">
               <span className="pf-col-label">FOLLOW ME</span>
               <ul className="pf-link-list">
@@ -272,48 +295,48 @@ export function PortfolioFooter() {
             </div>
           </div>
 
-          {/* Bottom-center CTA + Bottom technical identity strip */}
+          {/* Central layered foreground portrait extending all the way to the lower edge */}
+          <div className="pf-portrait-wrap">
+            <img
+              src="/assets/shaheem-cutout.png"
+              alt="Shaheem portrait"
+              className="pf-portrait-img"
+              decoding="async"
+              draggable={false}
+            />
+          </div>
+
+          {/* Bottom-center CTA anchored close to the lower boundary */}
           <div className="pf-bottom-band">
-            <div className="pf-tech-strip" aria-label="Technical identity">
-              <div className="pf-tech-group pf-tech-group--left">
-                {leftTech.map((item) => (
-                  <span key={item} className="pf-tech-item">
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className="pf-cta-wrap">
-                <p className="pf-cta-eyebrow">LET&apos;S BUILD SOMETHING.</p>
-                <button
-                  type="button"
-                  className="pf-cta-btn"
-                  onClick={() => setContactOpen((prev) => !prev)}
-                  aria-expanded={contactOpen}
-                  aria-controls="pf-contact-drawer"
-                >
-                  <span>CONTACT ME</span>
-                  <span className="pf-cta-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </button>
-              </div>
-
-              <div className="pf-tech-group pf-tech-group--right">
-                {rightTech.map((item) => (
-                  <span key={item} className="pf-tech-item">
-                    {item}
-                  </span>
-                ))}
-              </div>
+            <div className="pf-cta-wrap">
+              <p className="pf-cta-eyebrow">LET&apos;S BUILD SOMETHING.</p>
+              <button
+                type="button"
+                className="pf-cta-btn"
+                onClick={() => setContactOpen((prev) => !prev)}
+                aria-expanded={contactOpen}
+                aria-controls="pf-contact-drawer"
+              >
+                <span>CONTACT ME</span>
+                <span className="pf-cta-arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </button>
             </div>
 
-            {/* Minimal, restrained contact drawer */}
             {contactOpen && (
-              <div id="pf-contact-drawer" className="pf-contact-drawer" role="region" aria-label="Direct contact options">
+              <div
+                id="pf-contact-drawer"
+                className="pf-contact-drawer"
+                role="region"
+                aria-label="Direct contact options"
+              >
                 <div className="pf-contact-drawer-inner">
                   {CONTACT_EMAIL ? (
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="pf-contact-pill pf-contact-pill--primary">
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}`}
+                      className="pf-contact-pill pf-contact-pill--primary"
+                    >
                       {CONTACT_EMAIL}
                     </a>
                   ) : (
@@ -348,7 +371,7 @@ export function PortfolioFooter() {
           </div>
         </div>
 
-        {/* Bottom legal strip on the Saffron frame */}
+        {/* Minimal bottom legal strip inside the lower saffron boundary */}
         <div className="pf-legal-bar">
           <span className="pf-legal-copy">
             &copy; {currentYear} SHAHEEM. ALL RIGHTS RESERVED.

@@ -1,67 +1,49 @@
 /* ==========================================================================
    Portfolio Footer & Contact Finale (.pf-*)
-   Scoped styles preserving global palette:
-   Deep Charcoal #171719 | Warm Ivory #F4EFDF | Saffron #D9A441 | Indigo #2C2A63
+   Two-layer composition preserving global palette:
+   Layer 1 (Outer Frame): Warm muted amber/saffron atmospheric gradient
+   Layer 2 (Inner Card):  Deep navy/near-black radial gradient (#14182B -> #0A0B10)
    ========================================================================== */
 
 .pf-footer {
   position: relative;
   width: 100%;
-  background-color: #d9a441;
+  background:
+    radial-gradient(ellipse 72% 46% at 50% 4%, rgba(244, 239, 223, 0.42) 0%, rgba(217, 164, 65, 0.14) 52%, transparent 100%),
+    radial-gradient(ellipse 85% 58% at 50% 100%, rgba(154, 106, 30, 0.48) 0%, transparent 74%),
+    linear-gradient(180deg, #e0c179 0%, #d9a441 44%, #bf872a 100%);
+}
+
+.pf-clip-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
 }
 
 .pf-frame {
   position: relative;
   width: 100%;
   min-height: 100svh;
-  background-color: #d9a441;
-  padding: clamp(32px, 5.2svh, 58px) clamp(12px, 1.25vw, 20px) 0;
+  padding: clamp(18px, 2.2vw, 32px) clamp(18px, 2.2vw, 32px) clamp(6px, 0.9svh, 12px);
   display: flex;
   flex-direction: column;
-}
-
-/* Smooth curved top-center crown rising into the upper saffron band */
-.pf-top-notch-svg {
-  position: relative;
-  display: block;
-  margin: 0 auto -1px;
-  width: clamp(190px, 21vw, 310px);
-  height: clamp(20px, 3svh, 34px);
-  z-index: 2;
-  pointer-events: none;
 }
 
 .pf-panel {
   position: relative;
   width: 100%;
   flex: 1 1 auto;
-  min-height: clamp(560px, 82svh, 820px);
-  background: radial-gradient(ellipse at 50% 42%, #222125 0%, #19181b 74%), #1b1a1d;
-  border-radius: clamp(18px, 1.5vw, 24px);
+  min-height: clamp(580px, 84svh, 880px);
+  background-color: #131418;
+  border-radius: clamp(18px, 1.5vw, 26px);
+  clip-path: url(#pf-panel-clip);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: clamp(2.5rem, 6.8svh, 4.75rem) clamp(1.5rem, 6.5vw, 6.5rem) clamp(1.35rem, 2.8svh, 2.25rem);
+  padding: clamp(3rem, 7.6svh, 5.25rem) clamp(1.5rem, 6.5vw, 6.5rem) clamp(2rem, 3.8svh, 2.9rem);
   color: #f4efdf;
-}
-
-/* Bottom-left & bottom-right Saffron ledges creating the stepped lower silhouette */
-.pf-corner-ledge {
-  position: absolute;
-  bottom: -1px;
-  width: clamp(140px, 16vw, 230px);
-  height: clamp(12px, 2svh, 20px);
-  z-index: 7;
-  pointer-events: none;
-}
-
-.pf-corner-ledge--left {
-  left: -1px;
-}
-
-.pf-corner-ledge--right {
-  right: -1px;
 }
 
 .pf-contours {
@@ -73,7 +55,7 @@
   z-index: 1;
 }
 
-/* Upper-center signature & two-line statement */
+/* Upper-center enlarged tilted signature & dominant two-line statement */
 .pf-hero-block {
   position: relative;
   z-index: 3;
@@ -84,9 +66,11 @@
 }
 
 .pf-signature {
-  width: clamp(130px, 13.5vw, 195px);
-  margin-bottom: clamp(-24px, -2vw, -14px);
-  transform: rotate(-9deg);
+  width: clamp(215px, 22.5vw, 330px);
+  margin-top: clamp(-14px, -1.2svh, -4px);
+  margin-bottom: clamp(-14px, -1vw, -6px);
+  transform: rotate(-13deg);
+  transform-origin: center center;
   pointer-events: none;
 }
 
@@ -101,7 +85,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 0.92;
+  line-height: 0.9;
   letter-spacing: -0.02em;
   word-spacing: 0.08em;
   text-transform: uppercase;
@@ -115,7 +99,7 @@
 .pf-headline-sans {
   font-family: 'Barlow Semi Condensed', var(--font-display);
   font-weight: 800;
-  font-size: clamp(2rem, 3.85vw, 4.4rem);
+  font-size: clamp(2.25rem, 4.6vw, 5.4rem);
   color: #f4efdf;
 }
 
@@ -123,11 +107,11 @@
   font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
   font-weight: 600;
   font-variation-settings: 'opsz' 36, 'wght' 600;
-  font-size: clamp(1.94rem, 3.7vw, 4.22rem);
+  font-size: clamp(2.12rem, 4.35vw, 5.1rem);
   color: #d9a441;
 }
 
-/* Middle stage: symmetrically aligned left nav & right social column mid-portrait */
+/* Middle stage: symmetrically aligned left nav & right social column */
 .pf-stage {
   position: relative;
   z-index: 5;
@@ -135,8 +119,8 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  padding-top: clamp(3.5rem, 11svh, 7rem);
-  padding-bottom: clamp(1rem, 2.5svh, 2.5rem);
+  padding-top: clamp(2.25rem, 6.8svh, 5rem);
+  padding-bottom: clamp(1rem, 2.5svh, 2.25rem);
   padding-inline: clamp(0.5rem, 4.5vw, 5.5rem);
   pointer-events: none;
 }
@@ -222,15 +206,14 @@
   color: #f4efdf;
 }
 
-/* Central layered foreground portrait anchored flush to bottom of .pf-panel
-   and rising to graze the bottom of line 2 of the headline (like the reference helmet) */
+/* Central layered foreground portrait separated below the headline & flush at bottom edge */
 .pf-portrait-wrap {
   position: absolute;
   left: 50%;
-  bottom: -44px;
+  bottom: 0;
   transform: translateX(-50%);
   z-index: 4;
-  height: clamp(400px, 61svh, 575px);
+  height: clamp(330px, 51svh, 505px);
   aspect-ratio: 1448 / 1086;
   pointer-events: none;
 }
@@ -239,67 +222,37 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center bottom;
   user-select: none;
   -webkit-user-drag: none;
   filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.55));
 }
 
-/* Bottom band: Technical Identity strip flanking Central Contact CTA */
+/* Bottom band: centered Contact CTA near the lower edge */
 .pf-bottom-band {
   position: relative;
   z-index: 6;
   margin-top: auto;
-}
-
-.pf-tech-strip {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-}
-
-.pf-tech-group {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(0.9rem, 2.2vw, 2.25rem);
-}
-
-.pf-tech-group--left {
-  justify-content: flex-start;
-  padding-right: clamp(0.5rem, 2vw, 2rem);
-}
-
-.pf-tech-group--right {
-  justify-content: flex-end;
-  padding-left: clamp(0.5rem, 2vw, 2rem);
-}
-
-.pf-tech-item {
-  font-family: var(--font-mono);
-  font-size: clamp(0.68rem, 0.8vw, 0.8rem);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(244, 239, 223, 0.58);
-  white-space: nowrap;
 }
 
 .pf-cta-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .pf-cta-eyebrow {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(244, 239, 223, 0.84);
+  color: rgba(244, 239, 223, 0.86);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
@@ -307,9 +260,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: clamp(0.75rem, 1.1vw, 0.9rem) clamp(1.35rem, 1.8vw, 1.7rem);
+  padding: clamp(0.78rem, 1.15vw, 0.94rem) clamp(1.4rem, 1.85vw, 1.8rem);
   border: 0;
-  border-radius: 7px;
+  border-radius: 14px;
   background-color: #d9a441;
   color: #18181a;
   font-family: 'Barlow Semi Condensed', var(--font-display);
@@ -318,7 +271,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.48);
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
@@ -340,6 +293,7 @@
   margin-top: 1rem;
   padding-top: 0.9rem;
   border-top: 1px solid rgba(170, 164, 151, 0.22);
+  width: min(100%, 42rem);
 }
 
 .pf-contact-drawer-inner {
@@ -354,9 +308,9 @@
   display: inline-flex;
   align-items: center;
   padding: 0.45rem 0.9rem;
-  border-radius: 5px;
+  border-radius: 8px;
   border: 1px solid rgba(217, 164, 65, 0.45);
-  background-color: rgba(44, 42, 99, 0.35);
+  background-color: rgba(44, 42, 99, 0.42);
   color: #f4efdf;
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -400,15 +354,15 @@
   color: #f4efdf;
 }
 
-/* Bottom legal bar inside the Saffron frame */
+/* Balanced bottom legal bar aligned with outer frame */
 .pf-legal-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: clamp(0.45rem, 0.85svh, 0.75rem) clamp(0.35rem, 0.6vw, 0.75rem);
+  padding: clamp(0.45rem, 0.9svh, 0.75rem) 0.15rem clamp(0.4rem, 0.8svh, 0.65rem);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #18181a;
@@ -421,11 +375,11 @@
 .pf-back-top {
   background: none;
   border: 0;
-  padding: 0.2rem 0.35rem;
+  padding: 0.15rem 0.3rem;
   cursor: pointer;
   font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #18181a;
@@ -438,58 +392,45 @@
 
 /* Tablet (768px - 1023px) */
 @media (max-width: 1023px) {
+  .pf-frame {
+    padding: clamp(14px, 2vw, 24px) clamp(14px, 2vw, 24px) clamp(6px, 0.8svh, 10px);
+  }
+
   .pf-panel {
-    padding: 2.25rem 1.75rem 2rem;
+    padding: 3rem 1.75rem 2.25rem;
   }
 
   .pf-stage {
-    padding-top: 2.5rem;
+    padding-top: 2rem;
     padding-inline: 0.25rem;
   }
 
   .pf-portrait-wrap {
-    bottom: -22px;
-    height: clamp(340px, 53svh, 470px);
-  }
-
-  .pf-tech-strip {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 0.85rem;
-  }
-
-  .pf-tech-group--left,
-  .pf-tech-group--right {
-    justify-content: center;
-    padding: 0;
-  }
-
-  .pf-cta-wrap {
-    order: -1;
+    bottom: 0;
+    height: clamp(300px, 44svh, 420px);
   }
 }
 
-/* Mobile (< 768px) */
+/* Mobile (< 768px): proportional outer inset + portrait flush at bottom behind CTA */
 @media (max-width: 767px) {
   .pf-frame {
-    min-height: auto;
-    padding: 20px 10px 0;
-  }
-
-  .pf-top-notch-svg {
-    width: 150px;
-    height: 16px;
+    min-height: 100svh;
+    padding: 12px 12px 6px;
   }
 
   .pf-panel {
-    min-height: auto;
-    border-radius: 16px;
-    padding: 1.75rem 1.15rem 1.75rem;
-    gap: 1.5rem;
+    min-height: clamp(630px, 86svh, 770px);
+    border-radius: 18px;
+    padding: 2.35rem 1rem 1.75rem;
+    justify-content: flex-start;
+    gap: 1.25rem;
   }
 
-  .pf-corner-ledge {
-    display: none;
+  .pf-signature {
+    width: clamp(165px, 46vw, 225px);
+    margin-top: -6px;
+    margin-bottom: -8px;
+    transform: rotate(-12deg);
   }
 
   .pf-headline-line {
@@ -497,70 +438,49 @@
   }
 
   .pf-headline-sans {
-    font-size: clamp(1.75rem, 8.8vw, 2.5rem);
+    font-size: clamp(1.9rem, 9.2vw, 2.7rem);
   }
 
   .pf-headline-serif {
-    font-size: clamp(1.65rem, 8.2vw, 2.35rem);
+    font-size: clamp(1.8rem, 8.6vw, 2.55rem);
   }
 
   .pf-stage {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      'portrait portrait'
-      'left right';
-    gap: 1.25rem 0.75rem;
-    padding: 0;
-  }
-
-  .pf-portrait-wrap {
-    position: relative;
-    left: auto;
-    bottom: auto;
-    transform: none;
-    grid-area: portrait;
-    justify-self: center;
-    height: clamp(230px, 38svh, 300px);
-    width: auto;
-    max-width: 90vw;
+    gap: 1rem 0.5rem;
+    padding: 0.35rem 0 0;
+    flex: 0 0 auto;
+    z-index: 5;
   }
 
   .pf-side-col {
     width: auto;
   }
 
-  .pf-side-col--left {
-    grid-area: left;
-  }
-
-  .pf-side-col--right {
-    grid-area: right;
-  }
-
   .pf-nav-link {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
   }
 
-  .pf-tech-strip {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 0.9rem;
+  .pf-portrait-wrap {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: clamp(245px, 36svh, 320px);
+    width: auto;
+    z-index: 4;
   }
 
-  .pf-tech-group {
-    justify-content: center;
-    gap: 0.65rem 1.1rem;
-  }
-
-  .pf-cta-wrap {
-    order: -1;
+  .pf-bottom-band {
+    margin-top: auto;
+    z-index: 6;
   }
 
   .pf-legal-bar {
     flex-direction: column;
     text-align: center;
-    gap: 0.35rem;
-    padding: 0.75rem 0.25rem;
+    gap: 0.25rem;
+    padding: 0.45rem 0.25rem;
   }
 }
