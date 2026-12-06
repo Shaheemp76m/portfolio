@@ -77,9 +77,7 @@ export function createHeroScrollTimeline(
 
   const heroFadeOutTargets = refs.photoFrame
     ? Array.from(
-        refs.photoFrame.querySelectorAll<HTMLElement>(
-          '.hero-topography-layer, .hero-headline-wrap, .hero-saffron-curve-layer',
-        ),
+        refs.photoFrame.querySelectorAll<HTMLElement>('.hero-headline-wrap'),
       )
     : [];
 
@@ -107,6 +105,20 @@ export function createHeroScrollTimeline(
 
   if (heroFadeOutTargets.length) {
     gsap.set(heroFadeOutTargets, { autoAlpha: 1 });
+  }
+
+  const heroEditorialBg =
+    refs.stage.querySelector<HTMLElement>('.hero-editorial-bg') ?? null;
+
+  const heroCanvasReveal =
+    refs.photoFrame?.querySelector<HTMLElement>('.hero-canvas-reveal') ?? null;
+
+  if (heroEditorialBg) {
+    gsap.set(heroEditorialBg, { autoAlpha: 0 });
+  }
+
+  if (heroCanvasReveal) {
+    gsap.set(heroCanvasReveal, { autoAlpha: 0 });
   }
 
   if (refs.editorialBackdrop) {
@@ -189,6 +201,30 @@ export function createHeroScrollTimeline(
   // =========================================================================
   // 1. Dark Theme Reveal + Face-Focused Crop & Monochrome Portrait Treatment (0.00 -> 0.34)
   // =========================================================================
+  if (heroEditorialBg) {
+    tl.to(
+      heroEditorialBg,
+      {
+        autoAlpha: 1,
+        duration: 0.28,
+        ease: 'power1.out',
+      },
+      0.02,
+    );
+  }
+
+  if (heroCanvasReveal) {
+    tl.to(
+      heroCanvasReveal,
+      {
+        autoAlpha: 1,
+        duration: 0.1,
+        ease: 'power1.out',
+      },
+      0.01,
+    );
+  }
+
   if (refs.editorialBackdrop) {
     tl.to(
       refs.editorialBackdrop,

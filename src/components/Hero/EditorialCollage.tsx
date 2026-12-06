@@ -41,7 +41,6 @@ export function EditorialCollage() {
           backgroundColor: '#f4efdf',
           color: '#242326',
           '--collage-label': '#2c2a63',
-          '--collage-contour': 'rgba(170, 164, 151, 0.32)',
         } as gsap.TweenVars);
         return;
       }
@@ -52,7 +51,6 @@ export function EditorialCollage() {
           backgroundColor: '#1d1e19',
           color: '#f4efdf',
           '--collage-label': '#aaa497',
-          '--collage-contour': 'rgba(170, 164, 151, 0.14)',
         } as gsap.TweenVars);
 
         const getScrollWidth = () =>
@@ -92,7 +90,6 @@ export function EditorialCollage() {
               backgroundColor: '#f4efdf',
               color: '#242326',
               '--collage-label': '#2c2a63',
-              '--collage-contour': 'rgba(170, 164, 151, 0.32)',
               ease: 'power1.inOut',
               duration: 0.34,
             } as gsap.TweenVars,
@@ -131,14 +128,12 @@ export function EditorialCollage() {
           backgroundColor: '#1d1e19',
           color: '#f4efdf',
           '--collage-label': '#aaa497',
-          '--collage-contour': 'rgba(170, 164, 151, 0.16)',
         } as gsap.TweenVars);
 
         gsap.to(section, {
           backgroundColor: '#f4efdf',
           color: '#242326',
           '--collage-label': '#2c2a63',
-          '--collage-contour': 'rgba(170, 164, 151, 0.32)',
           ease: 'none',
           scrollTrigger: {
             trigger: section,
@@ -177,44 +172,6 @@ export function EditorialCollage() {
       id="collage"
       aria-label="Editorial visual archive"
     >
-      {/* Subtle architectural contour lines across the collage backdrop */}
-      <svg
-        className="editorial-collage-contours"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M -60,210 C 260,80 510,370 840,220 C 1140,85 1380,320 1680,190"
-          stroke="var(--collage-contour)"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M 140,860 C 310,560 680,690 890,460 C 1120,210 1350,520 1620,420"
-          stroke="var(--collage-contour)"
-          strokeWidth="1.1"
-        />
-        <ellipse
-          cx="460"
-          cy="520"
-          rx="230"
-          ry="150"
-          transform="rotate(-18 460 520)"
-          stroke="var(--collage-contour)"
-          strokeWidth="1.1"
-        />
-        <ellipse
-          cx="1210"
-          cy="660"
-          rx="260"
-          ry="170"
-          transform="rotate(14 1210 660)"
-          stroke="var(--collage-contour)"
-          strokeWidth="1.1"
-        />
-      </svg>
-
       <div ref={trackRef} className="editorial-collage-track">
         {/* Opening portrait placeholder */}
         <CollagePlaceholder

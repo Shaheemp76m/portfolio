@@ -279,35 +279,6 @@ export function DualProfileSection() {
       id="perspectives"
       aria-label="On System and Off System"
     >
-      {/* Subtle Warm Stone topographic contours */}
-      <svg
-        className="dual-profile-contours"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M 180,-40 C 310,210 120,460 360,720 C 510,880 860,820 1120,940"
-          stroke="rgba(170, 164, 151, 0.3)"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M 1360,-20 C 1220,240 1390,510 1140,760 C 980,920 680,860 520,950"
-          stroke="rgba(170, 164, 151, 0.3)"
-          strokeWidth="1.1"
-        />
-        <ellipse
-          cx="800"
-          cy="450"
-          rx="320"
-          ry="210"
-          transform="rotate(-12 800 450)"
-          stroke="rgba(170, 164, 151, 0.24)"
-          strokeWidth="1.1"
-        />
-      </svg>
-
       {/* Opposing left hardware visual & right unmasked portrait */}
       <div className="dual-profile-portraits">
         <figure className="dual-profile-figure dual-profile-figure--left">
