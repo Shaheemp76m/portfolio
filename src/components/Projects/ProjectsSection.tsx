@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GITHUB_REPOS_URL, SELECTED_PROJECTS, type ProjectEntry } from '../../config/projects';
-import { SITE_CONTENT } from '../../config/site';
+import { SITE_COLORS, SITE_CONTENT } from '../../config/site';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { ProjectCard } from './ProjectCard';
@@ -55,10 +55,16 @@ function splitIntoColumns(
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const introRef = useRef<HTMLParagraphElement>(null);
+  const closingStatementRef = useRef<HTMLParagraphElement>(null);
+  const closingSupportRef = useRef<HTMLParagraphElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useHeadingReveal(headingRef);
+  useHeadingReveal(headingRef, { color: SITE_COLORS.saffron });
+  useHeadingReveal(introRef, { color: SITE_COLORS.saffron, delay: 0.14 });
+  useHeadingReveal(closingStatementRef, { color: SITE_COLORS.saffron });
+  useHeadingReveal(closingSupportRef, { color: SITE_COLORS.saffron, delay: 0.14 });
 
   const [columnCount, setColumnCount] = useState<number>(() =>
     typeof window !== 'undefined' && window.innerWidth >= 1024 ? 4 : 2,
@@ -110,40 +116,7 @@ export function ProjectsSection() {
         );
       });
 
-      const introWrap = section.querySelector<HTMLElement>('.proj-intro-wrap');
-      if (introWrap) {
-        gsap.from(introWrap, {
-          y: 18,
-          opacity: 0,
-          duration: 0.6,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: introWrap,
-            start: 'top 90%',
-            once: true,
-            refreshPriority: -2,
-          },
-        });
-      }
-
-      const closing = section.querySelector<HTMLElement>('.proj-closing');
-      if (closing) {
-        gsap.from(closing.children, {
-          y: 20,
-          opacity: 0,
-          duration: 0.62,
-          stagger: 0.1,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: closing,
-            start: 'top 90%',
-            once: true,
-            refreshPriority: -2,
-          },
-        });
-      }
+      // Header & closing text reveals now handled by unified block-wipe `useHeadingReveal`
     }, sectionRef);
 
     const rafId = requestAnimationFrame(() => {
@@ -173,7 +146,7 @@ export function ProjectsSection() {
           </div>
 
           <div className="proj-intro-wrap">
-            <p className="proj-intro">{SITE_CONTENT.projects.introCopy}</p>
+            <p ref={introRef} className="proj-intro">{SITE_CONTENT.projects.introCopy}</p>
           </div>
         </header>
 
@@ -201,10 +174,10 @@ export function ProjectsSection() {
 
         {/* Closing centered statement + supporting line + compact Saffron CTA */}
         <div className="proj-closing">
-          <p className="proj-closing-statement">
+          <p ref={closingStatementRef} className="proj-closing-statement">
             MORE IDEAS. MORE EXPERIMENTS. MORE TO BUILD.
           </p>
-          <p className="proj-closing-support">
+          <p ref={closingSupportRef} className="proj-closing-support">
             Explore source repositories, system scripts, and ongoing technical work.
           </p>
           <a

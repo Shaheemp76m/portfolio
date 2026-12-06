@@ -2,6 +2,8 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { SIGNATURE_STROKES } from './SignatureOverlay';
 import { buildContactMailtoHref, SOCIAL_LINKS } from '../../config/contact';
+import { SITE_COLORS } from '../../config/site';
+import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const PAGE_LINKS = [
@@ -66,10 +68,13 @@ function buildPanelClipPath(w: number, h: number): string {
  */
 export function PortfolioFooter() {
   const footerRef = useRef<HTMLElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const clipPathRef = useRef<SVGPathElement>(null);
   const reducedMotion = useReducedMotion();
   const mailtoHref = buildContactMailtoHref();
+
+  useHeadingReveal(headlineRef, { color: SITE_COLORS.saffron, start: 'top 92%' });
 
   const configuredSocials = SOCIAL_LINKS.filter(
     (item): item is { id: typeof item.id; label: string; href: string } =>
@@ -121,7 +126,6 @@ export function PortfolioFooter() {
       played = true;
 
       ctx.add(() => {
-        const headlineLines = footer.querySelectorAll<HTMLElement>('.pf-headline-line');
         const signature = footer.querySelector<HTMLElement>('.pf-signature');
         const portrait = footer.querySelector<HTMLElement>('.pf-portrait-img');
         const sideCols = footer.querySelectorAll<HTMLElement>('.pf-side-col');
@@ -131,13 +135,6 @@ export function PortfolioFooter() {
         const tl = gsap.timeline({ defaults: { clearProps: 'transform' } });
         if (signature) {
           tl.from(signature, { y: 10, duration: 0.45, ease: 'power2.out' }, 0);
-        }
-        if (headlineLines.length) {
-          tl.from(
-            headlineLines,
-            { y: 12, stagger: 0.06, duration: 0.5, ease: 'power2.out' },
-            0.04,
-          );
         }
         if (portrait) {
           tl.from(portrait, { y: 16, duration: 0.55, ease: 'power2.out' }, 0.06);
@@ -253,7 +250,7 @@ export function PortfolioFooter() {
                 </svg>
               </div>
 
-              <h2 className="pf-headline">
+              <h2 ref={headlineRef} className="pf-headline">
                 <span className="pf-headline-line">
                   <span className="pf-headline-sans">CURIOUS</span>{' '}
                   <span className="pf-headline-serif">BY NATURE.</span>

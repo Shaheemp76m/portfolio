@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GITHUB_REPOS_URL } from '../../config/projects';
+import { SITE_COLORS } from '../../config/site';
+import { attachImageReveal } from '../../animations/imageReveal';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
@@ -17,10 +19,12 @@ gsap.registerPlugin(ScrollTrigger);
 export function EditorialFeatureSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const copyRef = useRef<HTMLParagraphElement>(null);
   const visorRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useHeadingReveal(headingRef);
+  useHeadingReveal(headingRef, { color: SITE_COLORS.indigo });
+  useHeadingReveal(copyRef, { color: SITE_COLORS.saffron, delay: 0.14 });
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -46,7 +50,7 @@ export function EditorialFeatureSection() {
 
       const frames = gsap.utils.toArray<HTMLElement>('[data-feature-frame]', section);
       const travels = [-36, -64, -28, -52];
-      frames.forEach((frame, idx) => {
+      const frameCleanups = frames.map((frame, idx) => {
         gsap.fromTo(
           frame,
           { y: 18 },
@@ -63,25 +67,16 @@ export function EditorialFeatureSection() {
             },
           },
         );
+        return attachImageReveal(frame, {
+          color: idx % 2 === 0 ? SITE_COLORS.saffron : SITE_COLORS.indigo,
+          delay: idx * 0.08,
+          reducedMotion,
+        });
       });
 
-      const textGroup = section.querySelector<HTMLElement>('.feature-text-stack');
-      if (textGroup) {
-        gsap.from(textGroup.children, {
-          y: 26,
-          opacity: 0,
-          duration: 0.68,
-          stagger: 0.1,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: textGroup,
-            start: 'top 84%',
-            once: true,
-            refreshPriority: -2,
-          },
-        });
-      }
+      return () => {
+        frameCleanups.forEach((fn) => fn());
+      };
     }, sectionRef);
 
     return () => ctx.revert();
@@ -142,7 +137,7 @@ export function EditorialFeatureSection() {
                 <span className="feature-heading-serif">ENGINEERING</span>
               </h2>
 
-              <p className="feature-copy">
+              <p ref={copyRef} className="feature-copy">
                 Exploring how operating systems, networks, and software tooling
                 work beneath the surface — turning low-level curiosity into
                 focused interfaces and dependable everyday workflows.

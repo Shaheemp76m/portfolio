@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SOCIAL_LINKS } from '../../config/contact';
+import { SITE_COLORS } from '../../config/site';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
@@ -54,10 +55,12 @@ const SOCIAL_CARD_LABELS = [
 export function SocialConnectSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const introRef = useRef<HTMLParagraphElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
-  useHeadingReveal(headingRef);
+  useHeadingReveal(headingRef, { color: SITE_COLORS.indigo });
+  useHeadingReveal(introRef, { color: SITE_COLORS.saffron, delay: 0.08 });
 
   const configuredSocials = SOCIAL_LINKS.filter(
     (item): item is { id: typeof item.id; label: string; href: string } =>
@@ -298,7 +301,7 @@ export function SocialConnectSection() {
         </div>
 
         <div className="socials-footer-block">
-          <p className="socials-intro">
+          <p ref={introRef} className="socials-intro">
             Follow builds, code, and experiments online
           </p>
 

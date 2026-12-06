@@ -1,23 +1,32 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SITE_ANIMATIONS } from '../config/site';
+import { SITE_ANIMATIONS, SITE_COLORS } from '../config/site';
 
 gsap.registerPlugin(ScrollTrigger);
 
+export type RevealDirection = 'right' | 'left';
+
 export interface HeadingRevealOptions {
-  /** Optional trigger element if different from heading element */
+  /** Optional trigger element if different from text element */
   triggerEl?: HTMLElement | null;
   /** Respect user reduced-motion preference */
   reducedMotion?: boolean;
   /** Override ScrollTrigger start threshold */
   start?: string;
+  /** Direction the color block sweeps across ('right' = left-to-right uncover, 'left' = right-to-left) */
+  direction?: RevealDirection;
+  /** Solid block color ('#d9a441' Saffron or '#2c2a63' Deep Indigo) */
+  color?: string;
+  /** Initial delay in seconds */
+  delay?: number;
 }
 
 /**
- * One-shot editorial heading reveal matching landonorris.com's AE() system:
- * - Triggers once when entering the viewport (`once: true, scrub: false`)
- * - Completes its timeline independently and NEVER re-hides on reverse scroll
- * - Supports both block-wipe `.climax-row` structures and standard multi-line `h2 > span` headings
+ * Unified editorial block-wipe text reveal system adapted from landonorris.com's `AE()`:
+ * - Wraps each visual line/child with `clipPath` + a solid `.high-line-reveal` color block
+ * - Uncovers text as the color block sweeps across (`duration: 0.6s`, `stagger: 0.15s`)
+ * - Responds cleanly to both downward and upward scrolling (`onEnter`, `onEnterBack`, `onLeaveBack`)
+ * - Respects `prefers-reduced-motion: reduce` with immediate static visibility
  */
 export function attachHeadingReveal(
   headingEl: HTMLElement | null,
@@ -28,6 +37,9 @@ export function attachHeadingReveal(
   const cfg = SITE_ANIMATIONS.headingReveal;
   const triggerTarget = options.triggerEl ?? headingEl;
   const start = options.start ?? cfg.start;
+  const dir: RevealDirection = options.direction ?? 'right';
+  const blockColor = options.color ?? SITE_COLORS.saffron;
+  const delay = options.delay ?? 0;
 
   const climaxRows = gsap.utils.toArray<HTMLElement>('.climax-row', headingEl);
   const isReduced =
@@ -45,10 +57,14 @@ export function attachHeadingReveal(
         gsap.set(blocks, { scaleX: 0, scaleY: 0, autoAlpha: 0 });
       });
     } else {
-      gsap.set(headingEl.children, { clipPath: 'none', y: 0, autoAlpha: 1 });
+      const units = headingEl.children.length > 0 ? Array.from(headingEl.children) : [headingEl];
+      gsap.set(units, { clipPath: 'none', y: 0, autoAlpha: 1 });
+      headingEl.querySelectorAll('.high-line-reveal').forEach((el) => el.remove());
     }
     return () => {};
   }
+
+  const createdBlocks: HTMLElement[] = [];
 
   const ctx = gsap.context(() => {
     if (climaxRows.length > 0) {
@@ -82,7 +98,7 @@ export function attachHeadingReveal(
         }
       });
 
-      const tl = gsap.timeline({ paused: true });
+      const tl = gsap.timeline({ paused: true, delay });
 
       climaxRows.forEach((row, idx) => {
         const text = row.querySelector<HTMLElement>('.climax-row-text');
@@ -127,7 +143,6 @@ export function attachHeadingReveal(
               autoAlpha: 1,
               duration: cfg.duration,
               ease: cfg.ease,
-              clearProps: 'clipPath,transform',
             },
             rowAt + 0.14,
           );
@@ -138,40 +153,73 @@ export function attachHeadingReveal(
         trigger: triggerTarget,
         start,
         end: 'bottom top',
-        once: true,
         onEnter: () => tl.play(),
         onEnterBack: () => tl.play(),
+        onLeaveBack: () => tl.reverse(),
         onRefresh: (self) => {
-          if (self.progress > 0) tl.progress(1);
+          if (self.progress > 0 && self.progress < 1) tl.progress(1);
         },
       });
       return;
     }
 
-    // Standard multi-line editorial heading reveal (e.g. #projects-heading, #feature-heading, #domains-heading, #socials-heading)
-    const lines = Array.from(headingEl.children) as HTMLElement[];
-    if (lines.length === 0) return;
+    // Standard multi-line or single-block editorial wipe (`AE()` style with `.high-line-reveal`)
+    const units =
+      headingEl.children.length > 0
+        ? (Array.from(headingEl.children) as HTMLElement[])
+        : [headingEl];
 
-    gsap.set(lines, {
-      clipPath: 'inset(0% 100% 0% 0%)',
-      y: 14,
-      autoAlpha: 0,
-      willChange: 'clip-path, transform, opacity',
-    });
+    const hiddenClip = dir === 'right' ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)';
+    const shownClip = 'inset(0% 0% 0% 0%)';
+    const sweepOrigin = dir === 'right' ? 'right center' : 'left center';
 
-    const tl = gsap.timeline({ paused: true });
-    lines.forEach((line, idx) => {
+    const tl = gsap.timeline({ paused: true, delay });
+
+    units.forEach((unit, idx) => {
+      // Remove stale overlays if React StrictMode remounts
+      unit.querySelectorAll(':scope > .high-line-reveal').forEach((n) => n.remove());
+
+      const currentPos = window.getComputedStyle(unit).position;
+      if (currentPos === 'static') {
+        unit.style.position = 'relative';
+      }
+
+      const revealBlock = document.createElement('span');
+      revealBlock.className = 'high-line-reveal';
+      revealBlock.setAttribute('aria-hidden', 'true');
+      revealBlock.style.position = 'absolute';
+      revealBlock.style.inset = '0';
+      revealBlock.style.backgroundColor = blockColor;
+      revealBlock.style.transformOrigin = sweepOrigin;
+      revealBlock.style.pointerEvents = 'none';
+      revealBlock.style.zIndex = '5';
+      unit.appendChild(revealBlock);
+      createdBlocks.push(revealBlock);
+
+      gsap.set(unit, {
+        clipPath: hiddenClip,
+        autoAlpha: 1,
+        willChange: 'clip-path',
+      });
+      gsap.set(revealBlock, { scaleX: 1, willChange: 'transform' });
+
+      const lineAt = idx * cfg.stagger;
       tl.to(
-        line,
+        unit,
         {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          y: 0,
-          autoAlpha: 1,
+          clipPath: shownClip,
           duration: cfg.duration,
           ease: cfg.ease,
-          clearProps: 'clipPath,transform,willChange',
         },
-        idx * cfg.stagger,
+        lineAt,
+      ).to(
+        revealBlock,
+        {
+          scaleX: 0,
+          duration: cfg.overlayDuration,
+          ease: cfg.overlayEase,
+        },
+        lineAt + cfg.duration * 0.5,
       );
     });
 
@@ -179,14 +227,17 @@ export function attachHeadingReveal(
       trigger: triggerTarget,
       start,
       end: 'bottom top',
-      once: true,
       onEnter: () => tl.play(),
       onEnterBack: () => tl.play(),
+      onLeaveBack: () => tl.reverse(),
       onRefresh: (self) => {
-        if (self.progress > 0) tl.progress(1);
+        if (self.progress > 0 && self.progress < 1) tl.progress(1);
       },
     });
   }, headingEl);
 
-  return () => ctx.revert();
+  return () => {
+    ctx.revert();
+    createdBlocks.forEach((b) => b.remove());
+  };
 }

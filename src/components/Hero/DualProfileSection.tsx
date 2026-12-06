@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SITE_COLORS, SITE_CONTENT } from '../../config/site';
+import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { SITE_CONTENT } from '../../config/site';
 import unmaskedProfileImg from '../../assets/profile/unmasked-profile.png';
 import maskedProfileImg from '../../assets/profile/masked-profile.png';
 
@@ -15,8 +16,17 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function DualProfileSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const leftHeadingRef = useRef<HTMLHeadingElement>(null);
+  const leftCopyRef = useRef<HTMLParagraphElement>(null);
+  const rightHeadingRef = useRef<HTMLHeadingElement>(null);
+  const rightCopyRef = useRef<HTMLParagraphElement>(null);
   const reducedMotion = useReducedMotion();
   const { left, right } = SITE_CONTENT.dualProfile;
+
+  useHeadingReveal(leftHeadingRef, { triggerRef: sectionRef, direction: 'left', color: SITE_COLORS.indigo });
+  useHeadingReveal(leftCopyRef, { triggerRef: sectionRef, direction: 'left', color: SITE_COLORS.saffron, delay: 0.14 });
+  useHeadingReveal(rightHeadingRef, { triggerRef: sectionRef, direction: 'right', color: SITE_COLORS.saffron, delay: 0.08 });
+  useHeadingReveal(rightCopyRef, { triggerRef: sectionRef, direction: 'right', color: SITE_COLORS.indigo, delay: 0.2 });
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -180,11 +190,11 @@ export function DualProfileSection() {
       {/* Central dual editorial text columns */}
       <div className="dual-profile-center">
         <div className="dual-profile-col dual-profile-col--left">
-          <h2 className="dual-profile-heading">
+          <h2 ref={leftHeadingRef} className="dual-profile-heading">
             <span className="dual-heading-serif">{left.serifWord}</span>
             <span className="dual-heading-sans">{left.sansWord}</span>
           </h2>
-          <p className="dual-profile-copy">{left.description}</p>
+          <p ref={leftCopyRef} className="dual-profile-copy">{left.description}</p>
           <a
             href={left.targetHref}
             className="dual-profile-mark"
@@ -203,11 +213,11 @@ export function DualProfileSection() {
         </div>
 
         <div className="dual-profile-col dual-profile-col--right">
-          <h2 className="dual-profile-heading">
+          <h2 ref={rightHeadingRef} className="dual-profile-heading">
             <span className="dual-heading-serif dual-heading-serif--wide">{right.serifWord}</span>
             <span className="dual-heading-sans">{right.sansWord}</span>
           </h2>
-          <p className="dual-profile-copy">{right.description}</p>
+          <p ref={rightCopyRef} className="dual-profile-copy">{right.description}</p>
           <a
             href={right.targetHref}
             className="dual-profile-mark"
