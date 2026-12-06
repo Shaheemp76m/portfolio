@@ -110,7 +110,7 @@
 }
 
 .feature-heading-serif {
-  font-family: var(--font-serif);
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
   font-weight: 700;
   font-style: italic;
   font-size: clamp(2.85rem, 5.95vw, 5.3rem);
@@ -259,7 +259,7 @@
 }
 
 .domains-heading-serif {
-  font-family: var(--font-serif);
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
   font-weight: 700;
   font-style: italic;
   font-size: clamp(2.25rem, 4.35vw, 4.08rem);
@@ -352,7 +352,7 @@
 }
 
 .domains-marquee-sep {
-  font-family: var(--font-serif);
+  font-family: 'Bodoni Moda', Georgia, serif;
   font-style: italic;
   font-size: clamp(1.4rem, 2.8vw, 2.7rem);
   color: #d9a441;
@@ -414,7 +414,7 @@
 }
 
 .socials-heading-serif {
-  font-family: var(--font-serif);
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
   font-weight: 700;
   font-style: italic;
   font-size: clamp(2.25rem, 4.35vw, 4.08rem);
@@ -467,7 +467,7 @@
 
 .socials-intro {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
   font-size: clamp(1.18rem, 1.7vw, 1.55rem);
   font-weight: 500;
   line-height: 1.25;
