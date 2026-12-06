@@ -121,39 +121,36 @@ export function PortfolioFooter() {
       played = true;
 
       ctx.add(() => {
-        const panel = footer.querySelector<HTMLElement>('.pf-panel');
         const headlineLines = footer.querySelectorAll<HTMLElement>('.pf-headline-line');
         const signature = footer.querySelector<HTMLElement>('.pf-signature');
         const portrait = footer.querySelector<HTMLElement>('.pf-portrait-img');
         const sideCols = footer.querySelectorAll<HTMLElement>('.pf-side-col');
         const ctaWrap = footer.querySelector<HTMLElement>('.pf-cta-wrap');
 
-        const tl = gsap.timeline();
-        if (panel) {
-          tl.from(panel, { y: 18, duration: 0.6, ease: 'power2.out' }, 0);
-        }
+        // Keep content visible at full opacity as user scrolls across the boundary (no ghosted blank state)
+        const tl = gsap.timeline({ defaults: { clearProps: 'transform' } });
         if (signature) {
-          tl.from(signature, { opacity: 0, y: 12, duration: 0.55, ease: 'power2.out' }, 0.08);
+          tl.from(signature, { y: 10, duration: 0.45, ease: 'power2.out' }, 0);
         }
         if (headlineLines.length) {
           tl.from(
             headlineLines,
-            { opacity: 0, y: 20, stagger: 0.09, duration: 0.6, ease: 'power2.out' },
-            0.12,
+            { y: 12, stagger: 0.06, duration: 0.5, ease: 'power2.out' },
+            0.04,
           );
         }
         if (portrait) {
-          tl.from(portrait, { opacity: 0, y: 30, duration: 0.75, ease: 'power2.out' }, 0.16);
+          tl.from(portrait, { y: 16, duration: 0.55, ease: 'power2.out' }, 0.06);
         }
         if (sideCols.length) {
           tl.from(
             sideCols,
-            { opacity: 0, y: 16, stagger: 0.07, duration: 0.55, ease: 'power2.out' },
-            0.24,
+            { y: 10, stagger: 0.05, duration: 0.45, ease: 'power2.out' },
+            0.08,
           );
         }
         if (ctaWrap) {
-          tl.from(ctaWrap, { opacity: 0, y: 14, duration: 0.5, ease: 'power2.out' }, 0.3);
+          tl.from(ctaWrap, { y: 8, duration: 0.4, ease: 'power2.out' }, 0.12);
         }
       });
     };

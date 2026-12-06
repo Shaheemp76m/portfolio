@@ -12,29 +12,33 @@
   overflow: visible;
 }
 
-/* Smooth overhead/ambient radial glow behind the footer card with zero top seam */
+/* Seamless upward-sweeping bowl halo matching reference (`circle farthest-corner at 50% -185%`) */
 .pf-outer-gradient {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image: radial-gradient(
-    ellipse 140% 88% at 50% 106%,
-    var(--color-saffron-deep) 0%,
-    rgba(217, 164, 65, 0.88) 42%,
-    rgba(217, 164, 65, 0.34) 64%,
-    rgba(217, 164, 65, 0) 82%
-  );
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%);
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%);
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--color-warm-ivory) 0%,
+      rgba(244, 239, 223, 0) 3.5%
+    ),
+    radial-gradient(
+      circle farthest-corner at 50% -185%,
+      rgba(217, 164, 65, 0) 64%,
+      rgba(226, 178, 76, 0.42) 72%,
+      rgba(217, 164, 65, 0.9) 82%,
+      var(--color-saffron-deep) 95%
+    );
 }
 
-/* Upper gradient runway matching `.spacer._14rem` so outer amber frames the top smoothly */
+/* Upper gradient runway matching `.spacer._14rem` so outer amber frames the top corners & crown smoothly */
 .pf-top-runway {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: clamp(32px, 6svh, 76px);
+  height: clamp(56px, 10.5vw, 155px);
   pointer-events: none;
 }
 
@@ -388,12 +392,7 @@
 /* Mobile (< 768px): links cleanly above bottom portrait, legal bar below panel */
 @media (max-width: 767px) {
   .pf-top-runway {
-    height: clamp(20px, 3.5svh, 36px);
-  }
-
-  .pf-outer-gradient {
-    background-image:
-      radial-gradient(circle at 50% -185%, rgba(217, 164, 65, 0) 58%, rgba(217, 164, 65, 0.94) 76%, #c98f2d 92%);
+    height: clamp(40px, 9vw, 72px);
   }
 
   .pf-frame {
