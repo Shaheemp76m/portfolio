@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SOCIAL_LINKS } from '../../config/contact';
@@ -6,6 +6,19 @@ import { SITE_COLORS } from '../../config/site';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
+import maskIcon from '../../assets/socials/icon-mask.png';
+import coffeeIcon from '../../assets/socials/icon-coffee.png';
+import asteriskIcon from '../../assets/socials/icon-asterisk.png';
+import androidIcon from '../../assets/socials/icon-android.png';
+import linuxIcon from '../../assets/socials/icon-linux.png';
+
+const SOCIALS_MARK_ICONS = [
+  { src: maskIcon, alt: 'Hacker mask halftone emblem' },
+  { src: coffeeIcon, alt: 'Coffee cup halftone emblem' },
+  { src: asteriskIcon, alt: 'Asterisk starburst halftone emblem' },
+  { src: androidIcon, alt: 'Android mascot halftone emblem' },
+  { src: linuxIcon, alt: 'Linux Tux penguin halftone emblem' },
+] as const;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -58,6 +71,18 @@ export function SocialConnectSection() {
   const introRef = useRef<HTMLParagraphElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+  const [activeMarkIdx, setActiveMarkIdx] = useState(0);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setActiveMarkIdx(0);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setActiveMarkIdx((prev) => (prev + 1) % SOCIALS_MARK_ICONS.length);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, [reducedMotion]);
 
   useHeadingReveal(headingRef, { color: SITE_COLORS.indigo });
   useHeadingReveal(introRef, { color: SITE_COLORS.saffron, delay: 0.08 });
@@ -295,19 +320,18 @@ export function SocialConnectSection() {
       aria-labelledby="socials-heading"
     >
       <div className="socials-inner">
-        <div className="socials-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect
-              x="1.5"
-              y="1.5"
-              width="33"
-              height="25"
-              rx="6"
-              stroke="currentColor"
-              strokeWidth="1.6"
+        <div className="socials-mark">
+          {SOCIALS_MARK_ICONS.map((icon, idx) => (
+            <img
+              key={icon.alt}
+              src={icon.src}
+              alt={idx === activeMarkIdx ? icon.alt : ''}
+              aria-hidden={idx === activeMarkIdx ? undefined : true}
+              className={`socials-mark-img ${idx === activeMarkIdx ? 'is-active' : ''}`}
+              decoding="async"
+              draggable={false}
             />
-            <circle cx="18" cy="14" r="4.5" stroke="#D9A441" strokeWidth="1.6" />
-          </svg>
+          ))}
         </div>
 
         <h2 ref={headingRef} id="socials-heading" className="socials-heading">
