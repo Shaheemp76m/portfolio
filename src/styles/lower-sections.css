@@ -390,10 +390,30 @@
 }
 
 .socials-mark {
-  width: 34px;
-  height: 26px;
-  color: #242326;
-  margin-bottom: 1.25rem;
+  position: relative;
+  width: clamp(44px, 4.2vw, 58px);
+  height: clamp(44px, 4.2vw, 58px);
+  margin-bottom: clamp(1rem, 1.8vw, 1.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.socials-mark-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.24s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.socials-mark-img.is-active {
+  opacity: 1;
 }
 
 .socials-heading {
