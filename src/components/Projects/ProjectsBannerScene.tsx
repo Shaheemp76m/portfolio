@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
+import workspaceBannerImg from '../../assets/projects/workspace-banner.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,9 +50,13 @@ export function ProjectsBannerScene() {
       aria-label="Projects visual transition scene"
     >
       <div ref={mediaRef} className="proj-banner-scene-media">
-        <CheckerboardPlaceholder
-          cellSize={32}
-          label="Full-width project banner placeholder"
+        <img
+          src={workspaceBannerImg}
+          alt="Laptop displaying Python notebook code beside two coffee cups on a dark table"
+          className="proj-banner-scene-img"
+          loading="lazy"
+          decoding="async"
+          draggable={false}
         />
       </div>
     </div>

@@ -5,12 +5,18 @@ import { SOCIAL_LINKS } from '../../config/contact';
 import { SITE_COLORS } from '../../config/site';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
 import maskIcon from '../../assets/socials/icon-mask.png';
 import coffeeIcon from '../../assets/socials/icon-coffee.png';
 import asteriskIcon from '../../assets/socials/icon-asterisk.png';
 import androidIcon from '../../assets/socials/icon-android.png';
 import linuxIcon from '../../assets/socials/icon-linux.png';
+import socialBurpImg from '../../assets/socials/social-card-01-burp.jpg';
+import socialTerminalImg from '../../assets/socials/social-card-02-terminal.jpg';
+import socialOsintImg from '../../assets/socials/social-card-03-osint.jpg';
+import socialGraphCodeImg from '../../assets/socials/social-card-04-graph-code.jpg';
+import socialPeaceIdeImg from '../../assets/socials/social-card-05-peace-ide.jpg';
+import socialArduinoImg from '../../assets/socials/social-card-06-arduino.jpg';
+import socialTalkImg from '../../assets/socials/social-card-07-talk.jpg';
 
 const SOCIALS_MARK_ICONS = [
   { src: maskIcon, alt: 'Hacker mask halftone emblem' },
@@ -50,14 +56,42 @@ const COMPACT_FAN: readonly CardPose[] = [
   { scale: 0.78, rotation: 19, xPercent: 112, y: 48, zIndex: 1 },
 ];
 
-const SOCIAL_CARD_LABELS = [
-  'Field log 01 placeholder',
-  'System snapshot 02 placeholder',
-  'Workspace snapshot 03 placeholder',
-  'Featured spotlight 04 placeholder',
-  'Build snippet 05 placeholder',
-  'Experiment feed 06 placeholder',
-  'Archive card 07 placeholder',
+const SOCIAL_CARD_ITEMS = [
+  {
+    src: socialBurpImg,
+    alt: 'Burp Suite HTTP proxy and intercepted request inspection',
+    objectPosition: 'center center',
+  },
+  {
+    src: socialTerminalImg,
+    alt: 'Linux terminal session on dual monitors',
+    objectPosition: 'center center',
+  },
+  {
+    src: socialOsintImg,
+    alt: 'Security & OSINT CLI tool running alongside Python code',
+    objectPosition: 'center center',
+  },
+  {
+    src: socialGraphCodeImg,
+    alt: 'Obsidian knowledge graph next to Python automation script',
+    objectPosition: 'center center',
+  },
+  {
+    src: socialPeaceIdeImg,
+    alt: 'Backlit laptop displaying IDE source code in dark workspace',
+    objectPosition: 'center center',
+  },
+  {
+    src: socialArduinoImg,
+    alt: 'Arduino Uno hardware setup with VS Code React workspace',
+    objectPosition: 'center 55%',
+  },
+  {
+    src: socialTalkImg,
+    alt: 'Live systems topology graph displayed during tech presentation',
+    objectPosition: 'center 42%',
+  },
 ] as const;
 
 /**
@@ -339,21 +373,29 @@ export function SocialConnectSection() {
           <span className="socials-heading-serif">ON SOCIALS</span>
         </h2>
 
-        {/* Interactive overlapping 7-card fanned placeholder stage */}
+        {/* Interactive overlapping 7-card fanned photo stage */}
         <div
           ref={wrapRef}
           className="socials-fan-stage"
-          aria-label="Social highlight placeholder cards"
+          aria-label="Social highlight gallery cards"
         >
-          {SOCIAL_CARD_LABELS.map((label, idx) => (
+          {SOCIAL_CARD_ITEMS.map((item, idx) => (
             <div
-              key={label}
+              key={item.alt}
               data-social-card
               tabIndex={0}
               className={`socials-fan-card ${idx === 3 ? 'socials-fan-card--center' : ''}`}
             >
               <div data-social-mask className="socials-card-mask" style={{ width: '100%', height: '100%' }}>
-                <CheckerboardPlaceholder cellSize={18} label={label} />
+                <img
+                  src={item.src}
+                  alt={item.alt}
+                  className="socials-card-img"
+                  style={{ objectPosition: item.objectPosition }}
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                />
               </div>
             </div>
           ))}
