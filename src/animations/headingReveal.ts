@@ -9,6 +9,8 @@ export type RevealDirection = 'right' | 'left';
 export interface HeadingRevealOptions {
   /** Optional trigger element if different from text element */
   triggerEl?: HTMLElement | null;
+  /** Horizontal scroll timeline when trigger lives inside a pinned horizontal track */
+  containerAnimation?: gsap.core.Animation;
   /** Respect user reduced-motion preference */
   reducedMotion?: boolean;
   /** Override ScrollTrigger start threshold */
@@ -151,14 +153,12 @@ export function attachHeadingReveal(
 
       ScrollTrigger.create({
         trigger: triggerTarget,
+        containerAnimation: options.containerAnimation,
         start,
-        end: 'bottom top',
+        end: options.containerAnimation ? 'right left' : 'bottom top',
         onEnter: () => tl.play(),
         onEnterBack: () => tl.play(),
         onLeaveBack: () => tl.reverse(),
-        onRefresh: (self) => {
-          if (self.progress > 0 && self.progress < 1) tl.progress(1);
-        },
       });
       return;
     }
@@ -225,14 +225,12 @@ export function attachHeadingReveal(
 
     ScrollTrigger.create({
       trigger: triggerTarget,
+      containerAnimation: options.containerAnimation,
       start,
-      end: 'bottom top',
+      end: options.containerAnimation ? 'right left' : 'bottom top',
       onEnter: () => tl.play(),
       onEnterBack: () => tl.play(),
       onLeaveBack: () => tl.reverse(),
-      onRefresh: (self) => {
-        if (self.progress > 0 && self.progress < 1) tl.progress(1);
-      },
     });
   }, headingEl);
 
