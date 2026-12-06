@@ -186,13 +186,9 @@ export function SocialConnectSection() {
       ScrollTrigger.create({
         trigger: wrap,
         start: 'top 86%',
-        end: 'bottom top',
+        once: true,
         onEnter: () => tl.play(),
         onEnterBack: () => tl.play(),
-        onLeaveBack: () => {
-          interactiveReady = false;
-          tl.reverse();
-        },
       });
     }, sectionRef);
 

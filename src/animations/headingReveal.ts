@@ -8,7 +8,7 @@ export interface HeadingRevealOptions {
   triggerEl?: HTMLElement | null;
   /** Respect user reduced-motion preference */
   reducedMotion?: boolean;
-  /** IntersectionObserver rootMargin (default triggers only as element approaches visible area) */
+  /** IntersectionObserver rootMargin (default triggers right as element enters viewport) */
   rootMargin?: string;
   /** IntersectionObserver visibility threshold */
   threshold?: number;
@@ -20,12 +20,64 @@ export interface HeadingRevealOptions {
   delay?: number;
 }
 
+interface PendingReveal {
+  observeTarget: HTMLElement;
+  trigger: (instant?: boolean) => void;
+}
+
+const pendingReveals = new Set<PendingReveal>();
+let listenersAttached = false;
+let rafScheduled = false;
+
+function evaluatePendingReveals() {
+  rafScheduled = false;
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  const vw = window.innerWidth || document.documentElement.clientWidth;
+
+  for (const item of Array.from(pendingReveals)) {
+    const rect = item.observeTarget.getBoundingClientRect();
+    // Skip elements still genuinely off-screen to the right (e.g. horizontal collage track)
+    if (rect.left > vw * 1.02) continue;
+
+    // Element is currently in viewport trigger band OR already scrolled past above viewport
+    if (rect.bottom < 0) {
+      item.trigger(true);
+    } else if (rect.top <= vh * 0.96 && rect.right >= 0) {
+      item.trigger(false);
+    }
+  }
+}
+
+function scheduleCheck() {
+  if (rafScheduled || pendingReveals.size === 0) return;
+  rafScheduled = true;
+  requestAnimationFrame(evaluatePendingReveals);
+}
+
+function registerPending(item: PendingReveal) {
+  pendingReveals.add(item);
+  if (!listenersAttached && typeof window !== 'undefined') {
+    listenersAttached = true;
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+  }
+}
+
+function unregisterPending(item: PendingReveal) {
+  pendingReveals.delete(item);
+  if (pendingReveals.size === 0 && listenersAttached && typeof window !== 'undefined') {
+    listenersAttached = false;
+    window.removeEventListener('scroll', scheduleCheck);
+    window.removeEventListener('resize', scheduleCheck);
+  }
+}
+
 /**
- * One-time viewport-triggered editorial block-wipe text reveal:
- * - Uses native `IntersectionObserver` on each individual text element (`observer.disconnect()` after reveal)
- * - Runs GSAP block-wipe timeline independently of scroll speed and stays permanently visible once revealed
- * - Never replays or re-hides on reverse scroll
- * - Respects `prefers-reduced-motion: reduce` with immediate static visibility
+ * Fail-safe one-time viewport-triggered editorial block-wipe text reveal:
+ * - Primary trigger: native `IntersectionObserver` per text element (`observer.disconnect()` after reveal)
+ * - Secondary safety net: single shared passive scroll/resize rAF check so fast wheel flicks or
+ *   anchor jumps NEVER leave text stuck hidden after passing it
+ * - Completion cleanup: clears `clipPath` and removes `.high-line-reveal` overlays so revealed text stays 100% visible
  */
 export function attachHeadingReveal(
   headingEl: HTMLElement | null,
@@ -35,8 +87,8 @@ export function attachHeadingReveal(
 
   const cfg = SITE_ANIMATIONS.headingReveal;
   const observeTarget = options.triggerEl ?? headingEl;
-  const rootMargin = options.rootMargin ?? '0px 0px -8% 0px';
-  const threshold = options.threshold ?? 0.12;
+  const rootMargin = options.rootMargin ?? '0px 0px -4% 0px';
+  const threshold = options.threshold ?? 0.05;
   const dir: RevealDirection = options.direction ?? 'right';
   const blockColor = options.color ?? SITE_COLORS.saffron;
   const delay = options.delay ?? 0;
@@ -47,29 +99,37 @@ export function attachHeadingReveal(
     (typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  // Immediately show everything when reduced-motion is preferred
-  if (isReduced) {
+  const finalizeStatic = () => {
     if (climaxRows.length > 0) {
       climaxRows.forEach((row) => {
         const text = row.querySelector<HTMLElement>('.climax-row-text');
         const blocks = row.querySelectorAll<HTMLElement>('.climax-row-block');
-        if (text) gsap.set(text, { clipPath: 'none', y: 0, autoAlpha: 1 });
+        if (text) gsap.set(text, { clearProps: 'clipPath,transform,willChange', autoAlpha: 1 });
         gsap.set(blocks, { scaleX: 0, scaleY: 0, autoAlpha: 0 });
       });
     } else {
       const units = headingEl.children.length > 0 ? Array.from(headingEl.children) : [headingEl];
-      gsap.set(units, { clipPath: 'none', y: 0, autoAlpha: 1 });
+      gsap.set(units, { clearProps: 'clipPath,transform,willChange', autoAlpha: 1 });
       headingEl.querySelectorAll('.high-line-reveal').forEach((el) => el.remove());
     }
+  };
+
+  if (isReduced) {
+    finalizeStatic();
     return () => {};
   }
 
   const createdBlocks: HTMLElement[] = [];
   let observer: IntersectionObserver | null = null;
+  let pendingItem: PendingReveal | null = null;
   let hasRevealed = false;
 
   const ctx = gsap.context(() => {
-    const tl = gsap.timeline({ paused: true, delay });
+    const tl = gsap.timeline({
+      paused: true,
+      delay,
+      onComplete: finalizeStatic,
+    });
 
     if (climaxRows.length > 0) {
       climaxRows.forEach((row) => {
@@ -151,7 +211,6 @@ export function attachHeadingReveal(
         }
       });
     } else {
-      // Multi-line or single-block editorial wipe (`AE()` style with `.high-line-reveal`)
       const units =
         headingEl.children.length > 0
           ? (Array.from(headingEl.children) as HTMLElement[])
@@ -209,8 +268,26 @@ export function attachHeadingReveal(
       });
     }
 
+    const triggerReveal = (instant = false) => {
+      if (hasRevealed) return;
+      hasRevealed = true;
+      if (pendingItem) unregisterPending(pendingItem);
+      observer?.unobserve(observeTarget);
+      observer?.disconnect();
+      observer = null;
+      if (instant) {
+        tl.progress(1);
+        finalizeStatic();
+      } else {
+        tl.play();
+      }
+    };
+
+    pendingItem = { observeTarget, trigger: triggerReveal };
+    registerPending(pendingItem);
+
     if (typeof IntersectionObserver === 'undefined') {
-      tl.progress(1);
+      triggerReveal(true);
       return;
     }
 
@@ -219,11 +296,7 @@ export function attachHeadingReveal(
         if (hasRevealed) return;
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            hasRevealed = true;
-            tl.play();
-            observer?.unobserve(observeTarget);
-            observer?.disconnect();
-            observer = null;
+            triggerReveal(false);
             break;
           }
         }
@@ -232,9 +305,12 @@ export function attachHeadingReveal(
     );
 
     observer.observe(observeTarget);
+    // Run one immediate check in case element is already visible or scrolled past on mount
+    scheduleCheck();
   }, headingEl);
 
   return () => {
+    if (pendingItem) unregisterPending(pendingItem);
     observer?.disconnect();
     observer = null;
     ctx.revert();
