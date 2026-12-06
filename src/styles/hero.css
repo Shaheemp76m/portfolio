@@ -345,24 +345,24 @@
 }
 
 .editorial-climax-emblem {
-  display: inline-flex;
-  flex-direction: column;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 0.5rem;
-  margin-bottom: clamp(1.75rem, 3.8vw, 3.25rem);
+  margin-inline: auto;
+  margin-bottom: clamp(1.25rem, 2.8vw, 2.25rem);
 }
 
-.editorial-climax-crest {
-  width: 40px;
-  height: 24px;
-}
-
-.editorial-climax-eyebrow {
-  font-family: var(--font-mono);
-  font-size: clamp(0.66rem, 0.85vw, 0.78rem);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #aaa497;
+.editorial-climax-crest-img {
+  display: block;
+  width: clamp(230px, 24vw, 350px);
+  height: auto;
+  aspect-ratio: 1448 / 1086;
+  object-fit: contain;
+  margin-top: -6.5%;
+  margin-bottom: -6.5%;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 
 .editorial-climax-bar {
