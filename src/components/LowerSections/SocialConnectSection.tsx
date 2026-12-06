@@ -80,7 +80,7 @@ export function SocialConnectSection() {
     }
     const id = window.setInterval(() => {
       setActiveMarkIdx((prev) => (prev + 1) % SOCIALS_MARK_ICONS.length);
-    }, 1800);
+    }, 650);
     return () => window.clearInterval(id);
   }, [reducedMotion]);
 
