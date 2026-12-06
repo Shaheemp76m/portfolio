@@ -1,0 +1,323 @@
+import { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SOCIAL_LINKS } from '../../config/contact';
+import { useHeadingReveal } from '../../hooks/useHeadingReveal';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
+
+gsap.registerPlugin(ScrollTrigger);
+
+interface CardPose {
+  scale: number;
+  rotation: number;
+  xPercent: number;
+  y: number;
+  zIndex: number;
+}
+
+const DESKTOP_FAN: readonly CardPose[] = [
+  { scale: 0.78, rotation: -21, xPercent: -175, y: 74, zIndex: 1 },
+  { scale: 0.85, rotation: -14, xPercent: -126, y: 42, zIndex: 2 },
+  { scale: 0.935, rotation: -7, xPercent: -66, y: 14, zIndex: 3 },
+  { scale: 1, rotation: 0, xPercent: 0, y: 0, zIndex: 10 },
+  { scale: 0.935, rotation: 7, xPercent: 66, y: 14, zIndex: 3 },
+  { scale: 0.85, rotation: 14, xPercent: 126, y: 42, zIndex: 2 },
+  { scale: 0.78, rotation: 21, xPercent: 175, y: 74, zIndex: 1 },
+];
+
+const COMPACT_FAN: readonly CardPose[] = [
+  { scale: 0.78, rotation: -19, xPercent: -112, y: 48, zIndex: 1 },
+  { scale: 0.85, rotation: -13, xPercent: -78, y: 26, zIndex: 2 },
+  { scale: 0.935, rotation: -6, xPercent: -40, y: 9, zIndex: 3 },
+  { scale: 1, rotation: 0, xPercent: 0, y: 0, zIndex: 10 },
+  { scale: 0.935, rotation: 6, xPercent: 40, y: 9, zIndex: 3 },
+  { scale: 0.85, rotation: 13, xPercent: 78, y: 26, zIndex: 2 },
+  { scale: 0.78, rotation: 19, xPercent: 112, y: 48, zIndex: 1 },
+];
+
+const SOCIAL_CARD_LABELS = [
+  'Field log 01 placeholder',
+  'System snapshot 02 placeholder',
+  'Workspace snapshot 03 placeholder',
+  'Featured spotlight 04 placeholder',
+  'Build snippet 05 placeholder',
+  'Experiment feed 06 placeholder',
+  'Archive card 07 placeholder',
+] as const;
+
+/**
+ * Social / Connect section inspired by the interactive 7-card fanned deck:
+ * scroll-triggered elastic spread from stacked stack into symmetric arch,
+ * interactive card elevation on hover/focus, and configured-only social links.
+ */
+export function SocialConnectSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+
+  useHeadingReveal(headingRef);
+
+  const configuredSocials = SOCIAL_LINKS.filter(
+    (item): item is { id: typeof item.id; label: string; href: string } =>
+      Boolean(item.href),
+  );
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+
+    const cards = gsap.utils.toArray<HTMLElement>('[data-social-card]', wrap);
+    if (!cards.length) return;
+
+    const getProfile = () =>
+      window.innerWidth >= 1024 ? DESKTOP_FAN : COMPACT_FAN;
+
+    cards.forEach((card, idx) => {
+      const pose = getProfile()[idx];
+      card.style.zIndex = String(pose.zIndex);
+    });
+
+    if (reducedMotion) {
+      const profile = getProfile();
+      cards.forEach((card, idx) => {
+        const pose = profile[idx];
+        gsap.set(card, {
+          xPercent: pose.xPercent,
+          y: pose.y,
+          scale: pose.scale,
+          rotation: pose.rotation,
+          opacity: 1,
+        });
+      });
+      return;
+    }
+
+    let interactiveReady = false;
+    let resetTimer: number | null = null;
+    let activeIndex: number | null = null;
+
+    const ctx = gsap.context(() => {
+      const profile = getProfile();
+      gsap.set(cards, {
+        xPercent: 0,
+        y: 96,
+        scale: 0.92,
+        rotation: 0,
+        transformOrigin: 'center center',
+        opacity: 1,
+      });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: wrap,
+          start: 'top 86%',
+          once: true,
+          refreshPriority: -2,
+        },
+        onComplete: () => {
+          interactiveReady = true;
+        },
+      });
+
+      tl.to(cards, {
+        y: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        stagger: { amount: 0.35, from: 'end' },
+      }).to(
+        cards,
+        {
+          xPercent: (i: number) => profile[i].xPercent,
+          y: (i: number) => profile[i].y,
+          scale: (i: number) => profile[i].scale,
+          rotation: (i: number) => profile[i].rotation,
+          duration: 1.05,
+          ease: 'elastic.out(1, 0.78)',
+          stagger: { amount: 0.16, from: 'center' },
+        },
+        '-=0.3',
+      );
+    }, sectionRef);
+
+    const spreadForCard = (targetIdx: number) => {
+      if (!interactiveReady) return;
+      const profile = getProfile();
+      const center = Math.floor(cards.length / 2);
+
+      cards.forEach((card, idx) => {
+        const base = profile[idx];
+        const dist = Math.abs(idx - targetIdx);
+        const factor = Math.max(0.25, 1 - Math.abs(idx - center) / center);
+
+        if (idx === targetIdx) {
+          gsap.to(card, {
+            xPercent: base.xPercent,
+            y: base.y - 26,
+            scale: base.scale * 1.08,
+            rotation: base.rotation,
+            duration: 0.45,
+            ease: 'elastic.out(1, 0.75)',
+            overwrite: 'auto',
+          });
+        } else {
+          const dir = idx < targetIdx ? -1 : 1;
+          const push = dir * (22 * factor * (1 + 0.18 * Math.max(0, 3 - dist)));
+          const rotTilt = dir * (2.6 / (dist + 1));
+          gsap.to(card, {
+            xPercent: base.xPercent + push,
+            y: base.y,
+            scale: base.scale,
+            rotation: base.rotation + rotTilt,
+            duration: 0.45,
+            ease: 'elastic.out(1, 0.75)',
+            overwrite: 'auto',
+          });
+        }
+      });
+    };
+
+    const restoreFan = () => {
+      if (!interactiveReady) return;
+      const profile = getProfile();
+      cards.forEach((card, idx) => {
+        const base = profile[idx];
+        gsap.to(card, {
+          xPercent: base.xPercent,
+          y: base.y,
+          scale: base.scale,
+          rotation: base.rotation,
+          duration: 0.48,
+          ease: 'elastic.out(1, 0.75)',
+          overwrite: 'auto',
+        });
+      });
+    };
+
+    const listeners: Array<() => void> = [];
+    cards.forEach((card, idx) => {
+      const onEnter = () => {
+        if (resetTimer !== null) {
+          window.clearTimeout(resetTimer);
+          resetTimer = null;
+        }
+        activeIndex = idx;
+        spreadForCard(idx);
+      };
+      const onLeave = () => {
+        if (activeIndex === idx) {
+          resetTimer = window.setTimeout(() => {
+            if (activeIndex === idx) {
+              activeIndex = null;
+              restoreFan();
+            }
+          }, 50);
+        }
+      };
+      card.addEventListener('mouseenter', onEnter);
+      card.addEventListener('mouseleave', onLeave);
+      card.addEventListener('focus', onEnter);
+      card.addEventListener('blur', onLeave);
+      listeners.push(() => {
+        card.removeEventListener('mouseenter', onEnter);
+        card.removeEventListener('mouseleave', onLeave);
+        card.removeEventListener('focus', onEnter);
+        card.removeEventListener('blur', onLeave);
+      });
+    });
+
+    const onResize = () => {
+      if (activeIndex === null) {
+        const profile = getProfile();
+        cards.forEach((card, idx) => {
+          const base = profile[idx];
+          gsap.set(card, {
+            xPercent: base.xPercent,
+            y: base.y,
+            scale: base.scale,
+            rotation: base.rotation,
+          });
+        });
+      }
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      if (resetTimer !== null) window.clearTimeout(resetTimer);
+      window.removeEventListener('resize', onResize);
+      listeners.forEach((fn) => fn());
+      ctx.revert();
+    };
+  }, [reducedMotion]);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="socials"
+      className="socials-section"
+      aria-labelledby="socials-heading"
+    >
+      <div className="socials-inner">
+        <div className="socials-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect
+              x="1.5"
+              y="1.5"
+              width="33"
+              height="25"
+              rx="6"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            />
+            <circle cx="18" cy="14" r="4.5" stroke="#D9A441" strokeWidth="1.6" />
+          </svg>
+        </div>
+
+        <h2 ref={headingRef} id="socials-heading" className="socials-heading">
+          <span className="socials-heading-sans">STAY UPDATED</span>
+          <span className="socials-heading-serif">ON SOCIALS</span>
+        </h2>
+
+        {/* Interactive overlapping 7-card fanned placeholder stage */}
+        <div
+          ref={wrapRef}
+          className="socials-fan-stage"
+          aria-label="Social highlight placeholder cards"
+        >
+          {SOCIAL_CARD_LABELS.map((label, idx) => (
+            <div
+              key={label}
+              data-social-card
+              tabIndex={0}
+              className={`socials-fan-card ${idx === 3 ? 'socials-fan-card--center' : ''}`}
+            >
+              <CheckerboardPlaceholder cellSize={18} label={label} />
+            </div>
+          ))}
+        </div>
+
+        <div className="socials-footer-block">
+          <p className="socials-intro">
+            Follow builds, code, and experiments online
+          </p>
+
+          <ul className="socials-links-row">
+            {configuredSocials.map((item) => (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="socials-link"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}

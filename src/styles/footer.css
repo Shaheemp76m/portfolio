@@ -8,18 +8,25 @@
 .pf-footer {
   position: relative;
   width: 100%;
-  background-color: #f4efdf;
+  background-color: var(--color-warm-ivory);
   overflow: visible;
 }
 
-/* Overhead radial gradient layer spanning the entire footer section behind the card */
+/* Smooth overhead/ambient radial glow behind the footer card with zero top seam */
 .pf-outer-gradient {
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
-  background-image:
-    radial-gradient(circle at 50% -185%, rgba(217, 164, 65, 0) 64%, rgba(217, 164, 65, 0.92) 78%, #c98f2d 92%);
+  background-image: radial-gradient(
+    ellipse 140% 88% at 50% 106%,
+    var(--color-saffron-deep) 0%,
+    rgba(217, 164, 65, 0.88) 42%,
+    rgba(217, 164, 65, 0.34) 64%,
+    rgba(217, 164, 65, 0) 82%
+  );
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%);
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 18%, #000 36%);
 }
 
 /* Upper gradient runway matching `.spacer._14rem` so outer amber frames the top smoothly */

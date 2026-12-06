@@ -31,7 +31,7 @@ export const SOCIAL_LINKS: readonly SocialLinkConfig[] = [
   {
     id: 'linkedin',
     label: 'LINKEDIN',
-    href: 'https://www.linkedin.com/in/shaheem-muhammed-p-b4b298270F',
+    href: 'https://www.linkedin.com/in/shaheem-muhammed-p-b4b298270',
   },
   {
     id: 'instagram',

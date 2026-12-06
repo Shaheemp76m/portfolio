@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { SITE_CONTENT } from '../../config/site';
 import unmaskedProfileImg from '../../assets/profile/unmasked-profile.png';
 import maskedProfileImg from '../../assets/profile/masked-profile.png';
 
@@ -15,6 +16,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function DualProfileSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
+  const { left, right } = SITE_CONTENT.dualProfile;
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -179,44 +181,48 @@ export function DualProfileSection() {
       <div className="dual-profile-center">
         <div className="dual-profile-col dual-profile-col--left">
           <h2 className="dual-profile-heading">
-            <span className="dual-heading-serif">ON</span>
-            <span className="dual-heading-sans">SYSTEMS</span>
+            <span className="dual-heading-serif">{left.serifWord}</span>
+            <span className="dual-heading-sans">{left.sansWord}</span>
           </h2>
-          <p className="dual-profile-copy">
-            Understanding how technology works beneath the surface.
-          </p>
-          <span className="dual-profile-mark" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <p className="dual-profile-copy">{left.description}</p>
+          <a
+            href={left.targetHref}
+            className="dual-profile-mark"
+            aria-label={left.ariaLabel}
+          >
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path
                 d="M11.5 11.5L4.5 4.5M4.5 4.5H10M4.5 4.5V10"
                 stroke="#242326"
-                strokeWidth="1.6"
+                strokeWidth="1.65"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-          </span>
+          </a>
         </div>
 
         <div className="dual-profile-col dual-profile-col--right">
           <h2 className="dual-profile-heading">
-            <span className="dual-heading-serif dual-heading-serif--wide">BEYOND THE</span>
-            <span className="dual-heading-sans">SURFACE</span>
+            <span className="dual-heading-serif dual-heading-serif--wide">{right.serifWord}</span>
+            <span className="dual-heading-sans">{right.sansWord}</span>
           </h2>
-          <p className="dual-profile-copy">
-            Questioning assumptions, exploring possibilities and building new things.
-          </p>
-          <span className="dual-profile-mark" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <p className="dual-profile-copy">{right.description}</p>
+          <a
+            href={right.targetHref}
+            className="dual-profile-mark"
+            aria-label={right.ariaLabel}
+          >
+            <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path
                 d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10"
                 stroke="#242326"
-                strokeWidth="1.6"
+                strokeWidth="1.65"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
-          </span>
+          </a>
         </div>
       </div>
     </section>

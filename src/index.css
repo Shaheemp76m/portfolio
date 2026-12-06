@@ -1,17 +1,11 @@
 @import "tailwindcss";
+@import "./styles/theme.css";
 @import "./styles/hero.css";
 @import "./styles/projects.css";
+@import "./styles/lower-sections.css";
 @import "./styles/footer.css";
 
-:root {
-  --hero-yellow: #fdd500;
-  --hero-black: #0f0f0c;
-  --hero-white: #ffffff;
-  --hero-cyan: #00e5ff;
-  --hero-magenta: #ff1ed2;
-  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
-}
+/* Base typography and selection tokens now live in ./styles/theme.css */
 
 *,
 *::before,
