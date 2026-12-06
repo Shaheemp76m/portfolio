@@ -1,11 +1,17 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import type { ProjectEntry } from '../../config/projects';
+import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
 
 interface FrameGeometry {
   w: number;
   h: number;
   clipPath: string;
   strokePath: string;
+}
+
+/** Returns true when a project image slot holds a CSS color dummy rather than an image URL/path. */
+function isColorSlot(value: string): boolean {
+  return /^(#|rgb\(|rgba\(|hsl\(|hsla\()/i.test(value.trim());
 }
 
 /**
@@ -67,6 +73,28 @@ function buildFrameGeometry(w: number, h: number, captionWidth: number): FrameGe
   };
 }
 
+function ProjectSlotLayer({ src, className }: { src: string; className: string }) {
+  if (isColorSlot(src)) {
+    return (
+      <div
+        className={className}
+        style={{ backgroundColor: src }}
+        aria-hidden="true"
+      />
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt=""
+      className={className}
+      decoding="async"
+      draggable={false}
+    />
+  );
+}
+
 export interface ProjectCardProps {
   project: ProjectEntry;
 }
@@ -97,7 +125,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     return () => ro.disconnect();
   }, [project.aspectRatio, project.title, project.year]);
 
-  /** On touch devices without hover, first tap opens the bubble preview; second tap opens repo */
+  /** On touch devices without hover, first tap previews `imagePrimary`; second tap navigates to `href`. */
   const handleCardClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) {
       if (!isTouchRevealed) {
@@ -114,14 +142,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
     >
       <a
         ref={cardRef}
-        href={project.repoUrl}
+        href={project.href}
         target="_blank"
         rel="noopener noreferrer"
         onClick={handleCardClick}
         onBlur={() => setIsTouchRevealed(false)}
         className={`proj-card ${isTouchRevealed ? 'is-revealed' : ''}`}
         style={{ aspectRatio: String(project.aspectRatio) }}
-        aria-label={`${project.title} (${project.year}) — ${project.summary} View repository on GitHub`}
+        aria-label={`${project.title} (${project.year})`}
       >
         <svg className="proj-clip-defs" aria-hidden="true" width="0" height="0">
           <defs>
@@ -131,30 +159,26 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </defs>
         </svg>
 
-        {/* Clipped helmet + top-down organic bubble hover reveal inside notched frame */}
+        {/* Clipped checkerboard base + independent primary/secondary dummy slots */}
         <div
           className="proj-card-media"
           style={{ clipPath: `url(#${clipId})` }}
         >
-          <div className="proj-card-helmet-stage">
-            <img
-              src={project.helmetImage}
-              alt={`${project.title} custom helmet emblem`}
-              className="proj-card-helmet-img"
-              decoding="async"
-              draggable={false}
+          <div className="proj-card-base">
+            <CheckerboardPlaceholder
+              cellSize={20}
+              label={`${project.title} placeholder`}
             />
           </div>
 
-          <div className="proj-card-reveal" aria-hidden="true">
-            <img
-              src={project.hoverImage}
-              alt=""
-              className="proj-card-reveal-img"
-              decoding="async"
-              draggable={false}
-            />
-            <div className="proj-card-scrim" />
+          {/* Independently configurable secondary slot (held ready without extra interaction) */}
+          <div className="proj-card-secondary" data-project-secondary aria-hidden="true">
+            <ProjectSlotLayer src={project.imageSecondary} className="proj-card-slot-fill" />
+          </div>
+
+          {/* Primary slot revealed via top-origin elliptical expansion on hover/tap */}
+          <div className="proj-card-reveal" data-project-primary aria-hidden="true">
+            <ProjectSlotLayer src={project.imagePrimary} className="proj-card-reveal-fill" />
           </div>
         </div>
 
@@ -176,7 +200,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           <path d={geom.strokePath} stroke="currentColor" strokeWidth="1.6" />
         </svg>
 
-        {/* Exterior lower-right notched pocket caption */}
+        {/* Essential metadata only: project title and year */}
         <div ref={captionRef} className="proj-card-caption">
           <h3 className="proj-card-title">{project.title}</h3>
           <span className="proj-card-year">{project.year}</span>

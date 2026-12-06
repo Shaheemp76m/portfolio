@@ -185,10 +185,12 @@ export function PortfolioFooter() {
       className="pf-footer"
       aria-label="Portfolio footer and contact"
     >
-      {/* Overhead radial gradient layer bridging Warm Ivory above into Saffron/Amber around the card */}
-      <div className="pf-outer-gradient" aria-hidden="true" />
+      {/* Layer 2: Independent full-bleed transition gradient bridging #socials above into the dark footer panel */}
+      <div className="pf-transition-layer" aria-hidden="true">
+        <div className="pf-outer-gradient" />
+      </div>
 
-      {/* Gradient top runway mirroring `.spacer._14rem` above `.c.is-footer` */}
+      {/* Transition spacer matching reference `.spacer._14rem` between social links and footer panel */}
       <div className="pf-top-runway" aria-hidden="true" />
 
       {/* Hidden SVG clipPath defining the exact notched crown & stepped lower corner pockets */}
