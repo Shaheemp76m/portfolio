@@ -5,6 +5,7 @@ import { buildContactMailtoHref, SOCIAL_LINKS } from '../../config/contact';
 import { SITE_COLORS } from '../../config/site';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { ProceduralTopographyCanvas } from '../common/ProceduralTopographyCanvas';
 
 const PAGE_LINKS = [
   { label: 'HOME', target: 'top' },
@@ -204,6 +205,7 @@ export function PortfolioFooter() {
         <div className="pf-layout-w">
           {/* Solid dark charcoal inner card clipped to architectural frame silhouette */}
           <div ref={panelRef} className="pf-panel">
+            <ProceduralTopographyCanvas variant="card" className="pf-contours" />
             {/* Upper-center signature & two-line statement positioned at reference height */}
             <div className="pf-hero-block">
               <div className="pf-signature" aria-hidden="true">

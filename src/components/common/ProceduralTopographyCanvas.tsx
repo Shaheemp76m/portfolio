@@ -191,12 +191,20 @@ function createProgram(gl: WebGL2RenderingContext, vsSrc: string, fsSrc: string)
   return prog;
 }
 
+export interface ProceduralTopographyCanvasProps {
+  /** 'global' = fixed background Hero..#featured; 'card' = local contour layer inside dark card */
+  variant?: 'global' | 'card';
+  className?: string;
+}
+
 /**
- * Persistent full-screen WebGL2 procedural contour background faithfully adapted
- * from landonorris.com's two-pass Simplex stepped-noise (`f9`) & cardinal neighbor
- * outline (`w9`) pipeline, spanning `#about` through `#featured`.
+ * WebGL2 procedural contour background faithfully adapted from landonorris.com's
+ * two-pass Simplex stepped-noise (`f9`) & cardinal neighbor outline (`w9`) pipeline.
  */
-export function ProceduralTopographyCanvas() {
+export function ProceduralTopographyCanvas({
+  variant = 'global',
+  className,
+}: ProceduralTopographyCanvasProps = {}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -219,7 +227,7 @@ export function ProceduralTopographyCanvas() {
 
     let disposed = false;
     let rafId = 0;
-    let isActiveRange = false;
+    let isActiveRange = variant === 'global';
     let isTabHidden = typeof document !== 'undefined' ? document.hidden : false;
 
     const quadBuf = gl.createBuffer();
@@ -247,9 +255,10 @@ export function ProceduralTopographyCanvas() {
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      const w = Math.max(1, Math.floor(window.innerWidth * dpr));
-      const h = Math.max(1, Math.floor(window.innerHeight * dpr));
-      // Evaluate 3D Simplex noise at 0.55x resolution (~4x faster on integrated GPUs) while keeping crisp contours
+      const baseW = variant === 'card' ? canvas.clientWidth || window.innerWidth : window.innerWidth;
+      const baseH = variant === 'card' ? canvas.clientHeight || window.innerHeight : window.innerHeight;
+      const w = Math.max(1, Math.floor(baseW * dpr));
+      const h = Math.max(1, Math.floor(baseH * dpr));
       const nextRtW = Math.max(1, Math.floor(w * 0.55));
       const nextRtH = Math.max(1, Math.floor(h * 0.55));
       if (canvas.width !== w || canvas.height !== h || rtW !== nextRtW || rtH !== nextRtH) {
@@ -264,11 +273,23 @@ export function ProceduralTopographyCanvas() {
     resize();
 
     const updateActiveRange = () => {
+      if (variant === 'card') {
+        const rect = canvas.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        isActiveRange = rect.top < vh && rect.bottom > 0;
+        return;
+      }
       const featuredEl = document.getElementById('featured');
-      // Active from Hero initial state (scroll = 0) through the end of #featured (Systems First Engineering)
-      const active = !featuredEl || featuredEl.getBoundingClientRect().bottom > 0;
-      isActiveRange = active;
-      canvas.style.opacity = active ? '1' : '0';
+      const projectsEl = document.getElementById('projects');
+      const vh = window.innerHeight || 800;
+      const inRange = !featuredEl || featuredEl.getBoundingClientRect().bottom > 0;
+      const coveredByProjects = Boolean(
+        projectsEl &&
+          projectsEl.getBoundingClientRect().top <= 0 &&
+          projectsEl.getBoundingClientRect().bottom >= vh,
+      );
+      isActiveRange = inRange && !coveredByProjects;
+      canvas.style.opacity = inRange ? '1' : '0';
     };
     updateActiveRange();
 
@@ -283,6 +304,7 @@ export function ProceduralTopographyCanvas() {
     };
 
     const sampleBackgroundLightness = (): number => {
+      if (variant === 'card') return 0; // Dark contact card (#131418) -> light Warm Stone contours
       const vh = window.innerHeight || 800;
       const midY = vh * 0.5;
       const runway = document.querySelector<HTMLElement>('.hero-runway');
@@ -434,9 +456,14 @@ export function ProceduralTopographyCanvas() {
     };
   }, [reducedMotion]);
 
+  if (variant === 'card') {
+    return <canvas ref={canvasRef} className={className} aria-hidden="true" />;
+  }
+
   return (
     <canvas
       ref={canvasRef}
+      className={className}
       aria-hidden="true"
       style={{
         position: 'fixed',
