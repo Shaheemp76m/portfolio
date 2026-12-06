@@ -19,12 +19,10 @@ gsap.registerPlugin(ScrollTrigger);
 export function EditorialFeatureSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const copyRef = useRef<HTMLParagraphElement>(null);
   const visorRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
   useHeadingReveal(headingRef, { color: SITE_COLORS.indigo });
-  useHeadingReveal(copyRef, { color: SITE_COLORS.saffron, delay: 0.14 });
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -126,18 +124,13 @@ export function EditorialFeatureSection() {
           {/* Left editorial block + lower-left overlapping placeholder */}
           <div className="feature-col-left">
             <div className="feature-text-stack">
-              <div className="feature-eyebrow-row">
-                <span className="feature-eyebrow-dot" aria-hidden="true" />
-                <span className="feature-eyebrow">SYSTEMS &amp; CRAFT</span>
-              </div>
-
               <h2 ref={headingRef} id="feature-heading" className="feature-heading">
                 <span className="feature-heading-sans">SYSTEMS</span>
                 <span className="feature-heading-sans">FIRST</span>
                 <span className="feature-heading-serif">ENGINEERING</span>
               </h2>
 
-              <p ref={copyRef} className="feature-copy">
+              <p className="feature-copy">
                 Exploring how operating systems, networks, and software tooling
                 work beneath the surface — turning low-level curiosity into
                 focused interfaces and dependable everyday workflows.

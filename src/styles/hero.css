@@ -475,6 +475,8 @@
 }
 
 .collage-item-label {
+  align-self: flex-start;
+  width: fit-content;
   font-family: var(--font-mono);
   font-size: clamp(0.58rem, 0.68vw, 0.72rem);
   letter-spacing: 0.14em;
