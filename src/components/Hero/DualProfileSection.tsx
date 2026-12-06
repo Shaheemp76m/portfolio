@@ -1,18 +1,113 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SITE_COLORS, SITE_CONTENT } from '../../config/site';
+import { SITE_ASSETS, SITE_COLORS, SITE_CONTENT } from '../../config/site';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import unmaskedProfileImg from '../../assets/profile/unmasked-profile.png';
-import maskedProfileImg from '../../assets/profile/masked-profile.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface BezierStroke {
+  p0: [number, number];
+  p1: [number, number];
+  p2: [number, number];
+  p3: [number, number];
+  widthRatio: number;
+}
+
+/** Normalized calligraphic saffron mark crossing over ON */
+const ON_STROKES: readonly BezierStroke[] = [
+  // Primary sweeping diagonal stroke across ON from lower-left to upper-right
+  {
+    p0: [0.06, 0.78],
+    p1: [0.28, 0.62],
+    p2: [0.62, 0.24],
+    p3: [0.92, 0.16],
+    widthRatio: 0.036,
+  },
+  // Secondary expressive return loop / underline flourish
+  {
+    p0: [0.92, 0.16],
+    p1: [0.68, 0.34],
+    p2: [0.36, 0.52],
+    p3: [0.18, 0.44],
+    widthRatio: 0.026,
+  },
+  {
+    p0: [0.18, 0.44],
+    p1: [0.42, 0.38],
+    p2: [0.74, 0.50],
+    p3: [0.95, 0.42],
+    widthRatio: 0.024,
+  },
+];
+
+function evalCubic(b: BezierStroke, t: number): [number, number] {
+  const u = 1 - t;
+  const tt = t * t;
+  const uu = u * u;
+  const uuu = uu * u;
+  const ttt = tt * t;
+  return [
+    uuu * b.p0[0] + 3 * uu * t * b.p1[0] + 3 * u * tt * b.p2[0] + ttt * b.p3[0],
+    uuu * b.p0[1] + 3 * uu * t * b.p1[1] + 3 * u * tt * b.p2[1] + ttt * b.p3[1],
+  ];
+}
+
+function drawOnCanvas(canvas: HTMLCanvasElement, progress: number) {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) return;
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const targetW = Math.round(rect.width * dpr);
+  const targetH = Math.round(rect.height * dpr);
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  }
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, rect.width, rect.height);
+
+  if (progress <= 0) return;
+
+  ctx.strokeStyle = SITE_COLORS.saffron;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const totalSegments = ON_STROKES.length;
+  const scaled = Math.min(totalSegments, Math.max(0, progress * totalSegments));
+  const steps = 40;
+
+  ON_STROKES.forEach((stroke, idx) => {
+    const segProgress = Math.min(1, Math.max(0, scaled - idx));
+    if (segProgress <= 0) return;
+
+    ctx.beginPath();
+    ctx.lineWidth = Math.max(2.4, rect.height * stroke.widthRatio);
+
+    const maxStep = Math.max(1, Math.round(steps * segProgress));
+    for (let s = 0; s <= maxStep; s++) {
+      const t = (s / steps) * (segProgress / (maxStep / steps));
+      const clampedT = Math.min(segProgress, t);
+      const [nx, ny] = evalCubic(stroke, clampedT);
+      const px = nx * rect.width;
+      const py = ny * rect.height;
+      if (s === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+  });
+}
+
 /**
- * Two-sided opposing editorial section following the collage:
- * masked left profile and unmasked right profile facing inward toward
- * the central ON SYSTEMS / BEYOND THE SURFACE typography.
+ * Two-sided opposing editorial section matching Lando Norris's ON/OFF composition:
+ * CyberDeck hardware visual left, Shaheem's unmasked portrait right, bold central
+ * ON SYSTEM / OFF SYSTEM typography with an animated saffron HTML canvas stroke over ON.
  */
 export function DualProfileSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -20,6 +115,8 @@ export function DualProfileSection() {
   const leftCopyRef = useRef<HTMLParagraphElement>(null);
   const rightHeadingRef = useRef<HTMLHeadingElement>(null);
   const rightCopyRef = useRef<HTMLParagraphElement>(null);
+  const onCanvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasProgressRef = useRef(0);
   const reducedMotion = useReducedMotion();
   const { left, right } = SITE_CONTENT.dualProfile;
 
@@ -28,13 +125,78 @@ export function DualProfileSection() {
   useHeadingReveal(rightHeadingRef, { direction: 'right', color: SITE_COLORS.saffron, delay: 0.08 });
   useHeadingReveal(rightCopyRef, { direction: 'right', color: SITE_COLORS.indigo, delay: 0.2 });
 
+  // Dedicated animated HTML canvas stroke over ON heading
+  useEffect(() => {
+    const canvas = onCanvasRef.current;
+    if (!canvas) return;
+
+    let rafId = 0;
+    let observer: IntersectionObserver | null = null;
+    let hasPlayed = false;
+
+    const renderCurrent = () => {
+      drawOnCanvas(canvas, canvasProgressRef.current);
+    };
+
+    const ro = new ResizeObserver(renderCurrent);
+    ro.observe(canvas);
+
+    if (reducedMotion) {
+      canvasProgressRef.current = 1;
+      renderCurrent();
+      return () => ro.disconnect();
+    }
+
+    const startDraw = () => {
+      if (hasPlayed) return;
+      hasPlayed = true;
+      const duration = 900;
+      const startTime = performance.now();
+
+      const tick = (now: number) => {
+        const raw = Math.min(1, (now - startTime) / duration);
+        // Smooth cubic ease-out progressive stroke drawing
+        const eased = 1 - Math.pow(1 - raw, 3);
+        canvasProgressRef.current = eased;
+        renderCurrent();
+        if (raw < 1) {
+          rafId = requestAnimationFrame(tick);
+        }
+      };
+      rafId = requestAnimationFrame(tick);
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      canvasProgressRef.current = 1;
+      renderCurrent();
+      return () => ro.disconnect();
+    }
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          startDraw();
+          observer?.disconnect();
+          observer = null;
+        }
+      },
+      { root: null, threshold: 0.2 },
+    );
+    observer.observe(canvas);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      ro.disconnect();
+    };
+  }, [reducedMotion]);
+
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section || reducedMotion) return;
 
-    const leftPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--left');
-    const rightPortrait = section.querySelector<HTMLElement>('.dual-profile-figure--right');
-    const center = section.querySelector<HTMLElement>('.dual-profile-center');
+    const leftVisual = section.querySelector<HTMLElement>('.dual-profile-figure--left');
+    const rightVisual = section.querySelector<HTMLElement>('.dual-profile-figure--right');
 
     const mm = gsap.matchMedia();
 
@@ -50,30 +212,21 @@ export function DualProfileSection() {
         },
       });
 
-      if (leftPortrait) {
+      if (leftVisual) {
         tl.fromTo(
-          leftPortrait,
-          { xPercent: -28, yPercent: 14, scale: 1.24 },
+          leftVisual,
+          { xPercent: -12, yPercent: 6, scale: 1.08 },
           { xPercent: 0, yPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
           0,
         );
       }
 
-      if (rightPortrait) {
+      if (rightVisual) {
         tl.fromTo(
-          rightPortrait,
-          { xPercent: 28, yPercent: 14, scale: 1.24 },
+          rightVisual,
+          { xPercent: 12, yPercent: 6, scale: 1.08 },
           { xPercent: 0, yPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
           0,
-        );
-      }
-
-      if (center) {
-        tl.fromTo(
-          center,
-          { y: 42, scale: 0.96, opacity: 0.45 },
-          { y: 0, scale: 1, opacity: 1, ease: 'power1.out', duration: 0.85, immediateRender: true },
-          0.08,
         );
       }
     });
@@ -90,30 +243,21 @@ export function DualProfileSection() {
         },
       });
 
-      if (leftPortrait) {
+      if (leftVisual) {
         tl.fromTo(
-          leftPortrait,
-          { xPercent: -22, scale: 1.16 },
+          leftVisual,
+          { xPercent: -18, scale: 1.12 },
           { xPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
           0,
         );
       }
 
-      if (rightPortrait) {
+      if (rightVisual) {
         tl.fromTo(
-          rightPortrait,
-          { xPercent: 22, scale: 1.16 },
+          rightVisual,
+          { xPercent: 18, scale: 1.12 },
           { xPercent: 0, scale: 1, ease: 'none', duration: 1, immediateRender: true },
           0,
-        );
-      }
-
-      if (center) {
-        tl.fromTo(
-          center,
-          { y: 24, opacity: 0.65 },
-          { y: 0, opacity: 1, ease: 'none', duration: 0.85, immediateRender: true },
-          0.1,
         );
       }
     });
@@ -133,7 +277,7 @@ export function DualProfileSection() {
       ref={sectionRef}
       className="dual-profile-section"
       id="perspectives"
-      aria-label="On Systems and Beyond the Surface"
+      aria-label="On System and Off System"
     >
       {/* Subtle Warm Stone topographic contours */}
       <svg
@@ -145,12 +289,12 @@ export function DualProfileSection() {
       >
         <path
           d="M 180,-40 C 310,210 120,460 360,720 C 510,880 860,820 1120,940"
-          stroke="rgba(170, 164, 151, 0.34)"
+          stroke="rgba(170, 164, 151, 0.3)"
           strokeWidth="1.1"
         />
         <path
           d="M 1360,-20 C 1220,240 1390,510 1140,760 C 980,920 680,860 520,950"
-          stroke="rgba(170, 164, 151, 0.34)"
+          stroke="rgba(170, 164, 151, 0.3)"
           strokeWidth="1.1"
         />
         <ellipse
@@ -159,18 +303,18 @@ export function DualProfileSection() {
           rx="320"
           ry="210"
           transform="rotate(-12 800 450)"
-          stroke="rgba(170, 164, 151, 0.28)"
+          stroke="rgba(170, 164, 151, 0.24)"
           strokeWidth="1.1"
         />
       </svg>
 
-      {/* Opposing side-profile portraits */}
+      {/* Opposing left hardware visual & right unmasked portrait */}
       <div className="dual-profile-portraits">
         <figure className="dual-profile-figure dual-profile-figure--left">
           <img
-            src={maskedProfileImg}
-            alt="Side profile wearing a black hoodie and Guy Fawkes-style mask facing right"
-            className="dual-profile-img dual-profile-img--left"
+            src={SITE_ASSETS.heroDeck}
+            alt="Handheld CyberDeck hardware terminal with breadboard modules and ELRS antenna"
+            className="dual-profile-img dual-profile-img--hardware"
             decoding="async"
             draggable={false}
           />
@@ -179,7 +323,7 @@ export function DualProfileSection() {
         <figure className="dual-profile-figure dual-profile-figure--right">
           <img
             src={unmaskedProfileImg}
-            alt="Unmasked side profile wearing a black hoodie facing left"
+            alt="Shaheem side profile wearing a black hoodie facing left"
             className="dual-profile-img dual-profile-img--right"
             decoding="async"
             draggable={false}
@@ -187,13 +331,22 @@ export function DualProfileSection() {
         </figure>
       </div>
 
-      {/* Central dual editorial text columns */}
+      {/* Central dual editorial text columns matching reference .otot-home-layout */}
       <div className="dual-profile-center">
         <div className="dual-profile-col dual-profile-col--left">
-          <h2 ref={leftHeadingRef} className="dual-profile-heading">
-            <span className="dual-heading-serif">{left.serifWord}</span>
-            <span className="dual-heading-sans">{left.sansWord}</span>
-          </h2>
+          <div className="dual-heading-wrap">
+            <h2 ref={leftHeadingRef} className="dual-profile-heading">
+              <span className="dual-heading-serif dual-heading-serif--on">
+                {left.serifWord}
+                <canvas
+                  ref={onCanvasRef}
+                  className="dual-on-canvas"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="dual-heading-sans">{left.sansWord}</span>
+            </h2>
+          </div>
           <p ref={leftCopyRef} className="dual-profile-copy">{left.description}</p>
           <a
             href={left.targetHref}
@@ -213,10 +366,12 @@ export function DualProfileSection() {
         </div>
 
         <div className="dual-profile-col dual-profile-col--right">
-          <h2 ref={rightHeadingRef} className="dual-profile-heading">
-            <span className="dual-heading-serif dual-heading-serif--wide">{right.serifWord}</span>
-            <span className="dual-heading-sans">{right.sansWord}</span>
-          </h2>
+          <div className="dual-heading-wrap">
+            <h2 ref={rightHeadingRef} className="dual-profile-heading">
+              <span className="dual-heading-serif">{right.serifWord}</span>
+              <span className="dual-heading-sans">{right.sansWord}</span>
+            </h2>
+          </div>
           <p ref={rightCopyRef} className="dual-profile-copy">{right.description}</p>
           <a
             href={right.targetHref}

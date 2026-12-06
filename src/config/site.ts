@@ -48,10 +48,10 @@ export const SITE_LAYOUT = {
 
 export const SITE_ANIMATIONS = {
   headingReveal: {
-    duration: 0.6,
-    overlayDuration: 0.6,
-    stagger: 0.15,
-    overlayDelay: 0.24,
+    duration: 0.36,
+    overlayDuration: 0.34,
+    stagger: 0.08,
+    overlayDelay: 0.14,
     ease: 'power2.out',
     overlayEase: 'power2.inOut',
     start: 'top 88%',
@@ -93,14 +93,14 @@ export const SITE_CONTENT = {
   dualProfile: {
     left: {
       serifWord: 'ON',
-      sansWord: 'SYSTEMS',
+      sansWord: 'SYSTEM',
       description: 'Low-level Linux tooling, automation scripts, and hardware-driven workflows.',
       targetHref: '#projects',
       ariaLabel: 'Jump to Systems & Selected Work',
     },
     right: {
-      serifWord: 'BEYOND THE',
-      sansWord: 'SURFACE',
+      serifWord: 'OFF',
+      sansWord: 'SYSTEM',
       description: 'Cybersecurity exploration, intelligent assistants, and creative software craft.',
       targetHref: '#featured',
       ariaLabel: 'Jump to Featured Work',
