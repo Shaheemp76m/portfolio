@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { attachHeadingReveal } from '../../animations/headingReveal';
+import { attachImageReveal } from '../../animations/imageReveal';
+import { SITE_COLORS } from '../../config/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CollagePlaceholder } from './CollagePlaceholder';
 import systemsLabImg from '../../assets/collage/retro-crt-terminal-desk.jpg';
@@ -133,22 +136,44 @@ export function EditorialCollage() {
         } as gsap.TweenVars);
 
         const mobileItems = Array.from(
-          track.querySelectorAll<HTMLElement>('.collage-item, .collage-quote-block'),
+          track.querySelectorAll<HTMLElement>('.collage-item-surface'),
         );
-        mobileItems.forEach((item) => {
-          gsap.from(item, {
-            y: 28,
-            opacity: 0,
-            duration: 0.65,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 88%',
-              once: true,
-            },
+        mobileItems.forEach((surface) => {
+          attachImageReveal(surface, {
+            color: SITE_COLORS.saffron,
+            reducedMotion,
           });
         });
       });
+
+      // Block-wipe reveals on editorial quote texts across all viewports
+      const quoteCleanups = Array.from(
+        track.querySelectorAll<HTMLElement>('.collage-quote-text'),
+      ).map((quoteEl) =>
+        attachHeadingReveal(quoteEl, {
+          color: SITE_COLORS.saffron,
+          reducedMotion,
+        }),
+      );
+
+      // Clean elliptical image reveal for opening frames on desktop horizontal entry
+      const surfaceCleanups = Array.from(
+        track.querySelectorAll<HTMLElement>('.collage-item-surface'),
+      )
+        .slice(0, 3)
+        .map((surface, idx) =>
+          attachImageReveal(surface, {
+            triggerEl: section,
+            color: SITE_COLORS.saffron,
+            delay: idx * 0.1,
+            reducedMotion,
+          }),
+        );
+
+      return () => {
+        quoteCleanups.forEach((fn) => fn());
+        surfaceCleanups.forEach((fn) => fn());
+      };
     }, sectionRef);
 
     return () => {

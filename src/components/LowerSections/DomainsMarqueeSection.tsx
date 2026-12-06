@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { TECH_IDENTITY } from '../../config/contact';
+import { SITE_COLORS } from '../../config/site';
 import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { SIGNATURE_STROKES } from '../Hero/SignatureOverlay';
 
@@ -16,7 +17,9 @@ const CORE_DOMAINS = [
  */
 export function DomainsMarqueeSection() {
   const headingRef = useRef<HTMLHeadingElement>(null);
-  useHeadingReveal(headingRef);
+  const copyRef = useRef<HTMLParagraphElement>(null);
+  useHeadingReveal(headingRef, { color: SITE_COLORS.indigo });
+  useHeadingReveal(copyRef, { color: SITE_COLORS.saffron, delay: 0.12 });
 
   return (
     <section
@@ -34,7 +37,7 @@ export function DomainsMarqueeSection() {
           </div>
 
           <div className="domains-copy-col">
-            <p className="domains-copy">
+            <p ref={copyRef} className="domains-copy">
               Focused on open tools, Linux ecosystems, and practical technical
               disciplines spanning everyday builds and experiments.
             </p>
