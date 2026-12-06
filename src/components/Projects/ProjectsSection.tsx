@@ -55,16 +55,12 @@ function splitIntoColumns(
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const introRef = useRef<HTMLParagraphElement>(null);
   const closingStatementRef = useRef<HTMLParagraphElement>(null);
-  const closingSupportRef = useRef<HTMLParagraphElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
   useHeadingReveal(headingRef, { color: SITE_COLORS.saffron });
-  useHeadingReveal(introRef, { color: SITE_COLORS.saffron, delay: 0.14 });
   useHeadingReveal(closingStatementRef, { color: SITE_COLORS.saffron });
-  useHeadingReveal(closingSupportRef, { color: SITE_COLORS.saffron, delay: 0.14 });
 
   const [columnCount, setColumnCount] = useState<number>(() =>
     typeof window !== 'undefined' && window.innerWidth >= 1024 ? 4 : 2,
@@ -146,7 +142,7 @@ export function ProjectsSection() {
           </div>
 
           <div className="proj-intro-wrap">
-            <p ref={introRef} className="proj-intro">{SITE_CONTENT.projects.introCopy}</p>
+            <p className="proj-intro">{SITE_CONTENT.projects.introCopy}</p>
           </div>
         </header>
 
@@ -177,7 +173,7 @@ export function ProjectsSection() {
           <p ref={closingStatementRef} className="proj-closing-statement">
             MORE IDEAS. MORE EXPERIMENTS. MORE TO BUILD.
           </p>
-          <p ref={closingSupportRef} className="proj-closing-support">
+          <p className="proj-closing-support">
             Explore source repositories, system scripts, and ongoing technical work.
           </p>
           <a
