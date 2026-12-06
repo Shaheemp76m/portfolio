@@ -1,18 +1,51 @@
+import { useEffect, useRef } from 'react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { DualProfileSection } from './DualProfileSection';
 import { EditorialCollage } from './EditorialCollage';
 import { ProjectsBannerScene } from '../Projects/ProjectsBannerScene';
 import { ProjectsSection } from '../Projects/ProjectsSection';
+import { EditorialFeatureSection } from '../LowerSections/EditorialFeatureSection';
+import { DomainsMarqueeSection } from '../LowerSections/DomainsMarqueeSection';
+import { SocialConnectSection } from '../LowerSections/SocialConnectSection';
 import { PortfolioFooter } from './PortfolioFooter';
 
 /**
- * Final dark editorial climax statement (#about) revealed via staggered saffron rectangular blocks,
- * followed by the editorial image collage section.
+ * Orchestrates all scrollable portfolio sections below the Hero with a single
+ * post-font/load ScrollTrigger sort & refresh so pinned sections never shift downstream triggers.
  */
 export function PlaceholderSections() {
+  const climaxSectionRef = useRef<HTMLElement>(null);
+  const climaxHeadingRef = useRef<HTMLHeadingElement>(null);
+
+  useHeadingReveal(climaxHeadingRef, climaxSectionRef);
+  useEffect(() => {
+    const refresh = () => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    };
+
+    if (document.readyState === 'complete') {
+      refresh();
+    } else {
+      window.addEventListener('load', refresh, { once: true });
+    }
+
+    let active = true;
+    document.fonts?.ready.then(() => {
+      if (active) refresh();
+    });
+
+    return () => {
+      active = false;
+      window.removeEventListener('load', refresh);
+    };
+  }, []);
+
   return (
     <div className="placeholders-shell" aria-label="Portfolio sections">
       {/* 01 — ABOUT: Oversized dark editorial statement with saffron block-wipe reveal */}
-      <section className="editorial-climax-section" id="about">
+      <section ref={climaxSectionRef} className="editorial-climax-section" id="about">
         <div className="editorial-climax-inner">
           <div className="editorial-climax-emblem" aria-hidden="true">
             <svg
@@ -33,7 +66,7 @@ export function PlaceholderSections() {
             <span className="editorial-climax-bar" />
           </div>
 
-          <h2 className="editorial-climax-heading">
+          <h2 ref={climaxHeadingRef} className="editorial-climax-heading">
             <span className="climax-row">
               <span className="climax-row-text">
                 <span className="climax-serif-saffron">QUESTIONING</span>{' '}
@@ -79,6 +112,9 @@ export function PlaceholderSections() {
         <ProjectsBannerScene />
       </div>
       <ProjectsSection />
+      <EditorialFeatureSection />
+      <DomainsMarqueeSection />
+      <SocialConnectSection />
       <PortfolioFooter />
     </div>
   );

@@ -1,33 +1,32 @@
 import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import bannerImg from '../../assets/projects/workspace-banner.webp';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Full-viewport photographic curtain scene that scrolls up over the sticky
- * DualProfileSection (#perspectives) before handing off seamlessly into the
- * dark #projects gallery below.
+ * Full-viewport checkerboard transition scene that scrolls up over the sticky
+ * DualProfileSection (#perspectives) before handing off seamlessly into #projects.
  */
 export function ProjectsBannerScene() {
   const sceneRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
+  const mediaRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
   useLayoutEffect(() => {
     const scene = sceneRef.current;
-    const img = imgRef.current;
-    if (!scene || !img || reducedMotion) return;
+    const media = mediaRef.current;
+    if (!scene || !media || reducedMotion) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        img,
-        { yPercent: 6, scale: 1.12 },
+        media,
+        { yPercent: 6, scale: 1.08 },
         {
-          yPercent: -10,
-          scale: 1.02,
+          yPercent: -8,
+          scale: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: scene,
@@ -48,16 +47,14 @@ export function ProjectsBannerScene() {
     <div
       ref={sceneRef}
       className="proj-banner-scene"
-      aria-label="Engineering workspace transition scene"
+      aria-label="Projects visual transition scene"
     >
-      <img
-        ref={imgRef}
-        src={bannerImg}
-        alt="Arch Linux and Hyprland dual-pane Neovim development environment displaying CybrPlay renderer and window bindings"
-        loading="eager"
-        decoding="async"
-        className="proj-banner-scene-img"
-      />
+      <div ref={mediaRef} className="proj-banner-scene-media">
+        <CheckerboardPlaceholder
+          cellSize={32}
+          label="Full-width project banner placeholder"
+        />
+      </div>
     </div>
   );
 }

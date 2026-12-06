@@ -8,7 +8,8 @@ const PAGE_LINKS = [
   { label: 'HOME', target: 'top' },
   { label: 'ABOUT', target: '#about' },
   { label: 'PROJECTS', target: '#projects' },
-  { label: 'EXPERIMENTS', target: '#perspectives' },
+  { label: 'SYSTEMS', target: '#featured' },
+  { label: 'SOCIALS', target: '#socials' },
   { label: 'CONTACT', target: '#contact' },
 ] as const;
 

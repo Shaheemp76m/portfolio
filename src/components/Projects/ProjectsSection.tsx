@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { GITHUB_REPOS_URL, SELECTED_PROJECTS, type ProjectEntry } from '../../config/projects';
+import { SITE_CONTENT } from '../../config/site';
+import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { ProjectCard } from './ProjectCard';
 
@@ -52,8 +54,11 @@ function splitIntoColumns(
  */
 export function ProjectsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
+
+  useHeadingReveal(headingRef);
 
   const [columnCount, setColumnCount] = useState<number>(() =>
     typeof window !== 'undefined' && window.innerWidth >= 1024 ? 4 : 2,
@@ -105,18 +110,17 @@ export function ProjectsSection() {
         );
       });
 
-      const header = section.querySelector<HTMLElement>('.proj-header');
-      if (header) {
-        gsap.from(header.children, {
-          y: 22,
+      const introWrap = section.querySelector<HTMLElement>('.proj-intro-wrap');
+      if (introWrap) {
+        gsap.from(introWrap, {
+          y: 18,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: 'power3.out',
+          duration: 0.6,
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
           scrollTrigger: {
-            trigger: header,
-            start: 'top 88%',
+            trigger: introWrap,
+            start: 'top 90%',
             once: true,
             refreshPriority: -2,
           },
@@ -162,17 +166,14 @@ export function ProjectsSection() {
       <div className="proj-container">
         <header className="proj-header">
           <div className="proj-heading-group">
-            <h2 id="projects-heading" className="proj-heading">
-              <span className="proj-heading-sans">PROJECTS</span>
-              <span className="proj-heading-serif">SELECTED WORK</span>
+            <h2 ref={headingRef} id="projects-heading" className="proj-heading">
+              <span className="proj-heading-sans">{SITE_CONTENT.projects.headingPrefix}</span>
+              <span className="proj-heading-serif">{SITE_CONTENT.projects.headingAccent}</span>
             </h2>
           </div>
 
           <div className="proj-intro-wrap">
-            <p className="proj-intro">
-              A collection of systems, experiments and tools built through
-              curiosity, technical exploration and hands-on engineering.
-            </p>
+            <p className="proj-intro">{SITE_CONTENT.projects.introCopy}</p>
           </div>
         </header>
 
@@ -198,10 +199,13 @@ export function ProjectsSection() {
           ))}
         </div>
 
-        {/* Closing centered statement + compact Saffron CTA */}
+        {/* Closing centered statement + supporting line + compact Saffron CTA */}
         <div className="proj-closing">
           <p className="proj-closing-statement">
             MORE IDEAS. MORE EXPERIMENTS. MORE TO BUILD.
+          </p>
+          <p className="proj-closing-support">
+            Explore source repositories, system scripts, and ongoing technical work.
           </p>
           <a
             href={GITHUB_REPOS_URL}

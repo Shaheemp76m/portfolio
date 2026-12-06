@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import type { ProjectEntry } from '../../config/projects';
 
 interface FrameGeometry {
@@ -23,7 +23,10 @@ function buildFrameGeometry(w: number, h: number, captionWidth: number): FrameGe
   const bevel = compact ? 16 : 30;
   const minLeftEdge = compact ? r + bevel + 6 : r + bevel + 20;
 
-  const neededPocket = Math.max(compact ? safeW * 0.6 : 138, captionWidth + (compact ? 14 : 18));
+  const neededPocket = Math.max(
+    compact ? safeW * 0.6 : 138,
+    captionWidth + (compact ? 14 : 18),
+  );
   const pocketW = Math.min(safeW - minLeftEdge, neededPocket);
   const notchRightStart = safeW - pocketW;
   const notchLeftEnd = notchRightStart - bevel;
@@ -72,6 +75,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null);
   const captionRef = useRef<HTMLDivElement>(null);
   const clipId = useId().replace(/:/g, '');
+  const [isTouchRevealed, setIsTouchRevealed] = useState(false);
   const [geom, setGeom] = useState<FrameGeometry>(() =>
     buildFrameGeometry(320, Math.round(320 / project.aspectRatio), 130),
   );
@@ -93,6 +97,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
     return () => ro.disconnect();
   }, [project.aspectRatio, project.title, project.year]);
 
+  /** On touch devices without hover, first tap opens the bubble preview; second tap opens repo */
+  const handleCardClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches) {
+      if (!isTouchRevealed) {
+        e.preventDefault();
+        setIsTouchRevealed(true);
+      }
+    }
+  };
+
   return (
     <article
       className={`proj-card-slot ${project.featured ? 'proj-card-slot--featured' : ''}`}
@@ -103,7 +117,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
         href={project.repoUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`proj-card ${project.fit === 'contain' ? 'proj-card--contain' : 'proj-card--cover'}`}
+        onClick={handleCardClick}
+        onBlur={() => setIsTouchRevealed(false)}
+        className={`proj-card ${isTouchRevealed ? 'is-revealed' : ''}`}
         style={{ aspectRatio: String(project.aspectRatio) }}
         aria-label={`${project.title} (${project.year}) — ${project.summary} View repository on GitHub`}
       >
@@ -115,42 +131,34 @@ export function ProjectCard({ project }: ProjectCardProps) {
           </defs>
         </svg>
 
-        {/* Clipped visual surface */}
+        {/* Clipped helmet + top-down organic bubble hover reveal inside notched frame */}
         <div
           className="proj-card-media"
           style={{ clipPath: `url(#${clipId})` }}
         >
-          <div className="proj-card-media-inner">
+          <div className="proj-card-helmet-stage">
             <img
-              src={project.imageSrc}
-              alt={project.imageAlt}
-              loading="eager"
+              src={project.helmetImage}
+              alt={`${project.title} custom helmet emblem`}
+              className="proj-card-helmet-img"
               decoding="async"
-              className="proj-card-img proj-card-img--primary"
-              style={{
-                objectFit: project.fit,
-                objectPosition: project.objectPosition ?? 'center center',
-              }}
+              draggable={false}
             />
-            {project.hoverImageSrc && (
-              <img
-                src={project.hoverImageSrc}
-                alt=""
-                aria-hidden="true"
-                loading="eager"
-                decoding="async"
-                className="proj-card-img proj-card-img--hover"
-                style={{
-                  objectFit: project.fit,
-                  objectPosition: project.objectPosition ?? 'center center',
-                }}
-              />
-            )}
           </div>
-          <div className="proj-card-scrim" aria-hidden="true" />
+
+          <div className="proj-card-reveal" aria-hidden="true">
+            <img
+              src={project.hoverImage}
+              alt=""
+              className="proj-card-reveal-img"
+              decoding="async"
+              draggable={false}
+            />
+            <div className="proj-card-scrim" />
+          </div>
         </div>
 
-        {/* SVG frame outlines: base muted hairline + saffron hover highlight */}
+        {/* SVG frame outlines: base muted hairline + Saffron highlight overlay */}
         <svg
           className="proj-card-frame proj-card-frame--base"
           viewBox={`0 0 ${geom.w} ${geom.h}`}

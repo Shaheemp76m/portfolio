@@ -1,0 +1,45 @@
+/* Central Design Tokens — synced with src/config/site.ts */
+:root {
+  /* Core Palette */
+  --color-hero-yellow: #fdd500;
+  --color-obsidian: #0f0f0c;
+  --color-obsidian-surface: #141518;
+  --color-obsidian-panel: #1a1b1f;
+  --color-warm-ivory: #f4efdf;
+  --color-cream-surface: #f6f2e4;
+  --color-saffron: #d9a441;
+  --color-saffron-deep: #c98f2d;
+  --color-saffron-glow: rgba(217, 164, 65, 0.9);
+  --color-indigo: #2c2a63;
+  --color-charcoal: #242326;
+  --color-charcoal-muted: rgba(36, 35, 38, 0.82);
+  --color-ivory-muted: rgba(244, 239, 223, 0.72);
+  --color-white: #ffffff;
+  --color-cyan: #00e5ff;
+  --color-magenta: #ff1ed2;
+
+  /* Legacy aliases preserved for Hero & existing modules */
+  --hero-yellow: var(--color-hero-yellow);
+  --hero-black: var(--color-obsidian);
+  --hero-white: var(--color-white);
+  --hero-cyan: var(--color-cyan);
+  --hero-magenta: var(--color-magenta);
+
+  /* Typography Families */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-condensed: 'Barlow Semi Condensed', var(--font-display);
+  --font-serif: 'Bodoni Moda', 'Bodoni 72', 'Playfair Display', Georgia, serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1480px;
+  --gutter-page: clamp(1rem, 3.2vw, 3rem);
+  --radius-card-notch: 16px;
+  --radius-btn: 0.54rem;
+  --radius-footer-card: 18px;
+
+  /* Animation Defaults */
+  --anim-reveal-duration: 0.6s;
+  --anim-hover-duration: 0.48s;
+  --anim-hover-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
