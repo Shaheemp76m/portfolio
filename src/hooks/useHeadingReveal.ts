@@ -10,7 +10,8 @@ export type UseHeadingRevealOptions = Omit<HeadingRevealOptions, 'reducedMotion'
 };
 
 /**
- * Reusable React hook attaching the block-wipe text reveal to any heading or copy ref.
+ * Reusable React hook attaching the one-time IntersectionObserver editorial
+ * block-wipe reveal to any heading, description, or metadata ref.
  */
 export function useHeadingReveal(
   headingRef: RefObject<HTMLElement | null>,
@@ -38,7 +39,8 @@ export function useHeadingReveal(
     opts.triggerEl,
     opts.color,
     opts.direction,
-    opts.start,
+    opts.rootMargin,
+    opts.threshold,
     opts.delay,
     reducedMotion,
   ]);
