@@ -26,7 +26,7 @@ export const SITE_TYPOGRAPHY = {
   families: {
     display: "'Space Grotesk', system-ui, -apple-system, sans-serif",
     condensed: "'Barlow Semi Condensed', 'Space Grotesk', sans-serif",
-    serif: "'Bodoni Moda', 'Bodoni 72', 'Playfair Display', Georgia, serif",
+    serif: "'Instrument Serif', 'Playfair Display', Georgia, serif",
     mono: "'Space Mono', ui-monospace, SFMono-Regular, monospace",
   },
   weights: {

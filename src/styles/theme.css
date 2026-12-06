@@ -28,7 +28,7 @@
   /* Typography Families */
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-condensed: 'Barlow Semi Condensed', var(--font-display);
-  --font-serif: 'Bodoni Moda', 'Bodoni 72', 'Playfair Display', Georgia, serif;
+  --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
   --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Layout & Spacing */
