@@ -23,10 +23,10 @@ export function DualProfileSection() {
   const reducedMotion = useReducedMotion();
   const { left, right } = SITE_CONTENT.dualProfile;
 
-  useHeadingReveal(leftHeadingRef, { triggerRef: sectionRef, direction: 'left', color: SITE_COLORS.indigo });
-  useHeadingReveal(leftCopyRef, { triggerRef: sectionRef, direction: 'left', color: SITE_COLORS.saffron, delay: 0.14 });
-  useHeadingReveal(rightHeadingRef, { triggerRef: sectionRef, direction: 'right', color: SITE_COLORS.saffron, delay: 0.08 });
-  useHeadingReveal(rightCopyRef, { triggerRef: sectionRef, direction: 'right', color: SITE_COLORS.indigo, delay: 0.2 });
+  useHeadingReveal(leftHeadingRef, { direction: 'left', color: SITE_COLORS.indigo });
+  useHeadingReveal(leftCopyRef, { direction: 'left', color: SITE_COLORS.saffron, delay: 0.14 });
+  useHeadingReveal(rightHeadingRef, { direction: 'right', color: SITE_COLORS.saffron, delay: 0.08 });
+  useHeadingReveal(rightCopyRef, { direction: 'right', color: SITE_COLORS.indigo, delay: 0.2 });
 
   useLayoutEffect(() => {
     const section = sectionRef.current;

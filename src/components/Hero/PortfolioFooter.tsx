@@ -74,7 +74,7 @@ export function PortfolioFooter() {
   const reducedMotion = useReducedMotion();
   const mailtoHref = buildContactMailtoHref();
 
-  useHeadingReveal(headlineRef, { color: SITE_COLORS.saffron, start: 'top 92%' });
+  useHeadingReveal(headlineRef, { color: SITE_COLORS.saffron });
 
   const configuredSocials = SOCIAL_LINKS.filter(
     (item): item is { id: typeof item.id; label: string; href: string } =>

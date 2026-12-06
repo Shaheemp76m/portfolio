@@ -110,13 +110,11 @@ export function EditorialCollage() {
           );
         });
 
-        // Reveal quotes & labels ONLY when horizontal scroll brings them into viewport (photos remain untouched)
+        // Reveal each quote & label individually via IntersectionObserver as horizontal scroll brings it into view
         const desktopTextCleanups = Array.from(
           track.querySelectorAll<HTMLElement>('.collage-quote-text, .collage-item-label'),
         ).map((textEl) =>
           attachHeadingReveal(textEl, {
-            containerAnimation: horizontalTl,
-            start: 'left 92%',
             color: SITE_COLORS.saffron,
             reducedMotion,
           }),
@@ -155,7 +153,6 @@ export function EditorialCollage() {
           track.querySelectorAll<HTMLElement>('.collage-quote-text, .collage-item-label'),
         ).map((textEl) =>
           attachHeadingReveal(textEl, {
-            start: 'top 90%',
             color: SITE_COLORS.saffron,
             reducedMotion,
           }),

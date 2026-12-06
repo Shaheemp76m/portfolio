@@ -110,7 +110,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
   useHeadingReveal(captionRef, {
     triggerRef: cardRef,
     color: SITE_COLORS.saffron,
-    start: 'top 92%',
   });
   const [geom, setGeom] = useState<FrameGeometry>(() =>
     buildFrameGeometry(320, Math.round(320 / project.aspectRatio), 130),
