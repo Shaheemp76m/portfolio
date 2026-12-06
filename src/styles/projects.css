@@ -98,7 +98,7 @@
 }
 
 .proj-heading-serif {
-  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 700;
   font-style: italic;
   font-size: clamp(2.25rem, 4.35vw, 4.08rem);
@@ -351,7 +351,7 @@
 .proj-closing-statement {
   margin: 0;
   max-width: 24ch;
-  font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+  font-family: var(--font-serif);
   font-weight: 600;
   font-size: clamp(1.38rem, 2.1vw, 1.85rem);
   line-height: 1.15;
