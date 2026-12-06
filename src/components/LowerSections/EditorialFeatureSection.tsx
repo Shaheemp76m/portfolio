@@ -90,35 +90,6 @@ export function EditorialFeatureSection() {
       {/* Elliptical visor transition from #111112 Projects into Warm Ivory */}
       <div ref={visorRef} className="feature-top-visor" aria-hidden="true" />
 
-      {/* Subtle Warm Stone topographic contours matching portfolio surfaces */}
-      <svg
-        className="feature-contours"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M -60,260 C 260,120 460,440 780,290 C 1090,145 1340,380 1660,240"
-          stroke="rgba(170, 164, 151, 0.34)"
-          strokeWidth="1.15"
-        />
-        <ellipse
-          cx="520"
-          cy="520"
-          rx="290"
-          ry="190"
-          transform="rotate(-14 520 520)"
-          stroke="rgba(170, 164, 151, 0.28)"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M 180,860 C 440,620 790,740 1080,520 C 1280,370 1480,540 1660,490"
-          stroke="rgba(170, 164, 151, 0.26)"
-          strokeWidth="1.1"
-        />
-      </svg>
-
       <div className="feature-inner">
         <div className="feature-grid">
           {/* Left editorial block + lower-left overlapping placeholder */}

@@ -204,35 +204,6 @@ export function PortfolioFooter() {
         <div className="pf-layout-w">
           {/* Solid dark charcoal inner card clipped to architectural frame silhouette */}
           <div ref={panelRef} className="pf-panel">
-            {/* Subtle Warm Stone topographic contours */}
-            <svg
-              className="pf-contours"
-              viewBox="0 0 1600 900"
-              preserveAspectRatio="xMidYMid slice"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M -60,210 C 190,110 340,340 580,260 C 820,180 980,40 1240,140 C 1420,210 1540,120 1680,190"
-                stroke="rgba(170, 164, 151, 0.14)"
-                strokeWidth="1.2"
-              />
-              <path
-                d="M -40,640 C 210,520 390,740 660,650 C 910,565 1120,760 1390,620 C 1510,555 1590,610 1660,570"
-                stroke="rgba(170, 164, 151, 0.12)"
-                strokeWidth="1.2"
-              />
-              <ellipse
-                cx="800"
-                cy="430"
-                rx="480"
-                ry="290"
-                transform="rotate(-8 800 430)"
-                stroke="rgba(170, 164, 151, 0.1)"
-                strokeWidth="1.1"
-              />
-            </svg>
-
             {/* Upper-center signature & two-line statement positioned at reference height */}
             <div className="pf-hero-block">
               <div className="pf-signature" aria-hidden="true">

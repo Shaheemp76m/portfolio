@@ -6,11 +6,10 @@ import { createHeroInteractions } from '../../animations/heroInteractions';
 import { createHeroIntroTimeline } from '../../animations/heroIntro';
 import { createHeroScrollTimeline } from '../../animations/heroScroll';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { ProceduralTopographyCanvas } from '../common/ProceduralTopographyCanvas';
 import { EditorialBackdrop } from './EditorialBackdrop';
 import { HeroBackground } from './HeroBackground';
-import { HeroSaffronCurve } from './HeroEditorialDetails';
 import { HeroPortrait } from './HeroPortrait';
-import { HeroTopography } from './HeroTopography';
 import { HeroTypography } from './HeroTypography';
 import { PlaceholderSections } from './PlaceholderSections';
 import { SignatureOverlay } from './SignatureOverlay';
@@ -160,6 +159,7 @@ export function Hero() {
 
   return (
     <main className="portfolio-page">
+      <ProceduralTopographyCanvas />
       <div ref={runwayRef} className="hero-runway">
         <section
           ref={stageRef}
@@ -172,7 +172,8 @@ export function Hero() {
             progressBarRef={progressBarRef}
           />
 
-          {/* Dark editorial environment + infinite horizontal typography */}
+          {/* Dark editorial environment (#1d1e19 base underneath contours + marquee above) */}
+          <div className="hero-editorial-bg" aria-hidden="true" />
           <EditorialBackdrop
             backdropRef={editorialBackdropRef}
             lineTopRef={editorialLineTopRef}
@@ -187,11 +188,9 @@ export function Hero() {
                 className="hero-canvas-reveal"
                 aria-hidden="true"
               />
-              <HeroTopography reducedMotion={prefersReducedMotion} />
               <div className="hero-center">
                 <HeroTypography shaheemRef={shaheemRef} />
               </div>
-              <HeroSaffronCurve />
               <HeroPortrait
                 portraitRef={portraitRef}
                 faceHitboxRef={faceHitboxRef}

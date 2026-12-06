@@ -249,33 +249,67 @@ export function ProceduralTopographyCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       const w = Math.max(1, Math.floor(window.innerWidth * dpr));
       const h = Math.max(1, Math.floor(window.innerHeight * dpr));
-      if (canvas.width !== w || canvas.height !== h || rtW !== w || rtH !== h) {
+      // Evaluate 3D Simplex noise at 0.55x resolution (~4x faster on integrated GPUs) while keeping crisp contours
+      const nextRtW = Math.max(1, Math.floor(w * 0.55));
+      const nextRtH = Math.max(1, Math.floor(h * 0.55));
+      if (canvas.width !== w || canvas.height !== h || rtW !== nextRtW || rtH !== nextRtH) {
         canvas.width = w;
         canvas.height = h;
-        rtW = w;
-        rtH = h;
+        rtW = nextRtW;
+        rtH = nextRtH;
         gl.bindTexture(gl.TEXTURE_2D, noiseTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, rtW, rtH, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       }
     };
     resize();
 
     const updateActiveRange = () => {
-      const aboutEl = document.getElementById('about');
       const featuredEl = document.getElementById('featured');
-      if (!aboutEl || !featuredEl) {
-        isActiveRange = false;
-        canvas.style.opacity = '0';
-        return;
-      }
-      const vh = window.innerHeight || 800;
-      const startTop = aboutEl.getBoundingClientRect().top;
-      const endBottom = featuredEl.getBoundingClientRect().bottom;
-      const active = startTop < vh && endBottom > 0;
+      // Active from Hero initial state (scroll = 0) through the end of #featured (Systems First Engineering)
+      const active = !featuredEl || featuredEl.getBoundingClientRect().bottom > 0;
       isActiveRange = active;
       canvas.style.opacity = active ? '1' : '0';
     };
     updateActiveRange();
+
+    const parseRgbLuminance = (colorStr: string): number | null => {
+      const m = colorStr.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+      if (!m) return null;
+      const a = m[4] !== undefined ? parseFloat(m[4]) : 1;
+      if (a <= 0.02) return null;
+      const lum = (0.299 * +m[1] + 0.587 * +m[2] + 0.114 * +m[3]) / 255;
+      // Map [0.11 (#1d1e19) .. 0.94 (#f4efdf)] -> [0 .. 1]
+      return Math.min(1, Math.max(0, (lum - 0.14) / 0.76));
+    };
+
+    const sampleBackgroundLightness = (): number => {
+      const vh = window.innerHeight || 800;
+      const midY = vh * 0.5;
+      const runway = document.querySelector<HTMLElement>('.hero-runway');
+      const heroBg = document.querySelector<HTMLElement>('.hero-editorial-bg');
+      if (runway && heroBg) {
+        const rRect = runway.getBoundingClientRect();
+        if (rRect.top <= midY && rRect.bottom >= midY) {
+          const darkMix = Math.min(1, Math.max(0, parseFloat(getComputedStyle(heroBg).opacity) || 0));
+          return 1 - darkMix;
+        }
+      }
+
+      const ids = ['about', 'collage', 'perspectives', 'projects', 'featured'];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= midY && rect.bottom >= midY) {
+          if (id === 'perspectives') return 1; // Always Warm Ivory #f4efdf
+          const lum = parseRgbLuminance(getComputedStyle(el).backgroundColor);
+          if (lum !== null) return lum;
+        }
+      }
+      return 1;
+    };
+
+    let currentLightness = sampleBackgroundLightness();
 
     const mouseTarget = { x: 0, y: 0 };
     const mouseEased = { x: 0, y: 0 };
@@ -340,12 +374,21 @@ export function ProceduralTopographyCanvas() {
       gl.enableVertexAttribArray(oPos);
       gl.vertexAttribPointer(oPos, 2, gl.FLOAT, false, 0, 0);
 
+      const targetLightness = sampleBackgroundLightness();
+      currentLightness += (targetLightness - currentLightness) * 0.22;
+
+      // Adapt smoothly: dark Warm Charcoal on ivory backgrounds, light Warm Stone on dark backgrounds
+      const r = 0.686 + (0.22 - 0.686) * currentLightness;
+      const g = 0.663 + (0.215 - 0.663) * currentLightness;
+      const b = 0.612 + (0.205 - 0.612) * currentLightness;
+
+      const alpha = 0.22 + 0.03 * currentLightness;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, noiseTex);
       gl.uniform1i(gl.getUniformLocation(outlineProg, 'tBackgroundNoise'), 0);
       gl.uniform2f(gl.getUniformLocation(outlineProg, 'uTexel'), 1 / rtW, 1 / rtH);
-      gl.uniform3f(gl.getUniformLocation(outlineProg, 'uLineColor'), 0.54, 0.514, 0.463);
-      gl.uniform1f(gl.getUniformLocation(outlineProg, 'uOpacity'), 0.24);
+      gl.uniform3f(gl.getUniformLocation(outlineProg, 'uLineColor'), r, g, b);
+      gl.uniform1f(gl.getUniformLocation(outlineProg, 'uOpacity'), alpha);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     };
 
@@ -402,7 +445,7 @@ export function ProceduralTopographyCanvas() {
         height: '100vh',
         pointerEvents: 'none',
         zIndex: 1,
-        opacity: 0,
+        opacity: 1,
         transition: 'opacity 0.35s ease',
       }}
     />

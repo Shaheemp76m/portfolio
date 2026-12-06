@@ -10,7 +10,6 @@ import { EditorialFeatureSection } from '../LowerSections/EditorialFeatureSectio
 import { DomainsMarqueeSection } from '../LowerSections/DomainsMarqueeSection';
 import { SocialConnectSection } from '../LowerSections/SocialConnectSection';
 import { PortfolioFooter } from './PortfolioFooter';
-import { ProceduralTopographyCanvas } from '../common/ProceduralTopographyCanvas';
 
 /**
  * Orchestrates all scrollable portfolio sections below the Hero with a single
@@ -46,7 +45,6 @@ export function PlaceholderSections() {
 
   return (
     <div className="placeholders-shell" aria-label="Portfolio sections">
-      <ProceduralTopographyCanvas />
       {/* 01 — ABOUT: Oversized dark editorial statement with saffron block-wipe reveal */}
       <section ref={climaxSectionRef} className="editorial-climax-section" id="about">
         <div className="editorial-climax-inner">

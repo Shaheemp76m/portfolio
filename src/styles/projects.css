@@ -51,7 +51,6 @@
 
 .proj-section {
   position: relative;
-  z-index: 12;
   width: 100%;
   background-color: #111112;
   color: #f4efdf;
@@ -62,6 +61,7 @@
 /* Inner container mirroring live reference `.c.home-helmets` edge gutters */
 .proj-container {
   position: relative;
+  z-index: 2;
   width: 100%;
   padding: clamp(32px, 3.6vw, 56px) clamp(14px, 1.16vw, 22px) clamp(84px, 10.5vw, 152px);
 }

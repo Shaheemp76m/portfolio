@@ -10,7 +10,7 @@
 .hero-runway {
   position: relative;
   width: 100%;
-  background-color: #f4efdf;
+  background-color: transparent;
   color: #242326;
 }
 
@@ -20,8 +20,7 @@
   height: 100svh;
   min-height: 540px;
   overflow: clip;
-  background-color: #f4efdf;
-  isolation: isolate;
+  background-color: transparent;
 }
 
 /* Minimal Warm Ivory loading curtain with subtle Saffron hairline indicator */
@@ -56,11 +55,20 @@
 }
 
 /* Dark Charcoal-Olive Editorial Backdrop (#1D1E19) revealed behind cropped monochrome portrait */
+.hero-editorial-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #1d1e19;
+  pointer-events: none;
+  will-change: opacity;
+}
+
 .hero-editorial-backdrop {
   position: absolute;
   inset: 0;
   z-index: 5;
-  background-color: #1d1e19;
+  background-color: transparent;
   overflow: hidden;
   pointer-events: none;
   will-change: opacity;
@@ -323,8 +331,7 @@
 /* Dark Editorial Climax Section (#about) + Saffron Geometric Block Reveal */
 .placeholders-shell {
   position: relative;
-  z-index: 20;
-  background-color: #1d1e19;
+  background-color: transparent;
   color: #f4efdf;
 }
 
@@ -339,6 +346,8 @@
 }
 
 .editorial-climax-inner {
+  position: relative;
+  z-index: 2;
   max-width: 84rem;
   margin-inline: auto;
   text-align: center;
@@ -595,13 +604,12 @@
   position: relative;
   width: 100%;
   height: clamp(720px, 108svh, 1140px);
-  background-color: #f4efdf;
+  background-color: transparent;
   color: #242326;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid rgba(170, 164, 151, 0.25);
 }
 
 .dual-profile-contours {
