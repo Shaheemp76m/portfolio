@@ -23,10 +23,10 @@ export function ProjectsBannerScene() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         media,
-        { yPercent: 6, scale: 1.08 },
+        { yPercent: 0, scale: 1 },
         {
-          yPercent: -8,
-          scale: 1,
+          yPercent: -12,
+          scale: 1.12,
           ease: 'none',
           scrollTrigger: {
             trigger: scene,
