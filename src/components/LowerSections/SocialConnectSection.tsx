@@ -392,7 +392,6 @@ export function SocialConnectSection() {
                   alt={item.alt}
                   className="socials-card-img"
                   style={{ objectPosition: item.objectPosition }}
-                  loading="lazy"
                   decoding="async"
                   draggable={false}
                 />
