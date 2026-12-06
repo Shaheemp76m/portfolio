@@ -2,7 +2,6 @@ import { useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { attachHeadingReveal } from '../../animations/headingReveal';
-import { attachImageReveal } from '../../animations/imageReveal';
 import { SITE_COLORS } from '../../config/site';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import { CollagePlaceholder } from './CollagePlaceholder';
@@ -110,6 +109,22 @@ export function EditorialCollage() {
             0,
           );
         });
+
+        // Reveal quotes & labels ONLY when horizontal scroll brings them into viewport (photos remain untouched)
+        const desktopTextCleanups = Array.from(
+          track.querySelectorAll<HTMLElement>('.collage-quote-text, .collage-item-label'),
+        ).map((textEl) =>
+          attachHeadingReveal(textEl, {
+            containerAnimation: horizontalTl,
+            start: 'left 92%',
+            color: SITE_COLORS.saffron,
+            reducedMotion,
+          }),
+        );
+
+        return () => {
+          desktopTextCleanups.forEach((fn) => fn());
+        };
       });
 
       // Mobile (< 768px): Asymmetric vertical composition with smooth dark-to-ivory transition
@@ -135,45 +150,21 @@ export function EditorialCollage() {
           },
         } as gsap.TweenVars);
 
-        const mobileItems = Array.from(
-          track.querySelectorAll<HTMLElement>('.collage-item-surface'),
-        );
-        mobileItems.forEach((surface) => {
-          attachImageReveal(surface, {
+        // Reveal quotes & labels on vertical mobile scroll while keeping photographs completely untouched
+        const mobileTextCleanups = Array.from(
+          track.querySelectorAll<HTMLElement>('.collage-quote-text, .collage-item-label'),
+        ).map((textEl) =>
+          attachHeadingReveal(textEl, {
+            start: 'top 90%',
             color: SITE_COLORS.saffron,
-            reducedMotion,
-          });
-        });
-      });
-
-      // Block-wipe reveals on editorial quote texts across all viewports
-      const quoteCleanups = Array.from(
-        track.querySelectorAll<HTMLElement>('.collage-quote-text'),
-      ).map((quoteEl) =>
-        attachHeadingReveal(quoteEl, {
-          color: SITE_COLORS.saffron,
-          reducedMotion,
-        }),
-      );
-
-      // Clean elliptical image reveal for opening frames on desktop horizontal entry
-      const surfaceCleanups = Array.from(
-        track.querySelectorAll<HTMLElement>('.collage-item-surface'),
-      )
-        .slice(0, 3)
-        .map((surface, idx) =>
-          attachImageReveal(surface, {
-            triggerEl: section,
-            color: SITE_COLORS.saffron,
-            delay: idx * 0.1,
             reducedMotion,
           }),
         );
 
-      return () => {
-        quoteCleanups.forEach((fn) => fn());
-        surfaceCleanups.forEach((fn) => fn());
-      };
+        return () => {
+          mobileTextCleanups.forEach((fn) => fn());
+        };
+      });
     }, sectionRef);
 
     return () => {

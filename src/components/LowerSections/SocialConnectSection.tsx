@@ -72,6 +72,8 @@ export function SocialConnectSection() {
     if (!wrap) return;
 
     const cards = gsap.utils.toArray<HTMLElement>('[data-social-card]', wrap);
+    const masks = gsap.utils.toArray<HTMLElement>('[data-social-mask]', wrap);
+    const links = gsap.utils.toArray<HTMLElement>('.socials-link', sectionRef.current);
     if (!cards.length) return;
 
     const getProfile = () =>
@@ -94,6 +96,8 @@ export function SocialConnectSection() {
           opacity: 1,
         });
       });
+      gsap.set(masks, { clipPath: 'none' });
+      gsap.set(links, { clipPath: 'none', y: 0, autoAlpha: 1 });
       return;
     }
 
@@ -111,37 +115,85 @@ export function SocialConnectSection() {
         transformOrigin: 'center center',
         opacity: 1,
       });
+      gsap.set(masks, {
+        clipPath: 'ellipse(120% 0% at 50% 0%)',
+        willChange: 'clip-path',
+      });
+      if (links.length) {
+        gsap.set(links, {
+          clipPath: 'inset(0% 100% 0% 0%)',
+          y: 8,
+          autoAlpha: 0,
+        });
+      }
 
       const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: wrap,
-          start: 'top 86%',
-          once: true,
-          refreshPriority: -2,
-        },
+        paused: true,
         onComplete: () => {
           interactiveReady = true;
         },
       });
 
-      tl.to(cards, {
-        y: 0,
-        duration: 0.65,
-        ease: 'power2.out',
-        stagger: { amount: 0.35, from: 'end' },
-      }).to(
-        cards,
+      tl.to(
+        masks,
         {
-          xPercent: (i: number) => profile[i].xPercent,
-          y: (i: number) => profile[i].y,
-          scale: (i: number) => profile[i].scale,
-          rotation: (i: number) => profile[i].rotation,
-          duration: 1.05,
-          ease: 'elastic.out(1, 0.78)',
-          stagger: { amount: 0.16, from: 'center' },
+          clipPath: 'ellipse(120% 120% at 50% 0%)',
+          duration: 0.72,
+          ease: 'power2.out',
+          stagger: { amount: 0.36, from: 'center' },
         },
-        '-=0.3',
-      );
+        0,
+      )
+        .to(
+          cards,
+          {
+            y: 0,
+            duration: 0.65,
+            ease: 'power2.out',
+            stagger: { amount: 0.35, from: 'end' },
+          },
+          0,
+        )
+        .to(
+          cards,
+          {
+            xPercent: (i: number) => profile[i].xPercent,
+            y: (i: number) => profile[i].y,
+            scale: (i: number) => profile[i].scale,
+            rotation: (i: number) => profile[i].rotation,
+            duration: 1.05,
+            ease: 'elastic.out(1, 0.78)',
+            stagger: { amount: 0.16, from: 'center' },
+          },
+          0.32,
+        );
+
+      if (links.length) {
+        tl.to(
+          links,
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.48,
+            ease: 'power2.out',
+            stagger: 0.09,
+          },
+          0.68,
+        );
+      }
+
+      ScrollTrigger.create({
+        trigger: wrap,
+        start: 'top 86%',
+        end: 'bottom top',
+        onEnter: () => tl.play(),
+        onEnterBack: () => tl.play(),
+        onLeaveBack: () => {
+          interactiveReady = false;
+          tl.reverse();
+        },
+      });
     }, sectionRef);
 
     const spreadForCard = (targetIdx: number) => {
@@ -295,7 +347,9 @@ export function SocialConnectSection() {
               tabIndex={0}
               className={`socials-fan-card ${idx === 3 ? 'socials-fan-card--center' : ''}`}
             >
-              <CheckerboardPlaceholder cellSize={18} label={label} />
+              <div data-social-mask className="socials-card-mask" style={{ width: '100%', height: '100%' }}>
+                <CheckerboardPlaceholder cellSize={18} label={label} />
+              </div>
             </div>
           ))}
         </div>

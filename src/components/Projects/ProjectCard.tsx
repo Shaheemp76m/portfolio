@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import type { ProjectEntry } from '../../config/projects';
+import { SITE_COLORS } from '../../config/site';
+import { useHeadingReveal } from '../../hooks/useHeadingReveal';
 import { CheckerboardPlaceholder } from '../common/CheckerboardPlaceholder';
 
 interface FrameGeometry {
@@ -104,6 +106,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
   const captionRef = useRef<HTMLDivElement>(null);
   const clipId = useId().replace(/:/g, '');
   const [isTouchRevealed, setIsTouchRevealed] = useState(false);
+
+  useHeadingReveal(captionRef, {
+    triggerRef: cardRef,
+    color: SITE_COLORS.saffron,
+    start: 'top 92%',
+  });
   const [geom, setGeom] = useState<FrameGeometry>(() =>
     buildFrameGeometry(320, Math.round(320 / project.aspectRatio), 130),
   );
