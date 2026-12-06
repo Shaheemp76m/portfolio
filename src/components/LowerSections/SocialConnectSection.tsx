@@ -115,10 +115,7 @@ export function SocialConnectSection() {
         transformOrigin: 'center center',
         opacity: 1,
       });
-      gsap.set(masks, {
-        clipPath: 'ellipse(120% 0% at 50% 0%)',
-        willChange: 'clip-path',
-      });
+      gsap.set(masks, { clipPath: 'none' });
       if (links.length) {
         gsap.set(links, {
           clipPath: 'inset(0% 100% 0% 0%)',
@@ -128,45 +125,36 @@ export function SocialConnectSection() {
       }
 
       const tl = gsap.timeline({
-        paused: true,
+        scrollTrigger: {
+          trigger: wrap,
+          start: 'top 86%',
+          once: true,
+          refreshPriority: -2,
+          invalidateOnRefresh: true,
+        },
         onComplete: () => {
           interactiveReady = true;
         },
       });
 
-      tl.to(
-        masks,
+      tl.to(cards, {
+        y: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        stagger: { amount: 0.35, from: 'end' },
+      }).to(
+        cards,
         {
-          clipPath: 'ellipse(120% 120% at 50% 0%)',
-          duration: 0.72,
-          ease: 'power2.out',
-          stagger: { amount: 0.36, from: 'center' },
+          xPercent: (i: number) => profile[i].xPercent,
+          y: (i: number) => profile[i].y,
+          scale: (i: number) => profile[i].scale,
+          rotation: (i: number) => profile[i].rotation,
+          duration: 1.05,
+          ease: 'elastic.out(1, 0.78)',
+          stagger: { amount: 0.16, from: 'center' },
         },
-        0,
-      )
-        .to(
-          cards,
-          {
-            y: 0,
-            duration: 0.65,
-            ease: 'power2.out',
-            stagger: { amount: 0.35, from: 'end' },
-          },
-          0,
-        )
-        .to(
-          cards,
-          {
-            xPercent: (i: number) => profile[i].xPercent,
-            y: (i: number) => profile[i].y,
-            scale: (i: number) => profile[i].scale,
-            rotation: (i: number) => profile[i].rotation,
-            duration: 1.05,
-            ease: 'elastic.out(1, 0.78)',
-            stagger: { amount: 0.16, from: 'center' },
-          },
-          0.32,
-        );
+        '-=0.3',
+      );
 
       if (links.length) {
         tl.to(
@@ -182,15 +170,11 @@ export function SocialConnectSection() {
           0.68,
         );
       }
-
-      ScrollTrigger.create({
-        trigger: wrap,
-        start: 'top 86%',
-        once: true,
-        onEnter: () => tl.play(),
-        onEnterBack: () => tl.play(),
-      });
     }, sectionRef);
+
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
 
     const spreadForCard = (targetIdx: number) => {
       if (!interactiveReady) return;
@@ -295,6 +279,7 @@ export function SocialConnectSection() {
     window.addEventListener('resize', onResize);
 
     return () => {
+      cancelAnimationFrame(rafId);
       if (resetTimer !== null) window.clearTimeout(resetTimer);
       window.removeEventListener('resize', onResize);
       listeners.forEach((fn) => fn());
